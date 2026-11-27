@@ -1,7 +1,7 @@
 """Ordinary sloping ground (user, 2026-11-27: "we dont have a lot of normal slopy areas like driveway (flat slopped ramps) or small
 rounded (less steep) hills kind of places that we see in outdoor parks").
 
-Tile type `slopes`: smooth ground with no steps, everything in the floor raster, zero at the tile's edge so tiles join level.
+Tile type `slopes`: smooth ground with no steps in the floor raster (plus 2-6 bushes per tile beside the routes), zero at the tile's edge so tiles join level.
 Five kinds per level (seeds 800000 + 100 * level + variant); by level (0 -> 9) slopes grow from about 4 to 16-20 deg:
   v0 driveway       a flat sloped ramp 3 m wide up to a level pad and down the far side at another slope, with a cross fall
                     (drainage) and grass banks at the sides
@@ -24,7 +24,7 @@ import make_fields as MF
 lerp, r4, GX, GY = MF.lerp, MF.r4, MF.GX, MF.GY
 N = 400
 KINDS = ("driveway", "cross_slope", "rolling_hills", "mound", "berms")
-LABELS = ["ground"]
+LABELS = ["ground", "bush"]
 EDGE = np.clip((3.9 - np.maximum(np.abs(GX), np.abs(GY))) / 0.9, 0, 1)          # 1 inside, falling to 0 over the last 0.9 m
 EDGE = EDGE * EDGE * (3 - 2 * EDGE)
 
@@ -86,8 +86,29 @@ def tile(level, v):
     gy, gx = np.gradient(h, 0.02); sl = np.degrees(np.arctan(np.hypot(gx, gy)))
     real.update(kind=kind, max_height=r4(h.max()), slope_deg_p50=r4(np.percentile(sl[h > 0.02], 50)) if (h > 0.02).any() else 0.0, slope_deg_max=r4(np.percentile(sl, 99.5)))
     routes = routes + [routes[0][::-1], routes[1][::-1]]
+    # bushes (user, 2026-11-27: "add some bushes etc here and there that can act as real world noise/disturbances to the terrain"):
+    # 2-6 per tile, 0.5-1.0 m tall and 0.5-1.2 m across, standing on the ground at least 0.75 m clear of every base route and
+    # off the driveway's slab. Not in the floor raster: a camera sees them, the top surface and the curved routes keep clear.
+    line = np.concatenate([np.linspace(a_, b_, max(2, int(math.dist(a_, b_) / 0.1))) for P in routes[:-2] for a_, b_ in zip(P[:-1], P[1:])])
+    ht = h.copy(); boxes = [(0.0, 0.0, -0.05, 4.0, 4.0, 0.05, 0.0, 0.0, "ground", 0, True)]; bushes = []
+    nb = int(rng.integers(2, 7))
+    for _ in range(200):
+        if len(bushes) >= nb:
+            break
+        bx, by, rx_, ry_, hz = U(-3.3, 3.3), U(-3.3, 3.3), U(0.25, 0.6), U(0.25, 0.6), U(0.25, 0.5); rmax = max(rx_, ry_)
+        if np.hypot(line[:, 0] - bx, line[:, 1] - by).min() < 0.75 + rmax or (kind == "driveway" and abs(by) < 1.6 + rmax):
+            continue
+        if any(math.hypot(bx - q[0], by - q[1]) < rmax + q[2] + 0.3 for q in bushes):
+            continue
+        zg = float(h[int(round((bx - MF.C0) / 0.02)), int(round((by - MF.C0) / 0.02))]); yaw = U(0, math.pi)
+        boxes.append((bx, by, zg + hz * 0.8, rx_, ry_, hz, yaw, 0.0, "bush", 2, False)); bushes.append((bx, by, rmax))
+        u = (GX - bx) * math.cos(yaw) + (GY - by) * math.sin(yaw); v = -(GX - bx) * math.sin(yaw) + (GY - by) * math.cos(yaw)
+        ins = (u / rx_) ** 2 + (v / ry_) ** 2 <= 1.0
+        ht[ins] = np.maximum(ht[ins], np.float32(zg + 1.8 * hz))
+    real["bushes"] = len(bushes)
     meta = dict(variant_kind=kind, params=dict(level_scale=r4(d)), realised=dict(primitive_counts=dict(ground=1), slopes=real))
-    return meta, h, h.copy(), [(0.0, 0.0, -0.05, 4.0, 4.0, 0.05, 0.0, 0.0, "ground", 0, True)], [], routes
+    meta["realised"]["primitive_counts"]["bush"] = len(bushes)
+    return meta, h, ht, boxes, [], routes
 
 
 if __name__ == "__main__":

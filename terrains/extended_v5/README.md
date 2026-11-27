@@ -83,5 +83,5 @@ bleachers L2 3 / 4 and L6 2 / 4. The six later kinds are not yet tried.
 Ordinary sloping ground with no steps (`generator/addons/make_slopes.py`, seeds 800000 + 100 * level + variant): 50 tiles, five kinds per
 level - `driveway` (flat ramp up to a pad and down at another slope, with a cross fall), `cross_slope` (a hillside walked along),
 `rolling_hills` (6-10 soft humps), `mound` (one rounded hill with a shoulder), `berms` (2-4 rounded ridges across the path). Typical slope
-4-7 deg at level 0 to 11-20 deg at level 9; everything is in the floor raster and is zero at the tile edge. 810 routes: 280 straight
+4-7 deg at level 0 to 11-20 deg at level 9; the ground is in the floor raster and is zero at the tile edge. Each tile also has 2-6 bushes (label `bush`, not in the raster, 0.5-1.0 m tall) at least 0.75 m clear of the base routes: clutter for a camera to see. 810 routes: 280 straight
 and diagonal, 280 turn-in-place copies, 250 curved.
