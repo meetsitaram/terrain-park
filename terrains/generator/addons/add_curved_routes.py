@@ -101,6 +101,8 @@ def main(out, n_per):
             continue
         if ONLY and f.stem not in ONLY:
             continue
+        if f.stem == "stepping_stones":                     # stones over a pit: a curve that passes the checks lies on a deck or on the
+            continue                                         # pit floor (197 such routes were made on 2026-11-27 and removed)
         Z = np.load(out / (f.stem + ".npz")); added = 0; byf = {k: 0 for k in FAM}
         for t in J["tiles"]:
             i = t["index"]; ht, hf = Z["height_top"][i].astype(float), Z["height"][i].astype(float)

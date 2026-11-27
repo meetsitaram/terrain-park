@@ -1,4 +1,7 @@
-"""Stepping stones over a drop (user, 2026-11-26): "blocks placed near enough to take steps by the robot but so high above
+"""SUPERSEDED 2026-11-27 by make_stepping_stones_v2.py (the user: "more like a laid path, not even gaps big enough for the foot
+to get stuck in there"). Kept for the copy step (extended_v4k -> extended_v5) and as the record of the first design.
+
+Stepping stones over a drop (user, 2026-11-26): "blocks placed near enough to take steps by the robot but so high above
 floor that any small mistakes can be fatal for the robot as it falls deep down and fail - this demands really high quality model".
 
 One new tile type, `stepping_stones`, in the extended_v1 format (README there), written next to a copy of extended_v4k:
