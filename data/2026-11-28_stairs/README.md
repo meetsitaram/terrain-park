@@ -1,5 +1,13 @@
 # Pico captures 2026-11-28: parking-garage stairs
 
+> **Quality: LOW (2026-11-28, user: "keep the original motions as they are instead of trying to stitch, and label these captured
+> motions as of low quality for now").** One leg is captured poorly in the raw recording itself: on all eight climbs the right
+> ankle lifts 5-11 cm where the left lifts 20-31 cm (relative to the pelvis, robot scale), and the right foot reaches less far
+> ahead on descents. The pelvis and headset path are good (a flight rises 1.57-1.60 m against 1.62 m measured). The takes stay here
+> exactly as recorded and retargeted (`raw/`, `x2/`, `x2_locked/`, `sets/`); every entry of `manifest.json` carries
+> `quality: low`. They are not in any training set. No stitched or regenerated-leg clips are kept in the repo. To be re-recorded
+> after checking the right ankle tracker; view a short test take as a skeleton before recording a session.
+
 One person walking up, down and turning on a concrete stair in a parking garage, recorded with the Pico headset (XRoboToolkit,
 full body with both ankle trackers, USB link, `bash capture/session.sh stairs-outdoor usb noviewer`) and retargeted to the
 AgiBot X2 (wide-stance default). 18 takes, 16 of them real motion.
