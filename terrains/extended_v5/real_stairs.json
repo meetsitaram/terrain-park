@@ -9,7 +9,8 @@
   "wall",
   "rail",
   "post",
-  "bench"
+  "bench",
+  "tread"
  ],
  "tiles": [
   {
@@ -38,7 +39,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 10,
+   "n_boxes": 24,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -609,6 +610,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 14,
      "stair_zone": 2,
      "wall": 4,
      "rail": 3
@@ -650,7 +652,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 13,
+   "n_boxes": 21,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -1918,6 +1920,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 8,
      "stair_zone": 3,
      "wall": 9
     },
@@ -1958,7 +1961,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 8,
+   "n_boxes": 10,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -3134,6 +3137,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 2,
      "stair_zone": 1,
      "rail": 4,
      "post": 2
@@ -3175,7 +3179,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 14,
+   "n_boxes": 15,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -4085,6 +4089,7 @@
     "primitive_counts": {
      "ground": 1,
      "wall": 12,
+     "tread": 1,
      "stair_zone": 1
     },
     "stairs": {
@@ -4129,7 +4134,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 10,
+   "n_boxes": 14,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -5210,6 +5215,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 4,
      "bench": 8,
      "stair_zone": 1
     },
@@ -5251,7 +5257,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 16,
+   "n_boxes": 17,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -6074,6 +6080,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 1,
      "post": 6,
      "rail": 8,
      "stair_zone": 1
@@ -7514,7 +7521,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 31,
+   "n_boxes": 38,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -8316,6 +8323,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 7,
      "stair_zone": 2,
      "rail": 8,
      "post": 20
@@ -8357,7 +8365,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 13,
+   "n_boxes": 21,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -9240,6 +9248,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 8,
      "stair_zone": 1,
      "wall": 1,
      "rail": 2,
@@ -9286,7 +9295,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 31,
+   "n_boxes": 33,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -10299,6 +10308,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 2,
      "stair_step": 3,
      "wall": 2,
      "rail": 6,
@@ -11652,7 +11662,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 14,
+   "n_boxes": 15,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -12665,6 +12675,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 1,
      "post": 7,
      "rail": 5,
      "stair_zone": 1
@@ -12707,7 +12718,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 11,
+   "n_boxes": 17,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -13500,6 +13511,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 6,
      "stair_zone": 3,
      "wall": 2,
      "post": 4,
@@ -13543,7 +13555,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 24,
+   "n_boxes": 31,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -14377,6 +14389,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 7,
      "stair_step": 7,
      "stair_zone": 2,
      "wall": 2,
@@ -14428,7 +14441,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 10,
+   "n_boxes": 20,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -15012,6 +15025,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 10,
      "stair_zone": 2,
      "wall": 4,
      "rail": 3
@@ -15053,7 +15067,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 13,
+   "n_boxes": 24,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -16209,6 +16223,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 11,
      "stair_zone": 3,
      "wall": 9
     },
@@ -16249,7 +16264,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 10,
+   "n_boxes": 14,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -17549,6 +17564,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 4,
      "stair_zone": 1,
      "rail": 4,
      "post": 4
@@ -17590,7 +17606,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 18,
+   "n_boxes": 19,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -18509,6 +18525,7 @@
     "primitive_counts": {
      "ground": 1,
      "wall": 16,
+     "tread": 1,
      "stair_zone": 1
     },
     "stairs": {
@@ -18553,7 +18570,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 12,
+   "n_boxes": 17,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -19607,6 +19624,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 5,
      "bench": 10,
      "stair_zone": 1
     },
@@ -19648,7 +19666,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 16,
+   "n_boxes": 17,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -20489,6 +20507,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 1,
      "post": 6,
      "rail": 8,
      "stair_zone": 1
@@ -21965,7 +21984,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 29,
+   "n_boxes": 38,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -22750,6 +22769,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 9,
      "stair_zone": 2,
      "rail": 8,
      "post": 18
@@ -22791,7 +22811,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 13,
+   "n_boxes": 22,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -23534,6 +23554,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 9,
      "stair_zone": 1,
      "wall": 1,
      "rail": 2,
@@ -23580,7 +23601,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 30,
+   "n_boxes": 32,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -24560,6 +24581,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 2,
      "stair_step": 2,
      "wall": 2,
      "rail": 6,
@@ -26090,7 +26112,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 14,
+   "n_boxes": 15,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -27095,6 +27117,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 1,
      "post": 7,
      "rail": 5,
      "stair_zone": 1
@@ -27137,7 +27160,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 11,
+   "n_boxes": 16,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -27912,6 +27935,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 5,
      "stair_zone": 3,
      "wall": 2,
      "post": 4,
@@ -27955,7 +27979,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 21,
+   "n_boxes": 25,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -28741,6 +28765,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 4,
      "stair_step": 4,
      "stair_zone": 2,
      "wall": 2,
@@ -28792,7 +28817,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 10,
+   "n_boxes": 22,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -29152,6 +29177,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 12,
      "stair_zone": 2,
      "wall": 4,
      "rail": 3
@@ -29193,7 +29219,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 13,
+   "n_boxes": 26,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -30372,6 +30398,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 13,
      "stair_zone": 3,
      "wall": 9
     },
@@ -30412,7 +30439,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 10,
+   "n_boxes": 14,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -31653,6 +31680,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 4,
      "stair_zone": 1,
      "rail": 4,
      "post": 4
@@ -31694,7 +31722,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 16,
+   "n_boxes": 17,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -32604,6 +32632,7 @@
     "primitive_counts": {
      "ground": 1,
      "wall": 14,
+     "tread": 1,
      "stair_zone": 1
     },
     "stairs": {
@@ -32648,7 +32677,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 10,
+   "n_boxes": 18,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -33691,6 +33720,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 8,
      "bench": 8,
      "stair_zone": 1
     },
@@ -33732,7 +33762,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 16,
+   "n_boxes": 17,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -34533,6 +34563,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 1,
      "post": 6,
      "rail": 8,
      "stair_zone": 1
@@ -35949,7 +35980,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 33,
+   "n_boxes": 44,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -36309,6 +36340,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 11,
      "stair_zone": 2,
      "rail": 8,
      "post": 22
@@ -36350,7 +36382,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 13,
+   "n_boxes": 21,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -37191,6 +37223,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 8,
      "stair_zone": 1,
      "wall": 1,
      "rail": 2,
@@ -37237,7 +37270,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 33,
+   "n_boxes": 35,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -38253,6 +38286,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 2,
      "stair_step": 5,
      "wall": 2,
      "rail": 6,
@@ -39746,7 +39780,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 18,
+   "n_boxes": 19,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -40627,6 +40661,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 1,
      "post": 9,
      "rail": 7,
      "stair_zone": 1
@@ -40669,7 +40704,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 11,
+   "n_boxes": 17,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -41534,6 +41569,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 6,
      "stair_zone": 3,
      "wall": 2,
      "post": 4,
@@ -41577,7 +41613,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 23,
+   "n_boxes": 29,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -42370,6 +42406,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 6,
      "stair_step": 6,
      "stair_zone": 2,
      "wall": 2,
@@ -42421,7 +42458,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 10,
+   "n_boxes": 24,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -42676,6 +42713,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 14,
      "stair_zone": 2,
      "wall": 4,
      "rail": 3
@@ -42717,7 +42755,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 13,
+   "n_boxes": 26,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -44092,6 +44130,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 13,
      "stair_zone": 3,
      "wall": 9
     },
@@ -44132,7 +44171,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 10,
+   "n_boxes": 15,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -45334,6 +45373,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 5,
      "stair_zone": 1,
      "rail": 4,
      "post": 4
@@ -45375,7 +45415,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 20,
+   "n_boxes": 21,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -46402,6 +46442,7 @@
     "primitive_counts": {
      "ground": 1,
      "wall": 18,
+     "tread": 1,
      "stair_zone": 1
     },
     "stairs": {
@@ -46446,7 +46487,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 12,
+   "n_boxes": 22,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -47534,6 +47575,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 10,
      "bench": 10,
      "stair_zone": 1
     },
@@ -47575,7 +47617,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 22,
+   "n_boxes": 23,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -48416,6 +48458,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 1,
      "post": 8,
      "rail": 12,
      "stair_zone": 1
@@ -50002,7 +50045,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 29,
+   "n_boxes": 40,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -50726,6 +50769,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 11,
      "stair_zone": 2,
      "rail": 8,
      "post": 18
@@ -50767,7 +50811,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 13,
+   "n_boxes": 22,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -51624,6 +51668,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 9,
      "stair_zone": 1,
      "wall": 1,
      "rail": 2,
@@ -51670,7 +51715,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 32,
+   "n_boxes": 34,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -52582,6 +52627,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 2,
      "stair_step": 4,
      "wall": 2,
      "rail": 6,
@@ -54021,7 +54067,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 16,
+   "n_boxes": 17,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -54885,6 +54931,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 1,
      "post": 8,
      "rail": 6,
      "stair_zone": 1
@@ -54927,7 +54974,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 11,
+   "n_boxes": 19,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -55848,6 +55895,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 8,
      "stair_zone": 3,
      "wall": 2,
      "post": 4,
@@ -55891,7 +55939,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 23,
+   "n_boxes": 29,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -56638,6 +56686,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 6,
      "stair_step": 6,
      "stair_zone": 2,
      "wall": 2,
@@ -56689,7 +56738,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 10,
+   "n_boxes": 22,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -56944,6 +56993,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 12,
      "stair_zone": 2,
      "wall": 4,
      "rail": 3
@@ -56985,7 +57035,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 13,
+   "n_boxes": 26,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -58085,6 +58135,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 13,
      "stair_zone": 3,
      "wall": 9
     },
@@ -58125,7 +58176,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 10,
+   "n_boxes": 14,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -59219,6 +59270,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 4,
      "stair_zone": 1,
      "rail": 4,
      "post": 4
@@ -59260,7 +59312,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 26,
+   "n_boxes": 27,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -60355,6 +60407,7 @@
     "primitive_counts": {
      "ground": 1,
      "wall": 24,
+     "tread": 1,
      "stair_zone": 1
     },
     "stairs": {
@@ -60399,7 +60452,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 14,
+   "n_boxes": 26,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -61391,6 +61444,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 12,
      "bench": 12,
      "stair_zone": 1
     },
@@ -61432,7 +61486,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 22,
+   "n_boxes": 23,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -62326,6 +62380,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 1,
      "post": 8,
      "rail": 12,
      "stair_zone": 1
@@ -63793,7 +63848,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 29,
+   "n_boxes": 38,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -64534,6 +64589,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 9,
      "stair_zone": 2,
      "rail": 8,
      "post": 18
@@ -64575,7 +64631,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 12,
+   "n_boxes": 21,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -65329,6 +65385,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 9,
      "stair_zone": 1,
      "wall": 1,
      "rail": 2,
@@ -65375,7 +65432,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 31,
+   "n_boxes": 33,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -66312,6 +66369,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 2,
      "stair_step": 3,
      "wall": 2,
      "rail": 6,
@@ -67734,7 +67792,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 22,
+   "n_boxes": 23,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -68283,6 +68341,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 1,
      "post": 11,
      "rail": 9,
      "stair_zone": 1
@@ -68325,7 +68384,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 11,
+   "n_boxes": 20,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -69227,6 +69286,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 9,
      "stair_zone": 3,
      "wall": 2,
      "post": 4,
@@ -69270,7 +69330,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 25,
+   "n_boxes": 33,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -69650,6 +69710,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 8,
      "stair_step": 8,
      "stair_zone": 2,
      "wall": 2,
@@ -69701,7 +69762,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 10,
+   "n_boxes": 26,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -70102,6 +70163,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 16,
      "stair_zone": 2,
      "wall": 4,
      "rail": 3
@@ -70143,7 +70205,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 13,
+   "n_boxes": 26,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -71299,6 +71361,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 13,
      "stair_zone": 3,
      "wall": 9
     },
@@ -71339,7 +71402,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 10,
+   "n_boxes": 15,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -72748,6 +72811,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 5,
      "stair_zone": 1,
      "rail": 4,
      "post": 4
@@ -72789,7 +72853,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 24,
+   "n_boxes": 25,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -73355,6 +73419,7 @@
     "primitive_counts": {
      "ground": 1,
      "wall": 22,
+     "tread": 1,
      "stair_zone": 1
     },
     "stairs": {
@@ -73399,7 +73464,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 18,
+   "n_boxes": 28,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -74461,6 +74526,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 10,
      "bench": 10,
      "stair_zone": 1,
      "rail": 2,
@@ -74504,7 +74570,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 22,
+   "n_boxes": 23,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -75354,6 +75420,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 1,
      "post": 8,
      "rail": 12,
      "stair_zone": 1
@@ -76855,7 +76922,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 33,
+   "n_boxes": 44,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -77192,6 +77259,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 11,
      "stair_zone": 2,
      "rail": 8,
      "post": 22
@@ -77233,7 +77301,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 13,
+   "n_boxes": 21,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -78002,6 +78070,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 8,
      "stair_zone": 1,
      "wall": 1,
      "rail": 2,
@@ -78048,7 +78117,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 32,
+   "n_boxes": 34,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -79067,6 +79136,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 2,
      "stair_step": 4,
      "wall": 2,
      "rail": 6,
@@ -80363,7 +80433,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 20,
+   "n_boxes": 21,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -80757,6 +80827,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 1,
      "post": 10,
      "rail": 8,
      "stair_zone": 1
@@ -80799,7 +80870,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 11,
+   "n_boxes": 18,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -81578,6 +81649,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 7,
      "stair_zone": 3,
      "wall": 2,
      "post": 4,
@@ -81621,7 +81693,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 24,
+   "n_boxes": 31,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -82292,6 +82364,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 7,
      "stair_step": 7,
      "stair_zone": 2,
      "wall": 2,
@@ -82343,7 +82416,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 10,
+   "n_boxes": 26,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -83091,6 +83164,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 16,
      "stair_zone": 2,
      "wall": 4,
      "rail": 3
@@ -83132,7 +83206,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 13,
+   "n_boxes": 26,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -84326,6 +84400,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 13,
      "stair_zone": 3,
      "wall": 9
     },
@@ -84366,7 +84441,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 10,
+   "n_boxes": 13,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -85518,6 +85593,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 3,
      "stair_zone": 1,
      "rail": 4,
      "post": 4
@@ -85559,7 +85635,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 28,
+   "n_boxes": 29,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -86275,6 +86351,7 @@
     "primitive_counts": {
      "ground": 1,
      "wall": 26,
+     "tread": 1,
      "stair_zone": 1
     },
     "stairs": {
@@ -86319,7 +86396,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 20,
+   "n_boxes": 32,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -87286,6 +87363,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 12,
      "bench": 12,
      "stair_zone": 1,
      "rail": 2,
@@ -87329,7 +87407,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 22,
+   "n_boxes": 23,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -88146,6 +88224,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 1,
      "post": 8,
      "rail": 12,
      "stair_zone": 1
@@ -89563,7 +89642,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 29,
+   "n_boxes": 40,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -90243,6 +90322,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 11,
      "stair_zone": 2,
      "rail": 8,
      "post": 18
@@ -90284,7 +90364,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 13,
+   "n_boxes": 23,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -91137,6 +91217,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 10,
      "stair_zone": 1,
      "wall": 1,
      "rail": 2,
@@ -91183,7 +91264,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 33,
+   "n_boxes": 35,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -92217,6 +92298,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 2,
      "stair_step": 5,
      "wall": 2,
      "rail": 6,
@@ -93473,7 +93555,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 20,
+   "n_boxes": 21,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -93867,6 +93949,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 1,
      "post": 10,
      "rail": 8,
      "stair_zone": 1
@@ -93909,7 +93992,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 11,
+   "n_boxes": 19,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -94726,6 +94809,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 8,
      "stair_zone": 3,
      "wall": 2,
      "post": 4,
@@ -94769,7 +94853,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 25,
+   "n_boxes": 33,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -95370,6 +95454,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 8,
      "stair_step": 8,
      "stair_zone": 2,
      "wall": 2,
@@ -95421,7 +95506,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 10,
+   "n_boxes": 26,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -95676,6 +95761,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 16,
      "stair_zone": 2,
      "wall": 4,
      "rail": 3
@@ -95717,7 +95803,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 13,
+   "n_boxes": 26,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -96808,6 +96894,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 13,
      "stair_zone": 3,
      "wall": 9
     },
@@ -96848,7 +96935,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 10,
+   "n_boxes": 14,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -97976,6 +98063,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 4,
      "stair_zone": 1,
      "rail": 4,
      "post": 4
@@ -98017,7 +98105,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 26,
+   "n_boxes": 27,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -98984,6 +99072,7 @@
     "primitive_counts": {
      "ground": 1,
      "wall": 24,
+     "tread": 1,
      "stair_zone": 1
     },
     "stairs": {
@@ -99028,7 +99117,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 20,
+   "n_boxes": 32,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -100036,6 +100125,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 12,
      "bench": 12,
      "stair_zone": 1,
      "rail": 2,
@@ -100079,7 +100169,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 22,
+   "n_boxes": 23,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -100979,6 +101069,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 1,
      "post": 8,
      "rail": 12,
      "stair_zone": 1
@@ -102308,7 +102399,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 33,
+   "n_boxes": 44,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -103066,6 +103157,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 11,
      "stair_zone": 2,
      "rail": 8,
      "post": 22
@@ -103107,7 +103199,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 13,
+   "n_boxes": 22,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -103912,6 +104004,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 9,
      "stair_zone": 1,
      "wall": 1,
      "rail": 2,
@@ -103958,7 +104051,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 32,
+   "n_boxes": 34,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -104962,6 +105055,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 2,
      "stair_step": 4,
      "wall": 2,
      "rail": 6,
@@ -106474,7 +106568,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 22,
+   "n_boxes": 23,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -106981,6 +107075,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 1,
      "post": 11,
      "rail": 9,
      "stair_zone": 1
@@ -107023,7 +107118,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 11,
+   "n_boxes": 20,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -107925,6 +108020,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 9,
      "stair_zone": 3,
      "wall": 2,
      "post": 4,
@@ -107968,7 +108064,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 25,
+   "n_boxes": 33,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -108798,6 +108894,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 8,
      "stair_step": 8,
      "stair_zone": 2,
      "wall": 2,
@@ -108849,7 +108946,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 10,
+   "n_boxes": 28,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -109095,6 +109192,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 18,
      "stair_zone": 2,
      "wall": 4,
      "rail": 3
@@ -109136,7 +109234,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 13,
+   "n_boxes": 30,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -110288,6 +110386,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 17,
      "stair_zone": 3,
      "wall": 9
     },
@@ -110328,7 +110427,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 12,
+   "n_boxes": 19,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -111657,6 +111756,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 7,
      "stair_zone": 1,
      "rail": 4,
      "post": 6
@@ -111698,7 +111798,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 28,
+   "n_boxes": 29,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -112521,6 +112621,7 @@
     "primitive_counts": {
      "ground": 1,
      "wall": 26,
+     "tread": 1,
      "stair_zone": 1
     },
     "stairs": {
@@ -112565,7 +112666,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 20,
+   "n_boxes": 32,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -113421,6 +113522,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 12,
      "bench": 12,
      "stair_zone": 1,
      "rail": 2,
@@ -113464,7 +113566,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 22,
+   "n_boxes": 23,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -114189,6 +114291,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 1,
      "post": 8,
      "rail": 12,
      "stair_zone": 1
@@ -115697,7 +115800,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 29,
+   "n_boxes": 40,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -116475,6 +116578,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 11,
      "stair_zone": 2,
      "rail": 8,
      "post": 18
@@ -116516,7 +116620,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 13,
+   "n_boxes": 23,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -117368,6 +117472,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 10,
      "stair_zone": 1,
      "wall": 1,
      "rail": 2,
@@ -117414,7 +117519,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 33,
+   "n_boxes": 35,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -118303,6 +118408,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 2,
      "stair_step": 5,
      "wall": 2,
      "rail": 6,
@@ -119664,7 +119770,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 26,
+   "n_boxes": 27,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -120663,6 +120769,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 1,
      "post": 13,
      "rail": 11,
      "stair_zone": 1
@@ -120705,7 +120812,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 11,
+   "n_boxes": 22,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -121452,6 +121559,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 11,
      "stair_zone": 3,
      "wall": 2,
      "post": 4,
@@ -121495,7 +121603,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 30,
+   "n_boxes": 43,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -121758,6 +121866,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 13,
      "stair_step": 13,
      "stair_zone": 2,
      "wall": 2,
@@ -121809,7 +121918,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 10,
+   "n_boxes": 28,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -122064,6 +122173,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 18,
      "stair_zone": 2,
      "wall": 4,
      "rail": 3
@@ -122105,7 +122215,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 13,
+   "n_boxes": 28,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -123205,6 +123315,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 15,
      "stair_zone": 3,
      "wall": 9
     },
@@ -123245,7 +123356,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 14,
+   "n_boxes": 24,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -124505,6 +124616,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 10,
      "stair_zone": 1,
      "rail": 4,
      "post": 8
@@ -124546,7 +124658,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 28,
+   "n_boxes": 29,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -125403,6 +125515,7 @@
     "primitive_counts": {
      "ground": 1,
      "wall": 26,
+     "tread": 1,
      "stair_zone": 1
     },
     "stairs": {
@@ -125447,7 +125560,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 22,
+   "n_boxes": 36,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -126491,6 +126604,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 14,
      "bench": 14,
      "stair_zone": 1,
      "rail": 2,
@@ -126534,7 +126648,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 22,
+   "n_boxes": 23,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -126999,6 +127113,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 1,
      "post": 8,
      "rail": 12,
      "stair_zone": 1
@@ -128508,7 +128623,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 33,
+   "n_boxes": 46,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -129171,6 +129286,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 13,
      "stair_zone": 2,
      "rail": 8,
      "post": 22
@@ -129212,7 +129328,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 13,
+   "n_boxes": 25,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -129971,6 +130087,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 12,
      "stair_zone": 1,
      "wall": 1,
      "rail": 2,
@@ -130017,7 +130134,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 33,
+   "n_boxes": 35,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -130934,6 +131051,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 2,
      "stair_step": 5,
      "wall": 2,
      "rail": 6,
@@ -132317,7 +132435,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 26,
+   "n_boxes": 27,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -133341,6 +133459,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 1,
      "post": 13,
      "rail": 11,
      "stair_zone": 1
@@ -133383,7 +133502,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 11,
+   "n_boxes": 20,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -134160,6 +134279,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 9,
      "stair_zone": 3,
      "wall": 2,
      "post": 4,
@@ -134203,7 +134323,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 27,
+   "n_boxes": 37,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -134982,6 +135102,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "tread": 10,
      "stair_step": 10,
      "stair_zone": 2,
      "wall": 2,
