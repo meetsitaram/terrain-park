@@ -1,0 +1,436 @@
+{
+ "stairfit_real_dn9_r123_t212_w120_none_pico1128_120045_dn9_0": {
+  "method": "real-fit: captured root and upper body, feet re-solved onto the measured flight (robot scale 12.3 / 21.2 cm)",
+  "take": "120045",
+  "take_seconds": [
+   3.26,
+   12.66
+  ],
+  "direction": "dn",
+  "risers": 9,
+  "rise": 0.1232,
+  "tread": 0.212,
+  "width": 1.2,
+  "lead_foot": "right",
+  "mirrored": false,
+  "metrics": {
+   "seconds": 9.4,
+   "plants": 12,
+   "on_tread": 1,
+   "clean": 11,
+   "overhang": 0.013,
+   "pen_stance": 0.009,
+   "pen_swing": 0.002,
+   "float": -0.0,
+   "slide": 0.012,
+   "slide_median": 0.004,
+   "max_jvel": 11.3,
+   "max_jvel_joint": "left_knee_joint",
+   "limit_frames": 0,
+   "limit_joints": []
+  }
+ },
+ "stairfit_real_dn9_r123_t212_w120_none_pico1128_120045_dn9_0_mir": {
+  "method": "real-fit: captured root and upper body, feet re-solved onto the measured flight (robot scale 12.3 / 21.2 cm)",
+  "take": "120045",
+  "take_seconds": [
+   3.26,
+   12.66
+  ],
+  "direction": "dn",
+  "risers": 9,
+  "rise": 0.1232,
+  "tread": 0.212,
+  "width": 1.2,
+  "lead_foot": "right",
+  "mirrored": true,
+  "metrics": {
+   "seconds": 9.4,
+   "plants": 12,
+   "on_tread": 1,
+   "clean": 11,
+   "overhang": 0.013,
+   "pen_stance": 0.009,
+   "pen_swing": 0.002,
+   "float": -0.0,
+   "slide": 0.012,
+   "slide_median": 0.004,
+   "max_jvel": 11.3,
+   "max_jvel_joint": "right_knee_joint",
+   "limit_frames": 0,
+   "limit_joints": []
+  }
+ },
+ "stairfit_real_dn9_r123_t212_w120_none_pico1128_120105_dn9_0": {
+  "method": "real-fit: captured root and upper body, feet re-solved onto the measured flight (robot scale 12.3 / 21.2 cm)",
+  "take": "120105",
+  "take_seconds": [
+   1.98,
+   12.56
+  ],
+  "direction": "dn",
+  "risers": 9,
+  "rise": 0.1232,
+  "tread": 0.212,
+  "width": 1.2,
+  "lead_foot": "left",
+  "mirrored": false,
+  "metrics": {
+   "seconds": 10.6,
+   "plants": 12,
+   "on_tread": 1,
+   "clean": 11,
+   "overhang": 0.013,
+   "pen_stance": 0.011,
+   "pen_swing": 0.004,
+   "float": -0.0,
+   "slide": 0.01,
+   "slide_median": 0.006,
+   "max_jvel": 11.6,
+   "max_jvel_joint": "right_knee_joint",
+   "limit_frames": 0,
+   "limit_joints": []
+  }
+ },
+ "stairfit_real_dn9_r123_t212_w120_none_pico1128_120105_dn9_0_mir": {
+  "method": "real-fit: captured root and upper body, feet re-solved onto the measured flight (robot scale 12.3 / 21.2 cm)",
+  "take": "120105",
+  "take_seconds": [
+   1.98,
+   12.56
+  ],
+  "direction": "dn",
+  "risers": 9,
+  "rise": 0.1232,
+  "tread": 0.212,
+  "width": 1.2,
+  "lead_foot": "left",
+  "mirrored": true,
+  "metrics": {
+   "seconds": 10.6,
+   "plants": 12,
+   "on_tread": 1,
+   "clean": 11,
+   "overhang": 0.013,
+   "pen_stance": 0.011,
+   "pen_swing": 0.004,
+   "float": -0.0,
+   "slide": 0.01,
+   "slide_median": 0.006,
+   "max_jvel": 11.6,
+   "max_jvel_joint": "left_knee_joint",
+   "limit_frames": 0,
+   "limit_joints": []
+  }
+ },
+ "stairfit_real_dn9_r123_t212_w120_none_pico1128_120209_dn9_1": {
+  "method": "real-fit: captured root and upper body, feet re-solved onto the measured flight (robot scale 12.3 / 21.2 cm)",
+  "take": "120209",
+  "take_seconds": [
+   13.44,
+   22.64
+  ],
+  "direction": "dn",
+  "risers": 9,
+  "rise": 0.1232,
+  "tread": 0.212,
+  "width": 1.2,
+  "lead_foot": "right",
+  "mirrored": false,
+  "metrics": {
+   "seconds": 9.2,
+   "plants": 12,
+   "on_tread": 3,
+   "clean": 11,
+   "overhang": 0.013,
+   "pen_stance": 0.01,
+   "pen_swing": 0.0,
+   "float": -0.0,
+   "slide": 0.01,
+   "slide_median": 0.007,
+   "max_jvel": 10.3,
+   "max_jvel_joint": "left_elbow_joint",
+   "limit_frames": 0,
+   "limit_joints": []
+  }
+ },
+ "stairfit_real_dn9_r123_t212_w120_none_pico1128_120209_dn9_1_mir": {
+  "method": "real-fit: captured root and upper body, feet re-solved onto the measured flight (robot scale 12.3 / 21.2 cm)",
+  "take": "120209",
+  "take_seconds": [
+   13.44,
+   22.64
+  ],
+  "direction": "dn",
+  "risers": 9,
+  "rise": 0.1232,
+  "tread": 0.212,
+  "width": 1.2,
+  "lead_foot": "right",
+  "mirrored": true,
+  "metrics": {
+   "seconds": 9.2,
+   "plants": 12,
+   "on_tread": 3,
+   "clean": 11,
+   "overhang": 0.013,
+   "pen_stance": 0.01,
+   "pen_swing": 0.0,
+   "float": -0.0,
+   "slide": 0.01,
+   "slide_median": 0.007,
+   "max_jvel": 10.3,
+   "max_jvel_joint": "right_elbow_joint",
+   "limit_frames": 0,
+   "limit_joints": []
+  }
+ },
+ "stairfit_real_up3_r123_t212_w120_none_pico1128_120404_up3_0": {
+  "method": "real-fit: captured root and upper body, feet re-solved onto the measured flight (robot scale 12.3 / 21.2 cm)",
+  "take": "120404",
+  "take_seconds": [
+   1.8,
+   6.28
+  ],
+  "direction": "up",
+  "risers": 3,
+  "rise": 0.1232,
+  "tread": 0.212,
+  "width": 1.2,
+  "lead_foot": "right",
+  "mirrored": false,
+  "metrics": {
+   "seconds": 4.5,
+   "plants": 6,
+   "on_tread": 4,
+   "clean": 6,
+   "overhang": 0.013,
+   "pen_stance": 0.005,
+   "pen_swing": 0.0,
+   "float": -0.0,
+   "slide": 0.006,
+   "slide_median": 0.002,
+   "max_jvel": 7.2,
+   "max_jvel_joint": "right_knee_joint",
+   "limit_frames": 0,
+   "limit_joints": []
+  }
+ },
+ "stairfit_real_up3_r123_t212_w120_none_pico1128_120404_up3_0_mir": {
+  "method": "real-fit: captured root and upper body, feet re-solved onto the measured flight (robot scale 12.3 / 21.2 cm)",
+  "take": "120404",
+  "take_seconds": [
+   1.8,
+   6.28
+  ],
+  "direction": "up",
+  "risers": 3,
+  "rise": 0.1232,
+  "tread": 0.212,
+  "width": 1.2,
+  "lead_foot": "right",
+  "mirrored": true,
+  "metrics": {
+   "seconds": 4.5,
+   "plants": 6,
+   "on_tread": 4,
+   "clean": 6,
+   "overhang": 0.013,
+   "pen_stance": 0.005,
+   "pen_swing": 0.0,
+   "float": -0.0,
+   "slide": 0.006,
+   "slide_median": 0.002,
+   "max_jvel": 7.2,
+   "max_jvel_joint": "left_knee_joint",
+   "limit_frames": 0,
+   "limit_joints": []
+  }
+ },
+ "stairfit_real_up4_r123_t212_w120_none_pico1128_120254_up4_1": {
+  "method": "real-fit: captured root and upper body, feet re-solved onto the measured flight (robot scale 12.3 / 21.2 cm)",
+  "take": "120254",
+  "take_seconds": [
+   4.6,
+   10.22
+  ],
+  "direction": "up",
+  "risers": 4,
+  "rise": 0.1232,
+  "tread": 0.212,
+  "width": 1.2,
+  "lead_foot": "right",
+  "mirrored": false,
+  "metrics": {
+   "seconds": 5.6,
+   "plants": 7,
+   "on_tread": 3,
+   "clean": 7,
+   "overhang": 0.013,
+   "pen_stance": 0.005,
+   "pen_swing": 0.0,
+   "float": -0.0,
+   "slide": 0.004,
+   "slide_median": 0.002,
+   "max_jvel": 6.2,
+   "max_jvel_joint": "right_knee_joint",
+   "limit_frames": 0,
+   "limit_joints": []
+  }
+ },
+ "stairfit_real_up4_r123_t212_w120_none_pico1128_120254_up4_1_mir": {
+  "method": "real-fit: captured root and upper body, feet re-solved onto the measured flight (robot scale 12.3 / 21.2 cm)",
+  "take": "120254",
+  "take_seconds": [
+   4.6,
+   10.22
+  ],
+  "direction": "up",
+  "risers": 4,
+  "rise": 0.1232,
+  "tread": 0.212,
+  "width": 1.2,
+  "lead_foot": "right",
+  "mirrored": true,
+  "metrics": {
+   "seconds": 5.6,
+   "plants": 7,
+   "on_tread": 3,
+   "clean": 7,
+   "overhang": 0.013,
+   "pen_stance": 0.005,
+   "pen_swing": 0.0,
+   "float": -0.0,
+   "slide": 0.004,
+   "slide_median": 0.002,
+   "max_jvel": 6.2,
+   "max_jvel_joint": "left_knee_joint",
+   "limit_frames": 0,
+   "limit_joints": []
+  }
+ },
+ "stairfit_real_up9_r123_t212_w120_none_pico1128_120024_up9_0": {
+  "method": "real-fit: captured root and upper body, feet re-solved onto the measured flight (robot scale 12.3 / 21.2 cm)",
+  "take": "120024",
+  "take_seconds": [
+   4.06,
+   14.08
+  ],
+  "direction": "up",
+  "risers": 9,
+  "rise": 0.1232,
+  "tread": 0.212,
+  "width": 1.2,
+  "lead_foot": "left",
+  "mirrored": false,
+  "metrics": {
+   "seconds": 10.0,
+   "plants": 12,
+   "on_tread": 4,
+   "clean": 12,
+   "overhang": 0.013,
+   "pen_stance": 0.004,
+   "pen_swing": 0.0,
+   "float": -0.0,
+   "slide": 0.003,
+   "slide_median": 0.001,
+   "max_jvel": 7.9,
+   "max_jvel_joint": "right_knee_joint",
+   "limit_frames": 0,
+   "limit_joints": []
+  }
+ },
+ "stairfit_real_up9_r123_t212_w120_none_pico1128_120024_up9_0_mir": {
+  "method": "real-fit: captured root and upper body, feet re-solved onto the measured flight (robot scale 12.3 / 21.2 cm)",
+  "take": "120024",
+  "take_seconds": [
+   4.06,
+   14.08
+  ],
+  "direction": "up",
+  "risers": 9,
+  "rise": 0.1232,
+  "tread": 0.212,
+  "width": 1.2,
+  "lead_foot": "left",
+  "mirrored": true,
+  "metrics": {
+   "seconds": 10.0,
+   "plants": 12,
+   "on_tread": 4,
+   "clean": 12,
+   "overhang": 0.013,
+   "pen_stance": 0.004,
+   "pen_swing": 0.0,
+   "float": -0.0,
+   "slide": 0.003,
+   "slide_median": 0.001,
+   "max_jvel": 7.9,
+   "max_jvel_joint": "left_knee_joint",
+   "limit_frames": 0,
+   "limit_joints": []
+  }
+ },
+ "stairfit_real_up9_r123_t212_w150_none_pico1128_120005_up9_0": {
+  "method": "real-fit: captured root and upper body, feet re-solved onto the measured flight (robot scale 12.3 / 21.2 cm)",
+  "take": "120005",
+  "take_seconds": [
+   4.78,
+   13.86
+  ],
+  "direction": "up",
+  "risers": 9,
+  "rise": 0.1232,
+  "tread": 0.212,
+  "width": 1.5,
+  "lead_foot": "right",
+  "mirrored": false,
+  "metrics": {
+   "seconds": 9.1,
+   "plants": 12,
+   "on_tread": 4,
+   "clean": 12,
+   "overhang": 0.013,
+   "pen_stance": 0.006,
+   "pen_swing": 0.0,
+   "float": -0.0,
+   "slide": 0.008,
+   "slide_median": 0.001,
+   "max_jvel": 14.3,
+   "max_jvel_joint": "left_knee_joint",
+   "limit_frames": 0,
+   "limit_joints": []
+  }
+ },
+ "stairfit_real_up9_r123_t212_w150_none_pico1128_120005_up9_0_mir": {
+  "method": "real-fit: captured root and upper body, feet re-solved onto the measured flight (robot scale 12.3 / 21.2 cm)",
+  "take": "120005",
+  "take_seconds": [
+   4.78,
+   13.86
+  ],
+  "direction": "up",
+  "risers": 9,
+  "rise": 0.1232,
+  "tread": 0.212,
+  "width": 1.5,
+  "lead_foot": "right",
+  "mirrored": true,
+  "metrics": {
+   "seconds": 9.1,
+   "plants": 12,
+   "on_tread": 4,
+   "clean": 12,
+   "overhang": 0.013,
+   "pen_stance": 0.006,
+   "pen_swing": 0.0,
+   "float": -0.0,
+   "slide": 0.008,
+   "slide_median": 0.001,
+   "max_jvel": 14.3,
+   "max_jvel_joint": "right_knee_joint",
+   "limit_frames": 0,
+   "limit_joints": []
+  }
+ }
+}

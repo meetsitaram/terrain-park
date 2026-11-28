@@ -272,13 +272,13 @@ def optimize_swings(pos, rot, o, runs, course, kin, rng):
             o[e0:a1, f] += np.stack([np.interp(tt, knots_t, Dz[:, i]) for i in range(3)], -1)
 
 
-def root_height(q, xy, pos, rot, o, runs, kin):
+def root_height(q, xy, pos, rot, o, runs, kin, follow=True, toe_reach=True):
     """(T,) root height: the motion's own, raised by the mean of the two feet's height offsets (held through a plant,
     eased through a swing: stepping up, the root is half a riser up when the leading foot lands and the trailing leg pushes
     it the rest; stepping down the same in reverse), then lowered wherever that is beyond a supporting leg's reach (on its
     toe) from the root's new position xy (T, 2)."""
     T = len(q)
-    z = q[:, 2] + _box(o[:, :, 2].mean(1), ROOT_SMOOTH)
+    z = q[:, 2] + (_box(o[:, :, 2].mean(1), ROOT_SMOOTH) if follow else 0.0)      # follow=False: the caller placed the root
     cap = np.full(T, np.inf)
     since = np.full((T, 2), -1)                    # the frame each foot's current plant began (-1: swinging)
     for f in range(2):
@@ -292,7 +292,7 @@ def root_height(q, xy, pos, rot, o, runs, kin):
             h = Rot.from_quat(q[a:e][:, [4, 5, 6, 3]]).apply(kin.hip_local[f])
             ank = pos[a:e, f] + o[a:e, f]
             toe = kin.sole_at(ank, rot[a:e, f], f)[:, kin.ball].mean(1)
-            trailing = since[a:e, 1 - f] > a
+            trailing = (since[a:e, 1 - f] > a) & toe_reach                    # toe_reach=False: every supporting leg reaches its ankle
             p_ = np.where(trailing[:, None], toe, ank)
             reach = np.where(trailing, kin.toe_len, kin.leg_len) - LEG_SLACK
             dd = np.linalg.norm(p_[:, :2] - xy[a:e] - h[:, :2], axis=1)
@@ -394,6 +394,25 @@ def ground_plants(pos, rot, o, runs, tops, kin):
         o[:, f, 2] += c
 
 
+def pin_plants(pos, rot, o, runs, refs, kin):
+    """Adds to o (T, 2, 3) what keeps each plant's toe point where it is at the plant's reference frame (refs[f][i]), in
+    every frame of the plant: a captured stance foot slides (on stairs Pico lets it creep along the climb by tens of cm).
+    The foot may still pivot about its toe (heel-off). Eased between plants like the offsets themselves."""
+    T = len(pos)
+    for f in range(2):
+        bl = kin.sole_local[f][kin.ball].mean(0)
+        ball = pos[:, f] + np.einsum("tij,j->ti", rot[:, f], bl)
+        c = np.zeros((T, 2))
+        for (a, e), m in zip(runs[f], refs[f]):
+            c[a:e] = (ball[m] - ball[a:e])[:, :2]
+        c[:runs[f][0][0]] = c[runs[f][0][0]]
+        c[runs[f][-1][1]:] = c[runs[f][-1][1] - 1]
+        for (_, e), (a1, _) in zip(runs[f], runs[f][1:]):
+            sm = _smooth(np.linspace(0, 1, a1 - e + 2)[1:-1])[:, None]
+            c[e:a1] = c[e - 1] + sm * (c[a1] - c[e - 1])
+        o[:, f, :2] += c
+
+
 def trim_swings(pos, rot, o, runs, course, kin):
     """Lowers a swing that passes far higher than it needs to (a walk's own high step on top of the rise to the next
     tread: the knee folds to its limit and snaps open at the landing): SWING_TRIM of what each frame has over TRIM_KEEP
@@ -410,24 +429,34 @@ def trim_swings(pos, rot, o, runs, course, kin):
             o[e0:a1, f, 2] -= np.minimum(low, np.maximum(exc - 0.6 * TRIM_KEEP, 0.0)) * lift_profile(a1 - e0)
 
 
-def apply_offsets(q, pos, rot, runs, offs, turns, course, kin, seed=0, tops=None):
+def apply_offsets(q, pos, rot, runs, offs, turns, course, kin, seed=0, tops=None, pin=None, root_follow=True, swings=True, warm_own=True, toe_reach=True):
     """Move each foot plant by its offset, turn it by its rotation, and solve the motion around that (module doc).
 
     q (T, 38) the motion, pos / rot (T, 2, 3) / (T, 2, 3, 3) its ankle poses, runs[f] the plants of foot f, offs[f][i]
     (3,) the move of plant i, turns[f][i] (3,) its rotation (rotation vector, world frame, applied before the motion's
     ankle rotation). tops[f][i]: the surface height under plant i; given, the plant's lowest sole point is kept on it
-    in every frame (ground_plants). Returns (qpos (T, 38), sole-point miss (T, 2), toe-point miss (T, 2), stance mask (T, 2))."""
+    in every frame (ground_plants). pin[f][i]: plant i's reference frame; given, the plant's toe point is held where it is
+    at that frame (pin_plants: for captured stances that slide). root_follow=False: the root's path in q is kept as given
+    (the caller has placed it; only its height is lowered where a supporting leg cannot reach). swings=False: the swing
+    paths in pos are kept as given (no trimming, no optimisation, no clearance repair: the caller has designed them).
+    toe_reach=False: the root is kept within reach of every supporting ankle, the trailing foot's too (no standing on
+    the toe with a straight knee, which snaps at lift-off). warm_own=False: each frame's legs are solved from the previous frame's only (for a motion whose own legs are not worth
+    starting from: the solution then never jumps between the two starts). Returns (qpos (T, 38), sole-point miss (T, 2), toe-point miss (T, 2), stance mask (T, 2))."""
     T = len(q)
     o = np.stack([offset_curve(T, runs[f], offs[f], pos[:, f]) for f in range(2)], 1)      # (T, 2, 3)
     tv = np.stack([offset_curve(T, runs[f], turns[f], pos[:, f]) for f in range(2)], 1)    # (T, 2, 3)
     rot = np.einsum("tfij,tfjk->tfik", Rot.from_rotvec(tv.reshape(-1, 3)).as_matrix().reshape(T, 2, 3, 3), rot)
     base = q.copy()
-    base[:, :2] += _box(o[:, :, :2].mean(1), ROOT_SMOOTH)                     # the root goes with the mean of the feet
+    if root_follow:
+        base[:, :2] += _box(o[:, :, :2].mean(1), ROOT_SMOOTH)                 # the root goes with the mean of the feet
+    if pin is not None:
+        pin_plants(pos, rot, o, runs, pin, kin)
     if tops is not None:
         ground_plants(pos, rot, o, runs, tops, kin)
-    base[:, 2] = root_height(q, base[:, :2], pos, rot, o, runs, kin)
-    trim_swings(pos, rot, o, runs, course, kin)
-    optimize_swings(pos, rot, o, runs, course, kin, np.random.default_rng(seed))
+    base[:, 2] = root_height(q, base[:, :2], pos, rot, o, runs, kin, follow=root_follow, toe_reach=toe_reach)
+    if swings:
+        trim_swings(pos, rot, o, runs, course, kin)
+        optimize_swings(pos, rot, o, runs, course, kin, np.random.default_rng(seed))
     # no target sole below the terrain in any frame: raise by the depth, eased so the raise covers every frame that needs it
     win = np.hanning(2 * SINK_EASE + 3)[1:-1]
     win /= win.sum()
@@ -450,7 +479,7 @@ def apply_offsets(q, pos, rot, runs, offs, turns, course, kin, seed=0, tops=None
         """Legs warm-started from the previous frame's and from the motion's own; the lower cost kept (a warm start alone
         can stay in a crouch the free root sinks into)."""
         best = None
-        for legs in (prev[L], q[t, L]):
+        for legs in ((prev[L], q[t, L]) if warm_own else (prev[L],)):
             x = ref[t].copy()
             x[L] = legs
             sol, m_, pm = mp.solve(x, pos[t] + o[t], rot[t], wts[t], root=root)
@@ -471,7 +500,7 @@ def apply_offsets(q, pos, rot, runs, offs, turns, course, kin, seed=0, tops=None
         _, _, solved = kin.feet(out)
         shin = kin.shins(out) - [0.0, 0.0, SHIN_R]
         lifted = False
-        for f in range(2):
+        for f in range(2 if swings else 0):
             for (_, e0), (a1, _) in zip(runs[f], runs[f][1:]):
                 sp, sh = solved[e0:a1, f], shin[e0:a1, f]
                 d = (pos[a1 - 1, f] + o[a1 - 1, f] - pos[e0, f] - o[e0, f])[:2]
@@ -482,6 +511,13 @@ def apply_offsets(q, pos, rot, runs, offs, turns, course, kin, seed=0, tops=None
                 need = min(float((short * np.minimum(ramp * 4, 1.0)[:, None]).max()), MAX_LIFT)
                 if need > 0.002:
                     o[e0:a1, f, 2] += need * lift_profile(a1 - e0)
+                    lifted = True
+        if not swings:                                   # designed swings: only what the solved feet still sink is repaired (a
+            for f in range(2):                           # foot the leg cannot hold flat tips onto its toe and the toe dips in)
+                need = np.maximum((ground(course, solved[:, f]) - solved[:, f, :, 2]).max(1) - SINK_TOL, 0.0)
+                if need.max() > 0.002:
+                    need = np.max([np.roll(np.pad(need, SINK_EASE), s_)[SINK_EASE:-SINK_EASE] for s_ in range(-SINK_EASE, SINK_EASE + 1)], 0)
+                    o[:, f, 2] += np.convolve(np.pad(need, SINK_EASE, mode="edge"), win, "valid")
                     lifted = True
         if not lifted:
             break
