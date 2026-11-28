@@ -1,0 +1,511 @@
+{
+ "note": "Surface colours of this set's props by box / mesh label (written by terrains/generator/addons/write_materials.py). First match in list order: label equal, or equal to the part before ':', or a prefix of the label.",
+ "labels": [
+  {
+   "label": "ground",
+   "material": "floor",
+   "rgba": null
+  },
+  {
+   "label": "stair_step",
+   "material": "oak tread",
+   "rgba": [
+    0.66,
+    0.53,
+    0.38,
+    1
+   ]
+  },
+  {
+   "label": "stair_body",
+   "material": "painted stair body",
+   "rgba": [
+    0.8,
+    0.78,
+    0.73,
+    1
+   ]
+  },
+  {
+   "label": "stair_side:wall",
+   "material": "painted stair wall",
+   "rgba": [
+    0.8,
+    0.78,
+    0.73,
+    1
+   ]
+  },
+  {
+   "label": "stair_side:handrail",
+   "material": "brushed steel",
+   "rgba": [
+    0.6,
+    0.61,
+    0.62,
+    1
+   ]
+  },
+  {
+   "label": "stair_side:post",
+   "material": "walnut post",
+   "rgba": [
+    0.4,
+    0.3,
+    0.21,
+    1
+   ]
+  },
+  {
+   "label": "ring_sector",
+   "material": "concrete",
+   "rgba": [
+    0.66,
+    0.65,
+    0.62,
+    1
+   ]
+  },
+  {
+   "label": "wedge",
+   "material": "plywood",
+   "rgba": [
+    0.76,
+    0.64,
+    0.47,
+    1
+   ]
+  },
+  {
+   "label": "rail_fence:post",
+   "material": "weathered wood",
+   "rgba": [
+    0.45,
+    0.37,
+    0.28,
+    1
+   ]
+  },
+  {
+   "label": "rail_fence:rail",
+   "material": "weathered wood",
+   "rgba": [
+    0.52,
+    0.43,
+    0.32,
+    1
+   ]
+  },
+  {
+   "label": "brace_stand:board",
+   "material": "pine",
+   "rgba": [
+    0.79,
+    0.67,
+    0.48,
+    1
+   ]
+  },
+  {
+   "label": "brace_stand",
+   "material": "pine, dark",
+   "rgba": [
+    0.58,
+    0.47,
+    0.34,
+    1
+   ]
+  },
+  {
+   "label": "beam_support",
+   "material": "dark wood",
+   "rgba": [
+    0.36,
+    0.28,
+    0.21,
+    1
+   ]
+  },
+  {
+   "label": "beam",
+   "material": "4x4 lumber / log",
+   "rgba": [
+    0.55,
+    0.4,
+    0.27,
+    1
+   ]
+  },
+  {
+   "label": "corridor_side:wall",
+   "material": "painted wall",
+   "rgba": [
+    0.76,
+    0.73,
+    0.66,
+    1
+   ]
+  },
+  {
+   "label": "corridor_side",
+   "material": "dark wood",
+   "rgba": [
+    0.42,
+    0.33,
+    0.25,
+    1
+   ]
+  },
+  {
+   "label": "chair",
+   "material": "furniture wood",
+   "rgba": [
+    0.44,
+    0.31,
+    0.22,
+    1
+   ]
+  },
+  {
+   "label": "table",
+   "material": "furniture wood, light",
+   "rgba": [
+    0.63,
+    0.49,
+    0.34,
+    1
+   ]
+  },
+  {
+   "label": "door_leaf",
+   "material": "door wood",
+   "rgba": [
+    0.58,
+    0.44,
+    0.31,
+    1
+   ]
+  },
+  {
+   "label": "door_header",
+   "material": "painted trim",
+   "rgba": [
+    0.86,
+    0.85,
+    0.82,
+    1
+   ]
+  },
+  {
+   "label": "wall",
+   "material": "painted interior wall",
+   "rgba": [
+    0.84,
+    0.82,
+    0.77,
+    1
+   ]
+  },
+  {
+   "label": "pillar",
+   "material": "concrete",
+   "rgba": [
+    0.62,
+    0.61,
+    0.58,
+    1
+   ]
+  },
+  {
+   "label": "stone",
+   "material": "concrete",
+   "rgba": [
+    0.62,
+    0.61,
+    0.58,
+    1
+   ]
+  },
+  {
+   "label": "deck",
+   "material": "plywood deck",
+   "rgba": [
+    0.72,
+    0.62,
+    0.47,
+    1
+   ]
+  },
+  {
+   "label": "crossed_4x4",
+   "material": "4x4 lumber",
+   "rgba": [
+    0.55,
+    0.4,
+    0.27,
+    1
+   ]
+  },
+  {
+   "label": "loose:brick",
+   "material": "brick",
+   "rgba": [
+    0.62,
+    0.33,
+    0.25,
+    1
+   ]
+  },
+  {
+   "label": "loose:paver",
+   "material": "concrete paver",
+   "rgba": [
+    0.64,
+    0.63,
+    0.6,
+    1
+   ]
+  },
+  {
+   "label": "loose:tile",
+   "material": "ceramic tile",
+   "rgba": [
+    0.78,
+    0.76,
+    0.7,
+    1
+   ]
+  },
+  {
+   "label": "loose:shard",
+   "material": "ceramic shard",
+   "rgba": [
+    0.74,
+    0.72,
+    0.66,
+    1
+   ]
+  },
+  {
+   "label": "loose:pipe",
+   "material": "steel pipe",
+   "rgba": [
+    0.48,
+    0.5,
+    0.52,
+    1
+   ]
+  },
+  {
+   "label": "loose:block",
+   "material": "concrete block",
+   "rgba": [
+    0.6,
+    0.59,
+    0.56,
+    1
+   ]
+  },
+  {
+   "label": "loose",
+   "material": "lumber offcut",
+   "rgba": [
+    0.68,
+    0.55,
+    0.38,
+    1
+   ]
+  },
+  {
+   "label": "paving_slab",
+   "material": "paving stone",
+   "rgba": [
+    0.66,
+    0.65,
+    0.62,
+    1
+   ]
+  },
+  {
+   "label": "slab",
+   "material": "concrete slab",
+   "rgba": [
+    0.66,
+    0.65,
+    0.62,
+    1
+   ]
+  },
+  {
+   "label": "platform",
+   "material": "plywood platform",
+   "rgba": [
+    0.72,
+    0.62,
+    0.47,
+    1
+   ]
+  },
+  {
+   "label": "tread",
+   "material": "oak tread",
+   "rgba": [
+    0.66,
+    0.53,
+    0.38,
+    1
+   ]
+  },
+  {
+   "label": "step",
+   "material": "concrete step",
+   "rgba": [
+    0.7,
+    0.69,
+    0.66,
+    1
+   ]
+  },
+  {
+   "label": "bench",
+   "material": "bench wood",
+   "rgba": [
+    0.5,
+    0.38,
+    0.27,
+    1
+   ]
+  },
+  {
+   "label": "bush",
+   "material": "foliage",
+   "rgba": [
+    0.25,
+    0.42,
+    0.22,
+    1
+   ]
+  },
+  {
+   "label": "plant",
+   "material": "foliage",
+   "rgba": [
+    0.28,
+    0.46,
+    0.25,
+    1
+   ]
+  },
+  {
+   "label": "lawn",
+   "material": "grass",
+   "rgba": [
+    0.33,
+    0.5,
+    0.27,
+    1
+   ]
+  },
+  {
+   "label": "rock",
+   "material": "rock",
+   "rgba": [
+    0.5,
+    0.49,
+    0.47,
+    1
+   ]
+  },
+  {
+   "label": "tyre",
+   "material": "rubber",
+   "rgba": [
+    0.12,
+    0.12,
+    0.13,
+    1
+   ]
+  },
+  {
+   "label": "car",
+   "material": "car paint",
+   "rgba": [
+    0.35,
+    0.4,
+    0.48,
+    1
+   ]
+  },
+  {
+   "label": "post",
+   "material": "weathered wood",
+   "rgba": [
+    0.45,
+    0.37,
+    0.28,
+    1
+   ]
+  },
+  {
+   "label": "rail",
+   "material": "weathered wood",
+   "rgba": [
+    0.52,
+    0.43,
+    0.32,
+    1
+   ]
+  },
+  {
+   "label": "stair_zone",
+   "material": "marker, not geometry (never drawn)",
+   "rgba": null
+  },
+  {
+   "label": "cylinder",
+   "material": "steel",
+   "rgba": [
+    0.48,
+    0.5,
+    0.52,
+    1
+   ]
+  },
+  {
+   "label": "box",
+   "material": "cardboard",
+   "rgba": [
+    0.63,
+    0.5,
+    0.34,
+    1
+   ]
+  }
+ ],
+ "blocks": {
+  "homes": [
+   0.43,
+   0.47,
+   0.54,
+   1
+  ],
+  "street_front": [
+   0.6,
+   0.59,
+   0.56,
+   1
+  ]
+ },
+ "block_default": [
+  0.62,
+  0.61,
+  0.58,
+  1
+ ],
+ "default": [
+  0.6,
+  0.58,
+  0.54,
+  1
+ ]
+}

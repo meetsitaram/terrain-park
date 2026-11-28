@@ -85,3 +85,10 @@ level - `driveway` (flat ramp up to a pad and down at another slope, with a cros
 `rolling_hills` (6-10 soft humps), `mound` (one rounded hill with a shoulder), `berms` (2-4 rounded ridges across the path). Typical slope
 4-7 deg at level 0 to 11-20 deg at level 9; the ground is in the floor raster and is zero at the tile edge. Each tile also has 2-6 bushes (label `bush`, not in the raster, 0.5-1.0 m tall) at least 0.75 m clear of the base routes: clutter for a camera to see. 810 routes: 280 straight
 and diagonal, 280 turn-in-place copies, 250 curved.
+
+## Prop colours: materials.json (user, 2026-11-28: "have texture for them as part of the map props itself")
+`materials.json` gives the surface colour and a material name for every box / mesh label of the set (oak treads for
+`stair_step`, a painted body for `stair_body`, lumber for the 4x4s, ...). Renderers read it instead of keeping their own table, and
+must draw the boxes that are outside the raster (`box_in_raster` false, role > 0): the overhanging boards of nosed_stairs and
+real_stairs exist only there. Written by `terrains/generator/addons/write_materials.py <set dir>`; edit the table in that script.
+
