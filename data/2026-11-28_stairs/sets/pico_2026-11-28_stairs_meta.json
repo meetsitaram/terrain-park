@@ -1,0 +1,252 @@
+{
+ "pico_stairs_120005": {
+  "start": "floor",
+  "levels": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "steps": 9,
+  "seconds": 16.1,
+  "footholds_vs_tread_centre_cm": {
+   "median": 1.0,
+   "worst": 2.4
+  },
+  "rise": 0.1232,
+  "run": 0.212,
+  "width": 0.82,
+  "root_dz": 0.0,
+  "checks": {
+   "planted_sink_max_cm": 0.7,
+   "planted_float_max_cm": 0.8,
+   "planted_frames_off_over_2cm": 0,
+   "planted_frames": 838,
+   "swing_sink_max_cm": 1.3,
+   "swing_frames_sink_over_2cm": 0
+  }
+ },
+ "pico_stairs_120024": {
+  "start": "floor",
+  "levels": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "steps": 9,
+  "seconds": 14.6,
+  "footholds_vs_tread_centre_cm": {
+   "median": 1.2,
+   "worst": 3.8
+  },
+  "rise": 0.1232,
+  "run": 0.212,
+  "width": 0.82,
+  "root_dz": 0.0,
+  "checks": {
+   "planted_sink_max_cm": 0.9,
+   "planted_float_max_cm": 0.6,
+   "planted_frames_off_over_2cm": 0,
+   "planted_frames": 690,
+   "swing_sink_max_cm": 2.4,
+   "swing_frames_sink_over_2cm": 1
+  }
+ },
+ "pico_stairs_120045": {
+  "start": "landing",
+  "levels": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "steps": 9,
+  "seconds": 13.8,
+  "footholds_vs_tread_centre_cm": {
+   "median": 0.7,
+   "worst": 4.0
+  },
+  "rise": 0.1232,
+  "run": 0.212,
+  "width": 0.82,
+  "root_dz": 0.0,
+  "checks": {
+   "planted_sink_max_cm": 1.4,
+   "planted_float_max_cm": 5.0,
+   "planted_frames_off_over_2cm": 14,
+   "planted_frames": 733,
+   "swing_sink_max_cm": 1.6,
+   "swing_frames_sink_over_2cm": 0
+  }
+ },
+ "pico_stairs_120105": {
+  "start": "landing",
+  "levels": [
+   0,
+   1,
+   2,
+   4,
+   6,
+   7,
+   8,
+   9
+  ],
+  "steps": 9,
+  "seconds": 13.3,
+  "footholds_vs_tread_centre_cm": {
+   "median": 1.1,
+   "worst": 10.4
+  },
+  "rise": 0.1232,
+  "run": 0.212,
+  "width": 0.82,
+  "root_dz": 0.0,
+  "checks": {
+   "planted_sink_max_cm": 3.7,
+   "planted_float_max_cm": 23.9,
+   "planted_frames_off_over_2cm": 61,
+   "planted_frames": 681,
+   "swing_sink_max_cm": 3.9,
+   "swing_frames_sink_over_2cm": 2
+  }
+ },
+ "pico_stairs_120222": {
+  "start": "floor",
+  "levels": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "steps": 5,
+  "seconds": 6.3,
+  "footholds_vs_tread_centre_cm": {
+   "median": 0.8,
+   "worst": 2.4
+  },
+  "rise": 0.1232,
+  "run": 0.212,
+  "width": 0.82,
+  "root_dz": 0.0,
+  "checks": {
+   "planted_sink_max_cm": 1.7,
+   "planted_float_max_cm": 0.7,
+   "planted_frames_off_over_2cm": 0,
+   "planted_frames": 166,
+   "swing_sink_max_cm": 1.7,
+   "swing_frames_sink_over_2cm": 0
+  }
+ },
+ "pico_stairs_120404": {
+  "start": "floor",
+  "levels": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "steps": 4,
+  "seconds": 14.2,
+  "footholds_vs_tread_centre_cm": {
+   "median": 0.6,
+   "worst": 6.2
+  },
+  "rise": 0.1232,
+  "run": 0.212,
+  "width": 0.82,
+  "root_dz": 0.0,
+  "checks": {
+   "planted_sink_max_cm": 2.8,
+   "planted_float_max_cm": 0.6,
+   "planted_frames_off_over_2cm": 19,
+   "planted_frames": 789,
+   "swing_sink_max_cm": 1.8,
+   "swing_frames_sink_over_2cm": 0
+  }
+ },
+ "pico_stairs_120427": {
+  "start": "floor",
+  "levels": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "steps": 7,
+  "seconds": 19.0,
+  "footholds_vs_tread_centre_cm": {
+   "median": 1.3,
+   "worst": 21.5
+  },
+  "rise": 0.1232,
+  "run": 0.212,
+  "width": 0.82,
+  "root_dz": 0.0,
+  "checks": {
+   "planted_sink_max_cm": 12.3,
+   "planted_float_max_cm": 12.3,
+   "planted_frames_off_over_2cm": 40,
+   "planted_frames": 704,
+   "swing_sink_max_cm": 11.5,
+   "swing_frames_sink_over_2cm": 8
+  }
+ },
+ "pico_stairs_120459": {
+  "start": "landing",
+  "levels": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "steps": 8,
+  "seconds": 25.9,
+  "footholds_vs_tread_centre_cm": {
+   "median": 0.7,
+   "worst": 8.4
+  },
+  "rise": 0.1232,
+  "run": 0.212,
+  "width": 0.82,
+  "root_dz": 0.0,
+  "checks": {
+   "planted_sink_max_cm": 3.8,
+   "planted_float_max_cm": 61.6,
+   "planted_frames_off_over_2cm": 35,
+   "planted_frames": 1231,
+   "swing_sink_max_cm": 5.3,
+   "swing_frames_sink_over_2cm": 8
+  }
+ }
+}
