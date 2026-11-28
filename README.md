@@ -83,6 +83,10 @@ Sizes: Pico data and catalogue about 170 MB; `terrains/` 18 MB, `apparatus/` 2.6
 
 ## Pico captures
 
+The whole pipeline is in this repo: `capture/` records from the headset and retargets to the X2 (`capture/README.md`), `tools/pico/`
+cuts the takes into clips, removes foot slide, fits props to the motion and builds the training sets (`tools/pico/README.md`),
+and `data/` holds the raw tapes, the retargets and the sets.
+
 | Path | What |
 | --- | --- |
 | `data/<date>/raw/record_*.npz` | Raw Pico takes: 24 SMPL joints per sample (positions + orientations), headset and controllers |

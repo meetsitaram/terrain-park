@@ -5,7 +5,7 @@ retargeted to the AgiBot X2 (wide-stance default). For ACP reference motions (in
 
 - `raw/record_*.npz` - the full raw Pico sessions (24-joint body, headset, controllers) at device rate. File times are local
   (2026-11-27 PST). Takes up to 22:32:02 are the in-place turn session, later ones the stepping-stone session.
-- `x2/pico_from_<time>.npz` - each take retargeted to the X2 (t, q by joint name, root pose, 50 Hz):
+- `x2/pico_from_<time>.npz` - each take retargeted to the X2 (t, q by joint name, root pose, 50 Hz), with `capture/pico_mocap.py` of this repo:
   `python scripts/pico_mocap.py --tape raw/record_<time>.npz --headless 999`.
 - `manifest.json` - per take: session, category, turn angle, travel, steps (lift-offs), alternating steps, step height.
   Categories: `turn_in_place` (stepping turns, feet below 18 cm), `turn_in_place_high_step` (feet 18-35 cm: turns made to clear
