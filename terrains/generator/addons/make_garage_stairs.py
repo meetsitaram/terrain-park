@@ -14,22 +14,22 @@ edges; sage-green steel guards on both sides of both flights and on the open edg
 posts, a top rail, a second rail under it, a bottom rail, vertical pickets between the bottom and the second rail, and a round
 handrail on the walking side of every flight guard, with a short level return at both ends.
 
-Two sizes (level) x four variants (seeds 1000000 + 100 * level + variant):
-  L0  robot scale: every length x 0.684 (the human-to-X2 ratio of the retarget) - riser 0.123 m, tread 0.212 m. The stair the
-      retargeted X2 stair clips are fitted to.
-  L1  real size: riser 0.18 m, tread (nosing to nosing) 0.31 m, as measured.
-  v0  base            as photographed: wall on the right of the first flight, turn to the left, width 1.30 m (x scale)
-  v1  mirrored_open   mirror image (turn to the right), no wall: guards on both sides
-  v2  narrow          width - 10 %, wall, turn to the left
-  v3  wide_mirrored   width + 10 %, mirror image with its wall (on the left of the first flight)
-Riser and tread are the same in all four; only v0 is the measured stair in every respect.
+Four tiles (user, 2026-11-28: "have 4 sets - two at x2 retargetted scale, and 2 at real scale - one of each with bricks next
+to the rails and one with just the side rails"); seeds 1000000 + 100 * level + variant, nothing is random:
+  garage_stairs_robot_scale_wall        L0 v0  every length x 0.684 (the human-to-X2 ratio of the retarget): riser 0.123 m,
+                                               tread 0.212 m - the stair the retargeted X2 stair clips are fitted to; the
+                                               block wall beside the guard of the first flight, as photographed
+  garage_stairs_robot_scale_rails_only  L0 v1  the same without the wall: guards on both sides of both flights
+  garage_stairs_real_size_wall          L1 v0  riser 0.18 m, tread (nosing to nosing) 0.31 m, as measured; with the wall
+  garage_stairs_real_size_rails_only    L1 v1  real size without the wall
+All four: the wall (if any) on the right of the first flight, the turn to the left, flight width 1.30 m x scale.
 
 What is measured and what is estimated (real size; see ../../extended_v5_train/README.md):
   measured   riser 0.18 m (7 in), tread 0.31 m nosing to nosing, 9 risers a flight, strip 0.10 m (4 in) deep, its front edge
              about 1.5 cm behind the nosing (the two tape photos in data/2026-11-28_stairs/photos)
   estimated  flight width 1.30 m, landing depth = that width, 0.10 m between the flights, guard 1.07 m (42 in) and handrail
              0.90 m above the nosing line, pickets every 0.115 m, posts every 4 treads, wall 0.20 m thick to 2.0 m above the
-             landing, strip 3 mm proud of the tread
+             landing (its lowest 1.0 m a smooth band), strip 3 mm proud of the tread
 
 Collision and raster (the rules of this map: everything a foot can touch is a solid box; `height` agrees with the boxes that
 are in_raster):
@@ -41,7 +41,9 @@ are in_raster):
                                     exactly the riser
     stair_zone                      a marker of where each flight is (for an eval), not geometry: never collide or draw it
   not in the raster, role 2 (thin or open underneath):
-    stair_side:garage_wall          the block wall, one box
+    stair_side:garage_wall          the block courses of the wall (materials.json: the concrete_block texture; block size
+                                    x the tile's `texture_scale`), on
+    stair_side:garage_wall_base     the smooth concrete band under them (floor to 1.0 m x scale)
     stair_side:garage_post / _rail  posts (one size) and the three rails (sloping boxes on the flights)
     stair_side:garage_handrail      the round handrails (box_shape 1: a cylinder along the box's own x, sloping), their level
                                     returns, and the stubs that carry them (boxes)
@@ -73,15 +75,15 @@ r4 = MF.r4
 SEED0 = 1000000
 ROBOT_SCALE = 0.684
 SIZES = (("robot_scale", ROBOT_SCALE), ("real_size", 1.0))
-KINDS = (("base", 1.0, False, True), ("mirrored_open", 1.0, True, False), ("narrow", 0.9, False, True), ("wide_mirrored", 1.1, True, True))
+KINDS = (("wall", True), ("rails_only", False))
 L_STEP, L_BODY, L_STRIP, L_ZONE = "stair_step:garage", "stair_body:garage", "stair_step:garage_nosing_strip", "stair_zone"
-L_WALL, L_POST, L_RAIL, L_PICKET, L_PANEL, L_HAND = ("stair_side:garage_" + k for k in ("wall", "post", "rail", "picket", "panel", "handrail"))
-LABELS = ["ground", L_STEP, L_BODY, L_STRIP, L_ZONE, L_WALL, L_POST, L_RAIL, L_PICKET, L_PANEL, L_HAND]
+L_WALL, L_WBASE, L_POST, L_RAIL, L_PICKET, L_PANEL, L_HAND = ("stair_side:garage_" + k for k in ("wall", "wall_base", "post", "rail", "picket", "panel", "handrail"))
+LABELS = ["ground", L_STEP, L_BODY, L_STRIP, L_ZONE, L_WALL, L_WBASE, L_POST, L_RAIL, L_PICKET, L_PANEL, L_HAND]
 # real-size dimensions in metres (all multiplied by the tile's scale)
 REAL = dict(rise=0.18, run=0.31, risers=9, width=1.30, gap=0.10, guard=1.07, handrail=0.90, rail_section=0.04, second_rail_drop=0.15,
             bottom_rail=0.10, post=0.05, picket=0.016, picket_pitch=0.115, panel=0.02, guard_inset=0.03, handrail_radius=0.02,
             handrail_offset=0.09, handrail_return=0.20, strip_depth=0.10, strip_setback=0.015, strip_margin=0.08, strip_proud=0.003,
-            strip_thick=0.02, wall_thick=0.20, wall_above_landing=2.0, post_every_treads=4)
+            strip_thick=0.02, wall_thick=0.20, wall_above_landing=2.0, wall_base=1.0, post_every_treads=4)
 
 
 class Build:
@@ -125,7 +127,7 @@ class Build:
 
 
 def tile(level, v):
-    size, s = SIZES[level]; kind, wf, mirror, wall = KINDS[v]
+    size, s = SIZES[level]; kind, wall = KINDS[v]; wf, mirror = 1.0, False
     D = {k: (x * s if isinstance(x, float) else x) for k, x in REAL.items()}
     rise, run, n, gap = D["rise"], D["run"], D["risers"], D["gap"]
     W = D["width"] * wf; Lg = D["width"]                             # landing and platform as deep as the base flight is wide
@@ -218,7 +220,8 @@ def tile(level, v):
         B.upright(xp, y2i + (y2o - y2i) * i / m, zb + z_bot, zb + z_2nd, pk, pk, L_PICKET)
     if wall:                                                           # block wall along flight 1's outer side and its landing
         wt = D["wall_thick"]
-        B.upright((x0 + xe + Lg) / 2, ya - W / 2 - wt / 2, 0.0, za + D["wall_above_landing"], FL + Lg, wt, L_WALL)
+        B.upright((x0 + xe + Lg) / 2, ya - W / 2 - wt / 2, 0.0, D["wall_base"], FL + Lg, wt, L_WBASE)        # smooth concrete band
+        B.upright((x0 + xe + Lg) / 2, ya - W / 2 - wt / 2, D["wall_base"], za + D["wall_above_landing"], FL + Lg, wt, L_WALL)   # block courses
     # ---- routes (centre lines; the landing turn is walked through two waypoints)
     xs, xm, xt = x0 - 1.0, xe + Lg / 2, x0 - Lg / 2
     up = [(xs, ya), (xm, ya), (xm, yb), (xt, yb)]
@@ -232,11 +235,11 @@ def tile(level, v):
     cnt = {}
     for b in boxes: cnt[b[8]] = cnt.get(b[8], 0) + 1
     sizes = sorted({(round(b[3], 4), round(b[4], 4), round(b[5], 4), b[13] if len(b) > 13 else 0) for b in boxes if b[8] not in ("ground", L_ZONE)})
-    meta = dict(variant_kind=kind, scale=size, scale_factor=s, difficulty=round(rise / 0.20, 4), seed=SEED0 + 100 * level + v, scan_top=True,
+    meta = dict(tile_id="garage_stairs_%s_%s" % (size, kind), variant_kind="%s_%s" % (size, kind), wall=wall, texture_scale=s, scale=size, scale_factor=s, difficulty=round(rise / 0.20, 4), seed=SEED0 + 100 * level + v, scan_top=True,
                 params={k: (r4(x) if isinstance(x, float) else x) for k, x in D.items()},
                 appearance_only_labels=[L_PICKET], collision_surface_label=L_PANEL, marker_labels=[L_ZONE],
                 realised=dict(primitive_counts=cnt, distinct_box_sizes=len(sizes),
-                              stairs=dict(kind=kind, scale=size, rise=r4(rise), run=r4(run), risers_per_flight=n, width=r4(W), landing=[r4(Lg), r4(2 * Yh)],
+                              stairs=dict(kind="%s_%s" % (size, kind), scale=size, rise=r4(rise), run=r4(run), risers_per_flight=n, width=r4(W), landing=[r4(Lg), r4(2 * Yh)],
                                           platform=[r4(Lg), r4(W)], landing_z=r4(za), top=r4(zb), guard=r4(HG), handrail=r4(HH), turn="right" if mirror else "left",
                                           wall=("left" if mirror else "right") if wall else None, wall_top=r4(za + D["wall_above_landing"]) if wall else None,
                                           clear_between_handrails=r4(W - 2 * (e + ho + hr)))))
@@ -251,5 +254,5 @@ if __name__ == "__main__":
     finally:
         MF.LEVELS = 10
     for m in M:
-        print("  %s %-11s %-13s %s, %d boxes, %d distinct sizes" % (m["tile_id"], m["scale"], m["variant_kind"],
+        print("  %-37s %-11s %-23s %s, %d boxes, %d distinct sizes" % (m["tile_id"], m["scale"], m["variant_kind"],
               {k: v for k, v in m["realised"]["stairs"].items() if k in ("rise", "run", "width", "landing_z", "top", "turn", "wall")}, m["n_boxes"], m["realised"]["distinct_box_sizes"]))

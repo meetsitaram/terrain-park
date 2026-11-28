@@ -6,7 +6,14 @@ always show as oak treads on a lighter stair body.
     python write_materials.py ../../extended_v5 [../../extended_v5_train ...]
 
 Matching: the first entry whose `label` equals the box label, or its part before ':' , or is a prefix of it, wins (list order).
-`blocks` gives the colour of label `block` per tile type; `default` is for labels not listed; rgba null = the renderer's floor."""
+`blocks` gives the colour of label `block` per tile type; `default` is for labels not listed; rgba null = the renderer's floor.
+
+Optional image texture per label (user, 2026-11-28: "i want the brick style texture for the walls"): an entry may carry
+`texture: {file, size_m}` - `file` relative to the set directory (made by make_textures.py), `size_m` the width and height in
+metres that one copy of the image covers on a face (image x along the face horizontally, image y up). A tile whose meta has
+`texture_scale` multiplies it into size_m (the robot-scale garage stair: blocks x 0.684). `rgba` stays the fallback colour:
+a consumer that reads only `rgba` keeps working. The key is written only into sets that hold the image file.
+<set>/render_example.py (extended_v5_train) shows how to apply it in MuJoCo."""
 import json
 import pathlib
 import sys
@@ -14,10 +21,11 @@ import sys
 LABELS = [
     ("ground", "floor", None),
     # parking-garage stair (make_garage_stairs.py; colours read off the user's photos of 2026-11-28). Before the generic stair entries.
-    ("stair_step:garage_nosing_strip", "safety-yellow anti-slip nosing strip", [0.93, 0.70, 0.13, 1]),
+    ("stair_step:garage_nosing_strip", "safety-yellow anti-slip nosing strip", [0.93, 0.70, 0.13, 1], dict(file="textures/nosing_strip.png", size_m=[0.10, 0.10])),
     ("stair_step:garage", "poured concrete tread", [0.60, 0.60, 0.58, 1]),
     ("stair_body:garage", "poured concrete", [0.56, 0.56, 0.54, 1]),
-    ("stair_side:garage_wall", "concrete block wall", [0.52, 0.52, 0.50, 1]),
+    ("stair_side:garage_wall_base", "smooth concrete band under the block courses", [0.66, 0.66, 0.63, 1]),
+    ("stair_side:garage_wall", "concrete block wall, split-face blocks 0.40 x 0.20 m in running bond", [0.61, 0.61, 0.60, 1], dict(file="textures/concrete_block.png", size_m=[0.80, 0.40])),
     ("stair_side:garage_panel", "guard collision surface (the picket field; drawn almost clear)", [0.60, 0.74, 0.63, 0.10]),
     ("stair_side:garage_handrail", "sage-green painted steel tube", [0.50, 0.64, 0.54, 1]),
     ("stair_side:garage", "sage-green painted steel", [0.60, 0.74, 0.63, 1]),
@@ -70,17 +78,26 @@ LABELS = [
     ("cylinder", "steel", [0.48, 0.50, 0.52, 1]),
     ("box", "cardboard", [0.63, 0.50, 0.34, 1]),
 ]
-DOC = dict(
-    note="Surface colours of this set's props by box / mesh label (written by terrains/generator/addons/write_materials.py). "
-         "First match in list order: label equal, or equal to the part before ':', or a prefix of the label.",
-    labels=[dict(label=k, material=m, rgba=c) for k, m, c in LABELS],
-    blocks=dict(homes=[0.43, 0.47, 0.54, 1], street_front=[0.60, 0.59, 0.56, 1]),
-    block_default=[0.62, 0.61, 0.58, 1],
-    default=[0.60, 0.58, 0.54, 1],
-)
+def doc(set_dir):
+    labels = []
+    for k, m, c, *t in LABELS:
+        e = dict(label=k, material=m, rgba=c)
+        if t and (pathlib.Path(set_dir) / t[0]["file"]).exists():
+            e["texture"] = t[0]
+        labels.append(e)
+    return dict(
+        note="Surface colours of this set's props by box / mesh label (written by terrains/generator/addons/write_materials.py). "
+             "First match in list order: label equal, or equal to the part before ':', or a prefix of the label. Optional `texture`: "
+             "an image in this directory and the size in metres one copy covers (times the tile's `texture_scale`, if it has one); rgba is the fallback.",
+        labels=labels,
+        blocks=dict(homes=[0.43, 0.47, 0.54, 1], street_front=[0.60, 0.59, 0.56, 1]),
+        block_default=[0.62, 0.61, 0.58, 1],
+        default=[0.60, 0.58, 0.54, 1],
+    )
+
 
 if __name__ == "__main__":
     for d in sys.argv[1:]:
         p = pathlib.Path(d) / "materials.json"
-        p.write_text(json.dumps(DOC, indent=1) + "\n")
+        p.write_text(json.dumps(doc(d), indent=1) + "\n")
         print("wrote", p)

@@ -1,5 +1,5 @@
 {
- "note": "Surface colours of this set's props by box / mesh label (written by terrains/generator/addons/write_materials.py). First match in list order: label equal, or equal to the part before ':', or a prefix of the label.",
+ "note": "Surface colours of this set's props by box / mesh label (written by terrains/generator/addons/write_materials.py). First match in list order: label equal, or equal to the part before ':', or a prefix of the label. Optional `texture`: an image in this directory and the size in metres one copy covers (times the tile's `texture_scale`, if it has one); rgba is the fallback.",
  "labels": [
   {
    "label": "ground",
@@ -14,7 +14,14 @@
     0.7,
     0.13,
     1
-   ]
+   ],
+   "texture": {
+    "file": "textures/nosing_strip.png",
+    "size_m": [
+     0.1,
+     0.1
+    ]
+   }
   },
   {
    "label": "stair_step:garage",
@@ -37,14 +44,31 @@
    ]
   },
   {
-   "label": "stair_side:garage_wall",
-   "material": "concrete block wall",
+   "label": "stair_side:garage_wall_base",
+   "material": "smooth concrete band under the block courses",
    "rgba": [
-    0.52,
-    0.52,
-    0.5,
+    0.66,
+    0.66,
+    0.63,
     1
    ]
+  },
+  {
+   "label": "stair_side:garage_wall",
+   "material": "concrete block wall, split-face blocks 0.40 x 0.20 m in running bond",
+   "rgba": [
+    0.61,
+    0.61,
+    0.6,
+    1
+   ],
+   "texture": {
+    "file": "textures/concrete_block.png",
+    "size_m": [
+     0.8,
+     0.4
+    ]
+   }
   },
   {
    "label": "stair_side:garage_panel",

@@ -91,4 +91,6 @@ and diagonal, 280 turn-in-place copies, 250 curved.
 `stair_step`, a painted body for `stair_body`, lumber for the 4x4s, ...). Renderers read it instead of keeping their own table, and
 must draw the boxes that are outside the raster (`box_in_raster` false, role > 0): the overhanging boards of nosed_stairs and
 real_stairs exist only there. Written by `terrains/generator/addons/write_materials.py <set dir>`; edit the table in that script.
+An entry may also carry an optional `texture` {`file`, `size_m`} (an image in the set and the metres one copy covers; `rgba` stays the
+fallback): only extended_v5_train has such images so far (the garage stair's block wall); see its README and `render_example.py`.
 
