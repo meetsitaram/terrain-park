@@ -41,7 +41,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 118,
+   "n_boxes": 108,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -300,8 +300,7 @@
     "nosing": 0.0205,
     "side_overhang": 0.0205,
     "handrail": 0.6498,
-    "handrail_w": 0.041,
-    "handrail_t": 0.0342,
+    "handrail_radius": 0.0137,
     "bars": [
      0.1026,
      0.212,
@@ -310,7 +309,7 @@
      0.5404
     ],
     "bar_radius": 0.0086,
-    "post": 0.0616,
+    "post": 0.0609,
     "post_above_rail": 0.0342,
     "panel": 0.0205,
     "guard_inset": 0.0342,
@@ -333,11 +332,11 @@
      "stair_zone": 2,
      "stair_side:home_handrail": 6,
      "stair_side:home_bar": 30,
-     "stair_side:home_post": 12,
-     "stair_side:home_panel": 21,
-     "stair_side:home_wall": 2
+     "stair_side:home_post": 8,
+     "stair_side:home_panel": 16,
+     "stair_side:home_wall": 1
     },
-    "distinct_box_sizes": 23,
+    "distinct_box_sizes": 25,
     "stairs": {
      "kind": "robot_scale_wall",
      "scale": "robot_scale",
@@ -365,10 +364,10 @@
       0.0205
      ],
      "walls": [
-      "behind the second flight",
-      "across the landing end"
+      "outer side of the second flight",
+      "under the second flight = inner side of the first flight (the body)"
      ],
-     "clear_between_posts": 0.6224,
+     "clear_between_posts": 0.6231,
      "clear_between_bars": 0.6669
     }
    }
@@ -399,7 +398,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 156,
+   "n_boxes": 151,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -658,8 +657,7 @@
     "nosing": 0.0205,
     "side_overhang": 0.0205,
     "handrail": 0.6498,
-    "handrail_w": 0.041,
-    "handrail_t": 0.0342,
+    "handrail_radius": 0.0137,
     "bars": [
      0.1026,
      0.212,
@@ -668,7 +666,7 @@
      0.5404
     ],
     "bar_radius": 0.0086,
-    "post": 0.0616,
+    "post": 0.0609,
     "post_above_rail": 0.0342,
     "panel": 0.0205,
     "guard_inset": 0.0342,
@@ -691,7 +689,7 @@
      "stair_zone": 2,
      "stair_side:home_handrail": 10,
      "stair_side:home_bar": 50,
-     "stair_side:home_post": 19,
+     "stair_side:home_post": 14,
      "stair_side:home_panel": 30
     },
     "distinct_box_sizes": 24,
@@ -722,7 +720,7 @@
       0.0205
      ],
      "walls": [],
-     "clear_between_posts": 0.6224,
+     "clear_between_posts": 0.6231,
      "clear_between_bars": 0.6669
     }
    }
@@ -753,7 +751,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 118,
+   "n_boxes": 108,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -1012,8 +1010,7 @@
     "nosing": 0.03,
     "side_overhang": 0.03,
     "handrail": 0.95,
-    "handrail_w": 0.06,
-    "handrail_t": 0.05,
+    "handrail_radius": 0.02,
     "bars": [
      0.15,
      0.31,
@@ -1022,7 +1019,7 @@
      0.79
     ],
     "bar_radius": 0.0125,
-    "post": 0.09,
+    "post": 0.089,
     "post_above_rail": 0.05,
     "panel": 0.03,
     "guard_inset": 0.05,
@@ -1045,11 +1042,11 @@
      "stair_zone": 2,
      "stair_side:home_handrail": 6,
      "stair_side:home_bar": 30,
-     "stair_side:home_post": 12,
-     "stair_side:home_panel": 21,
-     "stair_side:home_wall": 2
+     "stair_side:home_post": 8,
+     "stair_side:home_panel": 16,
+     "stair_side:home_wall": 1
     },
-    "distinct_box_sizes": 23,
+    "distinct_box_sizes": 25,
     "stairs": {
      "kind": "real_size_wall",
      "scale": "real_size",
@@ -1077,10 +1074,10 @@
       0.03
      ],
      "walls": [
-      "behind the second flight",
-      "across the landing end"
+      "outer side of the second flight",
+      "under the second flight = inner side of the first flight (the body)"
      ],
-     "clear_between_posts": 0.91,
+     "clear_between_posts": 0.911,
      "clear_between_bars": 0.975
     }
    }
@@ -1111,7 +1108,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 156,
+   "n_boxes": 151,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -1370,8 +1367,7 @@
     "nosing": 0.03,
     "side_overhang": 0.03,
     "handrail": 0.95,
-    "handrail_w": 0.06,
-    "handrail_t": 0.05,
+    "handrail_radius": 0.02,
     "bars": [
      0.15,
      0.31,
@@ -1380,7 +1376,7 @@
      0.79
     ],
     "bar_radius": 0.0125,
-    "post": 0.09,
+    "post": 0.089,
     "post_above_rail": 0.05,
     "panel": 0.03,
     "guard_inset": 0.05,
@@ -1403,7 +1399,7 @@
      "stair_zone": 2,
      "stair_side:home_handrail": 10,
      "stair_side:home_bar": 50,
-     "stair_side:home_post": 19,
+     "stair_side:home_post": 14,
      "stair_side:home_panel": 30
     },
     "distinct_box_sizes": 24,
@@ -1434,7 +1430,7 @@
       0.03
      ],
      "walls": [],
-     "clear_between_posts": 0.91,
+     "clear_between_posts": 0.911,
      "clear_between_bars": 0.975
     }
    }

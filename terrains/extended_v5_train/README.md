@@ -114,15 +114,16 @@ photos (`real_stairs` kinds `stairwell` and `home_nosed`, `nosed_stairs`). Neith
 
 | tile_id (= `home_stairs_` + `variant_kind`) | level, variant | size | walls |
 |---|---|---|---|
-| `home_stairs_robot_scale_wall` | L0 v0 | x 0.684 | behind the second flight and across the landing's end; the first flight open to the room |
+| `home_stairs_robot_scale_wall` | L0 v0 | x 0.684 | one white wall along the outer side of the second flight; the white body under the second flight is the first flight's inner side (no guard there); the first flight's outer side, the second flight's inner side and the landing end are open with the bar guard |
 | `home_stairs_robot_scale_rails_only` | L0 v1 | x 0.684 | none: bar guards on both sides of both flights and round the landing |
 | `home_stairs_real_size_wall` | L1 v0 | real | as L0 v0 |
 | `home_stairs_real_size_rails_only` | L1 v1 | real | none |
 
 The stair: 7 risers, a landing, a walked U-turn to the left, 7 risers back beside the first flight, a top platform. Every
 tread, the landing and the platform carry a pale-oak slab that overhangs the riser under it and both sides of the flight; oak
-risers and skirt, a white painted body below. Guards: oak newel posts (foot, middle, head of a flight), an oak rail on top and
-five black round bars parallel to it.
+risers and skirt, a white painted body below. Guards (user: "black round metal rails, but corners are thick 4x4 probably wooden posts"): square 4x4 timber posts at the
+corners only (foot and head of each flight, landing and platform corners), a black round steel top rail and five black round
+bars parallel to it. No intermediate posts: the longest spans are 1.6 m (a flight) and 2.2 m (the landing end).
 
 | | L0 `robot_scale` | L1 `real_size` | from |
 |---|---|---|---|
@@ -134,31 +135,34 @@ five black round bars parallel to it.
 | Flight width | 0.752 m | 1.10 m | `stairwell` (1.1 m between walls) |
 | Landing height / top | 0.862 / 1.724 m | 1.26 / 2.52 m | follows |
 | Landing, platform depth; between the flights | 0.752 m; 0.068 m | 1.10 m; 0.10 m | estimated (scan: landings 1.1-1.3 m) |
-| Rail / bars above the nosing line | 0.65 m / 0.10-0.54 m | 0.95 m / 0.15-0.79 m, five bars of 2.5 cm | estimated from the photos |
-| Clear between newel posts / bars | 0.62 / 0.67 m | 0.91 / 0.98 m | follows |
+| Top rail / bars above the nosing line | 0.65 m / 0.10-0.54 m | 0.95 m (4 cm round) / 0.15-0.79 m, five bars of 2.5 cm | estimated from the photos |
+| Corner posts | 6.1 cm square | 8.9 cm square (4x4) | user |
+| Clear between corner posts / bars | 0.62 / 0.67 m | 0.91 / 0.98 m | follows |
 | Walls | 0.068 m thick, to 0.82 m above the top | 0.10 m thick, to 1.2 m above the top | estimated |
 
 The numbers from the scan and the photos are good to a few centimetres (the earlier generators drew them from ranges; the
 middle is used here). The photos do not show whether the stair is a U or an L (the eval set's `home_nosed` is a quarter turn),
-how many bars there are in a whole guard, or where the walls stand: the U, the five bars and the wall layout are assumptions.
+or how many bars there are in a whole guard: the U and the five bars are assumptions. The walls are as the user described
+them ("white wall only on one side for the upper stairs section and one side wall under it and side of lower section"; the
+landing end: "remove that wall. it is not there"); the wall beside the second flight also runs along the landing's side.
 
 Collision and appearance (make_nosed_stairs.py's convention with this map's solid boxes):
 - In the raster (role 0, solid boxes; `height` = their tops, one slab below the walking surface): `stair_body:home` (white:
   columns under the steps, the block under the second flight, landing, platform) and `stair_body:home_riser` (oak: the top
   riser-high block of each step).
 - Not in the raster: `stair_step:home` (role 1) = **the walking surface**: the slabs with their overhang (one size for all 12
-  treads; landing and platform slabs). `stair_side:home_wall`, `stair_side:home_post`, `stair_side:home_handrail` (role 2).
+  treads; landing and platform slabs). `stair_side:home_wall`, `stair_side:home_post` (4x4 corner posts), `stair_side:home_handrail` (the black round top rail, `box_shape` 1) (role 2).
   `stair_side:home_panel` = **the guard's collision surface** (3 cm upright panels over the bar field, drawn almost clear).
   `stair_side:home_bar` (`box_shape` 1 cylinders) stand inside the panels: appearance only in effect (meta
   `appearance_only_labels`). `stair_zone`: a marker per flight.
-- 23 distinct box sizes on the wall tiles (118 boxes), 24 on the rails-only tiles (156 boxes).
+- 25 distinct box sizes on the wall tiles (108 boxes), 24 on the rails-only tiles (151 boxes).
 - `height_top` has the slabs and everything else; `scan_top: true`. Colours in `materials.json` (pale oak, white paint, black
   steel), before the generic `stair_*` entries; no image texture (the walls are plain paint; the oak grain is not carried).
 
 Routes as garage_stairs (6 a tile, on the centre lines, 0.36 / 0.54 m from the slab edges). Robot fit, to know before
 training on L0: the flight is 0.75 m wide and the X2 is 0.68 m across the hands with its arms down, so 0.62 m between the
-posts is tight; and the starts on the landing and the platform (routes 1, 3, 4, 5) are 0.32 m from the nearest guard, under
-the 0.40 m start-clearance rule of the eval set (it cannot be met on a 0.75 m flight). Real size: 0.47 m.
+posts is tight; and the starts on the landing and the platform (routes 1, 3, 4, 5) are 0.33 m from the nearest guard, under
+the 0.40 m start-clearance rule of the eval set (it cannot be met on a 0.75 m flight). Real size: 0.48 m.
 
 Not as the real stair: flights solid to the floor; no ceiling; the skirt is a riser-high oak band, not a mitred trim; no
 handrail on the walls; the bumper pads on the slab corners are left out.

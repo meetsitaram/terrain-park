@@ -138,7 +138,17 @@
   },
   {
    "label": "stair_side:home_bar",
-   "material": "black steel bar",
+   "material": "black round steel bar",
+   "rgba": [
+    0.08,
+    0.08,
+    0.09,
+    1
+   ]
+  },
+  {
+   "label": "stair_side:home_handrail",
+   "material": "black round steel top rail",
    "rgba": [
     0.08,
     0.08,
@@ -148,7 +158,7 @@
   },
   {
    "label": "stair_side:home",
-   "material": "pale oak newel post and handrail",
+   "material": "4x4 timber corner post, pale oak colour",
    "rgba": [
     0.78,
     0.69,
