@@ -9,7 +9,7 @@ review:  one contact sheet PNG and one MuJoCo GIF per category in data/style/rev
 
 Length target (user, 2026-11-13): similar to the Hiking-in-the-Wild reference (one G1 npz, 18,982 frames at 50 fps =
 380 s), so about 60 s per category, windows of 1.5-5 s cut at double support, mirrors included in the total.
-CPU only, at most 3 threads. Sources: data/train_sets (see SETS). No BONES-SEED data.
+CPU only, at most 3 threads. Sources: data/train_sets (see SETS). Our own captures only.
 """
 import os, sys, json, math, re
 for _v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'NUMEXPR_NUM_THREADS'):

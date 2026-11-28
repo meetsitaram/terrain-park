@@ -6,7 +6,9 @@
   "headset_rise_m": 0.0,
   "headset_height_range_m": 0.0,
   "x2": "x2/pico_from_115751.npz",
-  "in_sets": false
+  "in_sets": false,
+  "quality": "low",
+  "quality_note": "right leg captured poorly at the source (raw skeleton): not for training until re-recorded; kept as recorded, no stitching or regenerated legs"
  },
  "record_20261128_120005.npz": {
   "category": "up",
@@ -18,7 +20,9 @@
   "x2_locked": "x2_locked/pico_from_120005.npz",
   "locked_with": "rise + run (straight flight: feet on tread centres, swing lifted)",
   "in_sets": true,
-  "clip": "pico_stairs_120005"
+  "clip": "pico_stairs_120005",
+  "quality": "low",
+  "quality_note": "right leg captured poorly at the source (raw skeleton): not for training until re-recorded; kept as recorded, no stitching or regenerated legs"
  },
  "record_20261128_120024.npz": {
   "category": "up",
@@ -30,7 +34,9 @@
   "x2_locked": "x2_locked/pico_from_120024.npz",
   "locked_with": "rise + run (straight flight: feet on tread centres, swing lifted)",
   "in_sets": true,
-  "clip": "pico_stairs_120024"
+  "clip": "pico_stairs_120024",
+  "quality": "low",
+  "quality_note": "right leg captured poorly at the source (raw skeleton): not for training until re-recorded; kept as recorded, no stitching or regenerated legs"
  },
  "record_20261128_120045.npz": {
   "category": "down",
@@ -42,7 +48,9 @@
   "x2_locked": "x2_locked/pico_from_120045.npz",
   "locked_with": "rise + run (straight flight: feet on tread centres, swing lifted)",
   "in_sets": true,
-  "clip": "pico_stairs_120045"
+  "clip": "pico_stairs_120045",
+  "quality": "low",
+  "quality_note": "right leg captured poorly at the source (raw skeleton): not for training until re-recorded; kept as recorded, no stitching or regenerated legs"
  },
  "record_20261128_120105.npz": {
   "category": "down",
@@ -54,7 +62,9 @@
   "x2_locked": "x2_locked/pico_from_120105.npz",
   "locked_with": "rise + run (straight flight: feet on tread centres, swing lifted)",
   "in_sets": true,
-  "clip": "pico_stairs_120105"
+  "clip": "pico_stairs_120105",
+  "quality": "low",
+  "quality_note": "right leg captured poorly at the source (raw skeleton): not for training until re-recorded; kept as recorded, no stitching or regenerated legs"
  },
  "record_20261128_120139.npz": {
   "category": "up",
@@ -65,7 +75,9 @@
   "x2": "x2/pico_from_120139.npz",
   "x2_locked": "x2_locked/pico_from_120139.npz",
   "locked_with": "rise only (heights snapped, feet pinned)",
-  "in_sets": false
+  "in_sets": false,
+  "quality": "low",
+  "quality_note": "right leg captured poorly at the source (raw skeleton): not for training until re-recorded; kept as recorded, no stitching or regenerated legs"
  },
  "record_20261128_120209.npz": {
   "category": "down",
@@ -76,7 +88,9 @@
   "x2": "x2/pico_from_120209.npz",
   "x2_locked": "x2_locked/pico_from_120209.npz",
   "locked_with": "rise only (heights snapped, feet pinned)",
-  "in_sets": false
+  "in_sets": false,
+  "quality": "low",
+  "quality_note": "right leg captured poorly at the source (raw skeleton): not for training until re-recorded; kept as recorded, no stitching or regenerated legs"
  },
  "record_20261128_120222.npz": {
   "category": "up",
@@ -88,7 +102,9 @@
   "x2_locked": "x2_locked/pico_from_120222.npz",
   "locked_with": "rise + run (straight flight: feet on tread centres, swing lifted)",
   "in_sets": true,
-  "clip": "pico_stairs_120222"
+  "clip": "pico_stairs_120222",
+  "quality": "low",
+  "quality_note": "right leg captured poorly at the source (raw skeleton): not for training until re-recorded; kept as recorded, no stitching or regenerated legs"
  },
  "record_20261128_120237.npz": {
   "category": "up_and_down",
@@ -99,7 +115,9 @@
   "x2": "x2/pico_from_120237.npz",
   "x2_locked": "x2_locked/pico_from_120237.npz",
   "locked_with": "rise only (heights snapped, feet pinned)",
-  "in_sets": false
+  "in_sets": false,
+  "quality": "low",
+  "quality_note": "right leg captured poorly at the source (raw skeleton): not for training until re-recorded; kept as recorded, no stitching or regenerated legs"
  },
  "record_20261128_120254.npz": {
   "category": "up_and_down",
@@ -110,7 +128,9 @@
   "x2": "x2/pico_from_120254.npz",
   "x2_locked": "x2_locked/pico_from_120254.npz",
   "locked_with": "rise only (heights snapped, feet pinned)",
-  "in_sets": false
+  "in_sets": false,
+  "quality": "low",
+  "quality_note": "right leg captured poorly at the source (raw skeleton): not for training until re-recorded; kept as recorded, no stitching or regenerated legs"
  },
  "record_20261128_120313.npz": {
   "category": "down",
@@ -121,7 +141,9 @@
   "x2": "x2/pico_from_120313.npz",
   "x2_locked": "x2_locked/pico_from_120313.npz",
   "locked_with": "rise only (heights snapped, feet pinned)",
-  "in_sets": false
+  "in_sets": false,
+  "quality": "low",
+  "quality_note": "right leg captured poorly at the source (raw skeleton): not for training until re-recorded; kept as recorded, no stitching or regenerated legs"
  },
  "record_20261128_120333.npz": {
   "category": "up_and_down",
@@ -132,7 +154,9 @@
   "x2": "x2/pico_from_120333.npz",
   "x2_locked": "x2_locked/pico_from_120333.npz",
   "locked_with": "rise only (heights snapped, feet pinned)",
-  "in_sets": false
+  "in_sets": false,
+  "quality": "low",
+  "quality_note": "right leg captured poorly at the source (raw skeleton): not for training until re-recorded; kept as recorded, no stitching or regenerated legs"
  },
  "record_20261128_120404.npz": {
   "category": "up_and_down",
@@ -144,7 +168,9 @@
   "x2_locked": "x2_locked/pico_from_120404.npz",
   "locked_with": "rise + run (straight flight: feet on tread centres, swing lifted)",
   "in_sets": true,
-  "clip": "pico_stairs_120404"
+  "clip": "pico_stairs_120404",
+  "quality": "low",
+  "quality_note": "right leg captured poorly at the source (raw skeleton): not for training until re-recorded; kept as recorded, no stitching or regenerated legs"
  },
  "record_20261128_120427.npz": {
   "category": "turn_on_stairs",
@@ -156,7 +182,9 @@
   "x2_locked": "x2_locked/pico_from_120427.npz",
   "locked_with": "rise + run (straight flight: feet on tread centres, swing lifted)",
   "in_sets": true,
-  "clip": "pico_stairs_120427"
+  "clip": "pico_stairs_120427",
+  "quality": "low",
+  "quality_note": "right leg captured poorly at the source (raw skeleton): not for training until re-recorded; kept as recorded, no stitching or regenerated legs"
  },
  "record_20261128_120459.npz": {
   "category": "turn_on_stairs",
@@ -168,7 +196,9 @@
   "x2_locked": "x2_locked/pico_from_120459.npz",
   "locked_with": "rise + run (straight flight: feet on tread centres, swing lifted)",
   "in_sets": true,
-  "clip": "pico_stairs_120459"
+  "clip": "pico_stairs_120459",
+  "quality": "low",
+  "quality_note": "right leg captured poorly at the source (raw skeleton): not for training until re-recorded; kept as recorded, no stitching or regenerated legs"
  },
  "record_20261128_120538.npz": {
   "category": "up_and_down",
@@ -179,7 +209,9 @@
   "x2": "x2/pico_from_120538.npz",
   "x2_locked": "x2_locked/pico_from_120538.npz",
   "locked_with": "rise only (heights snapped, feet pinned)",
-  "in_sets": false
+  "in_sets": false,
+  "quality": "low",
+  "quality_note": "right leg captured poorly at the source (raw skeleton): not for training until re-recorded; kept as recorded, no stitching or regenerated legs"
  },
  "record_20261128_120617.npz": {
   "category": "junk",
@@ -188,7 +220,9 @@
   "headset_rise_m": 0.02,
   "headset_height_range_m": 0.06,
   "x2": "x2/pico_from_120617.npz",
-  "in_sets": false
+  "in_sets": false,
+  "quality": "low",
+  "quality_note": "right leg captured poorly at the source (raw skeleton): not for training until re-recorded; kept as recorded, no stitching or regenerated legs"
  },
  "record_20261128_120651.npz": {
   "category": "up_and_down",
@@ -199,6 +233,8 @@
   "x2": "x2/pico_from_120651.npz",
   "x2_locked": "x2_locked/pico_from_120651.npz",
   "locked_with": "rise only (heights snapped, feet pinned)",
-  "in_sets": false
+  "in_sets": false,
+  "quality": "low",
+  "quality_note": "right leg captured poorly at the source (raw skeleton): not for training until re-recorded; kept as recorded, no stitching or regenerated legs"
  }
 }
