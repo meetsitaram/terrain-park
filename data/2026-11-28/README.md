@@ -9,8 +9,7 @@ retargeted to the AgiBot X2 (wide-stance default). For ACP reference motions (in
   `python scripts/pico_mocap.py --tape raw/record_<time>.npz --headless 999`.
 - `manifest.json` - per take: session, category, turn angle, travel, steps (lift-offs), alternating steps, step height.
   Categories: `turn_in_place` (stepping turns, feet below 18 cm), `turn_in_place_high_step` (feet 18-35 cm: turns made to clear
-  4x4s), `stepping_cross` (stepping-stone crossings), `turn_and_walk`, `discarded` (the long take at 22:23:46, two takes with no
-  turn and no steps).
+  4x4s), `stepping_cross` (stepping-stone crossings), `turn_and_walk`. Three bad takes (the long one at 22:23:46, two with no turn and no steps) were removed.
 - Training sets in `data/train_sets/`:
   - `pico_2026-11-28_turn_in_place.pkl`: 56 clips, each a turn of 90 deg or more with at least 2 alternating steps and at most
     0.35 m of drift.

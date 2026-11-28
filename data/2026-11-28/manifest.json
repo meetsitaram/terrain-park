@@ -12,12 +12,6 @@
   "alternating": 4,
   "max_step_height_m": 0.165
  },
- "record_20261127_222346.npz": {
-  "session": "in-place turns",
-  "category": "discarded",
-  "note": "user: ignore the long take",
-  "x2": null
- },
  "record_20261127_222400.npz": {
   "session": "in-place turns",
   "category": "turn_in_place_high_step",
@@ -56,19 +50,6 @@
   "lift_offs": 8,
   "alternating": 7,
   "max_step_height_m": 0.079
- },
- "record_20261127_222445.npz": {
-  "session": "in-place turns",
-  "category": "discarded",
-  "note": "no turn, no steps",
-  "x2": "x2/pico_from_222445.npz",
-  "seconds": 5.02,
-  "turn_deg": 16.282,
-  "travel_m": 0.32,
-  "path_m": 0.529,
-  "lift_offs": 1,
-  "alternating": 0,
-  "max_step_height_m": 0.048
  },
  "record_20261127_222502.npz": {
   "session": "in-place turns",
@@ -147,19 +128,6 @@
   "lift_offs": 9,
   "alternating": 8,
   "max_step_height_m": 0.156
- },
- "record_20261127_222642.npz": {
-  "session": "in-place turns",
-  "category": "discarded",
-  "note": "no turn, no steps",
-  "x2": "x2/pico_from_222642.npz",
-  "seconds": 4.58,
-  "turn_deg": 9.856,
-  "travel_m": 0.006,
-  "path_m": 0.095,
-  "lift_offs": 0,
-  "alternating": 0,
-  "max_step_height_m": 0.011
  },
  "record_20261127_222710.npz": {
   "session": "in-place turns",
