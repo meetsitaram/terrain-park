@@ -27,7 +27,7 @@ LABELS = ["ground", "stair_zone", "crossed_4x4", "step", "pillar", "deck"]   # s
 # raster-only (smooth shapes).
 
 
-def tile(level, v):
+def _tile(level, v, hcap):
     d = level / 9; rng = np.random.default_rng(700000 + 100 * level + v); U = rng.uniform
     P = dict(lane_m=r4(lerp(1.4, 1.1, d)), deck_m=[r4(lerp(0.45, 0.9, d)), r4(lerp(0.6, 1.2, d))], rise_m=[r4(lerp(0.12, 0.16, d)), r4(lerp(0.15, 0.20, d))], run_m=[0.24, 0.30],
              pillar_m=[r4(lerp(0.40, 0.24, d)), r4(lerp(0.50, 0.32, d))], pillar_gap_m=[0.03, r4(lerp(0.08, 0.20, d))], pillar_step_m=r4(lerp(0.03, 0.16, d)),
@@ -50,14 +50,14 @@ def tile(level, v):
         top = min(base, 2 * B) + B; solid.append((cx, cy, top / 2, L / 2, B / 2, top / 2, yaw, 0.0, "crossed_4x4", 0, True))
     x += 1.0
     # 2 stairs up
-    H, rise, run = U(*P["deck_m"]), U(*P["rise_m"]), U(*P["run_m"]); n = max(2, int(round(H / rise))); rise = H / n
+    H, rise, run = U(*P["deck_m"]), U(*P["rise_m"]), U(*P["run_m"]); H = min(H, hcap); n = max(2, int(round(H / rise))); rise = H / n
     while n * run > 1.7: run -= 0.01
     for k in range(1, n + 1):
         m = lane & (GX >= x + (k - 1) * run) & (GX < x + n * run + 0.5); h[m] = np.maximum(h[m], k * rise)
         col(x + (k - 1) * run, x + n * run + 0.5, -W / 2, W / 2, k * rise, "step")
     xs0 = x; x += n * run + 0.5
     # 3 pillars over the drop
-    xp0 = x; tops = []; z = H
+    xp0 = x; tops = []; pc = []; z = H
     while x < xp0 + lerp(1.2, 1.7, d):
         s_ = U(*P["pillar_m"]); g = U(*P["pillar_gap_m"]); ny = max(1, int(W // (s_ + 0.03)))
         for j in range(ny):
@@ -65,11 +65,12 @@ def tile(level, v):
             y0 = -W / 2 + j * (W / ny) + 0.015
             m = (GX >= x + g) & (GX < x + g + s_) & (GY >= y0) & (GY < y0 + W / ny - 0.03); h[m] = zt; tops.append(r4(zt))
             col(x + g, x + g + s_, y0, y0 + W / ny - 0.03, zt, "pillar")
+            pc.append((x + g + s_ / 2, y0 + (W / ny - 0.03) / 2))
         x += g + s_
     x += U(*P["pillar_gap_m"])
     # 4 short deck, 5 ramp down
     m = lane & (GX >= x) & (GX < x + 0.35); h[m] = H; col(x, x + 0.35, -W / 2, W / 2, H, "deck"); x += 0.35
-    t = math.tan(math.radians(U(*P["ramp_deg"]))); zend = U(0.25, 0.4) * min(1.0, H / 0.6); Lr = (H - zend) / t
+    t = math.tan(math.radians(U(*P["ramp_deg"]))); t_drawn = t; zend = U(0.25, 0.4) * min(1.0, H / 0.6); Lr = (H - zend) / t
     Lr = min(Lr, 3.2 - x - 1.5) if 3.2 - x - 1.5 > 0.6 else max(0.6, 3.6 - x - 1.4); t = (H - zend) / Lr
     m = lane & (GX >= x) & (GX < x + Lr); h[m] = np.maximum(H - t * (GX[m] - x), 0); x += Lr
     # 6 faceted wedge planes: each slab falls along x and tilts to one side
@@ -89,10 +90,27 @@ def tile(level, v):
                 dd = (GX - (x + r)) ** 2 + (GY - cy) ** 2; m = dd <= r * r; h[m] = np.maximum(h[m], np.sqrt(np.maximum(r * r - dd[m], 0)))
         x += 2 * r + U(0.0, 0.08); k += 1
     boxes = [(0.0, 0.0, -0.05, 4.0, 4.0, 0.05, 0.0, 0.0, "ground", 0, True), ((xs0 + xr0) / 2, 0.0, H / 2, (xr0 - xs0) / 2, W / 2, H / 2, 0.0, 0.0, "stair_zone", 0, True)] + solid
-    pts = [(-3.75, 0.0), (xs0 - 0.1, 0.0), (xp0 - 0.25, 0.0), (xp0 + 1.0, 0.0), (xr0 - 0.3, 0.0), (3.85, 0.0)]
+    # the waypoint among the pillars is a pillar centre: a point over a gap can never be reached at standing height (2026-11-28)
+    pts = [(-3.75, 0.0), (xs0 - 0.1, 0.0), (xp0 - 0.25, 0.0), min(pc, key=lambda c: (c[0] - xp0 - 1.0) ** 2 + c[1] ** 2), (xr0 - 0.3, 0.0), (3.85, 0.0)]
     meta = dict(variant_kind=None, params=P, realised=dict(primitive_counts=dict(ground=1), deck_m=r4(H), stairs=dict(rise=r4(rise), run=r4(run), steps=n),
-                pillar_tops_m=[min(tops), max(tops)], pillars=len(tops), ramp_deg=r4(math.degrees(math.atan(t))), beams=nb))
+                pillar_tops_m=[min(tops), max(tops)], pillars=len(tops), ramp_deg=r4(math.degrees(math.atan(t))), ramp_deg_drawn=r4(math.degrees(math.atan(t_drawn))), beams=nb))
     return meta, h, h.copy(), boxes, [], [pts, pts[::-1]]
+
+
+
+def tile(level, v):
+    """The ramp is never steeper than the angle drawn for the level (10-14 deg at level 0, 18-28 deg at level 9). When the lane
+    is too short for the deck's height at that angle, the deck (and with it the stairs and pillars) is built lower, 6 % at a time,
+    with the same random draws. Before 2026-11-28 the ramp's length was clamped instead and its slope reached 56 deg (user:
+    "that is massively steep for the robot")."""
+    hcap = 9.9
+    for _ in range(40):
+        out = _tile(level, v, hcap)
+        r = out[0]["realised"]
+        if r["ramp_deg"] <= r["ramp_deg_drawn"] + 0.5:
+            return out
+        hcap = min(hcap, r["deck_m"]) * 0.94
+    raise RuntimeError("gauntlet L%d v%d: the ramp does not fit" % (level, v))
 
 
 if __name__ == "__main__":
