@@ -21,12 +21,14 @@ reproduces `data/train_sets/pico1128_fitted/` exactly (clip names, root trajecto
 | 8 | `build_fitted_sets.py OUT_DIR` (`TAG`, `SF_DIR`, `TURNS_PKL`, `H_FIX`) | the sets: stones quantised to one pit depth and three top sizes, a wide-stone variant, 4x4s / 2x2s under high-step turns (never touched), 0-2 far 4x4s for flat turns, left / right mirrors | `H_FIX=0.2 STONES_ONLY=1` = the shallow-pit set |
 | 9 | `build_flat_sets.py CROSS.pkl OUT_DIR TAG` | the crossings on flat ground, with mirrors | |
 | 7b | `render_stonefit.py STONEFIT_PREFIX OUT_DIR [N]` | review renders of gen_stonefit.py output (clips on their fitted stones) | |
-| 10 | `render_props_clips.py OUT_DIR SET.pkl:CLIP[:LABEL] ...` | review videos and a contact sheet of clips on their props | `MUJOCO_GL=egl`, needs imageio |
+| 10 | `render_props_clips.py OUT_DIR SET.pkl:CLIP[:LABEL] ...` | review videos and a contact sheet of clips on their props (walls drawn see-through) | `MUJOCO_GL=egl`, needs imageio; `SHEET_N` frames per clip, `RENDER_NOTE` caption |
 | 0 | `render_takes.py OUT_DIR X2_TAKE.npz ... [--terrain steps\|ladder\|stairs]` | quick side-view MP4 of X2 takes, before any cutting: `steps` a solid block grid under the raised plants, `ladder` rungs and rails, `stairs` a straight flight of given `--rise` / `--run` (uses `stair_fit` from lock_feet.py when present); the camera looks across the climb | `MUJOCO_GL` defaults to glfw (software GL works), needs ffmpeg; render one take at a time on a small machine |
 | S1 | `lock_feet.py OUT_DIR X2_TAKE.npz ... --rise M [--run M]` | stair takes: pins resting feet (one foot always planted), snaps them to floor + n x rise, heel-off by toe pivot; with `--run` scales travel to the tread run, centres feet on treads and lifts swinging feet clear of the steps | `data/2026-11-28_stairs/README.md` |
 | S2 | `build_stair_sets.py OUT_DIR TAG X2_LOCKED.npz ... --rise --run --width --real-rise --real-run --real-width` | two sets of the same clips: TAG on the robot-scale flight they were cleaned to, TAG_real on the real-size stairs, with props and contact checks | reports planted sink / float and swing sink |
 
 Props are meant to be solid boxes in the simulator, never height-field cells (a height-field edge is a one-cell slope and feet sink
 into it). Box sizes are quantised because simulators that keep one box slot per size would otherwise need a slot per clip.
+
+Stairs under these walks: `tools/fit/gen_stairfit.py` (see `tools/fit/README.md`).
 
 What is not here: turning the sets into a training config (x2-perception `models/acp/code/tools/import_extended_v5.py`).
