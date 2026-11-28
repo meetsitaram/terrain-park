@@ -94,3 +94,15 @@ real_stairs exist only there. Written by `terrains/generator/addons/write_materi
 An entry may also carry an optional `texture` {`file`, `size_m`} (an image in the set and the metres one copy covers; `rgba` stays the
 fallback): only extended_v5_train has such images so far (the garage stair's block wall); see its README and `render_example.py`.
 
+
+## gauntlet: waypoints moved off the pillar gaps (2026-11-28)
+The straight routes had a waypoint a fixed distance into the pillar section, which lay over a gap between pillars on 29 of 30
+tiles (86 waypoints in 79 routes, straight and curved). A robot standing astride the gap was never counted as having reached it.
+`terrains/generator/addons/fix_gauntlet_waypoints.py` moved them to the nearest pillar / deck top; the terrain is unchanged.
+Gauntlet route scores from before this date are not comparable. Still there: 61 turn-in-place spots on pillars.
+
+## nosed_stairs, open-sided tiles: no routes at the side edges (2026-11-28)
+User: "make sure the routes for the open end stairs are not requested at the edges". On the 10 open-sided tiles (v2) the
+diagonal route and its turn-in-place copies (20 routes) were moved to at least 0.25 m inside the flight's width, and 38 curved
+routes that crossed a side face or ran along a side edge were removed (`terrains/generator/addons/fix_stair_edge_routes.py`;
+route indices on those tiles shifted). The other stair kinds still have 85 routes at a side edge (counted, not changed).
