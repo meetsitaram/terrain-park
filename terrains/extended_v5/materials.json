@@ -17,8 +17,18 @@
    ]
   },
   {
+   "label": "floor:garage_concrete",
+   "material": "worn poured concrete floor",
+   "rgba": [
+    0.55,
+    0.55,
+    0.53,
+    1
+   ]
+  },
+  {
    "label": "stair_step:garage",
-   "material": "poured concrete tread",
+   "material": "worn poured concrete tread",
    "rgba": [
     0.6,
     0.6,
@@ -28,7 +38,7 @@
   },
   {
    "label": "stair_body:garage",
-   "material": "poured concrete",
+   "material": "worn poured concrete",
    "rgba": [
     0.56,
     0.56,
@@ -83,6 +93,16 @@
     0.6,
     0.74,
     0.63,
+    1
+   ]
+  },
+  {
+   "label": "floor:home_oak",
+   "material": "pale oak plank floor",
+   "rgba": [
+    0.78,
+    0.7,
+    0.58,
     1
    ]
   },

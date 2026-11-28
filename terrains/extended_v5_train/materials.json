@@ -24,24 +24,58 @@
    }
   },
   {
+   "label": "floor:garage_concrete",
+   "material": "worn poured concrete floor",
+   "rgba": [
+    0.55,
+    0.55,
+    0.53,
+    1
+   ],
+   "texture": {
+    "file": "textures/worn_concrete.png",
+    "size_m": [
+     2.0,
+     2.0
+    ],
+    "apply": "top"
+   }
+  },
+  {
    "label": "stair_step:garage",
-   "material": "poured concrete tread",
+   "material": "worn poured concrete tread",
    "rgba": [
     0.6,
     0.6,
     0.58,
     1
-   ]
+   ],
+   "texture": {
+    "file": "textures/worn_concrete.png",
+    "size_m": [
+     2.0,
+     2.0
+    ],
+    "apply": "all"
+   }
   },
   {
    "label": "stair_body:garage",
-   "material": "poured concrete",
+   "material": "worn poured concrete",
    "rgba": [
     0.56,
     0.56,
     0.54,
     1
-   ]
+   ],
+   "texture": {
+    "file": "textures/worn_concrete.png",
+    "size_m": [
+     2.0,
+     2.0
+    ],
+    "apply": "all"
+   }
   },
   {
    "label": "stair_side:garage_wall_base",
@@ -101,6 +135,24 @@
    ]
   },
   {
+   "label": "floor:home_oak",
+   "material": "pale oak plank floor",
+   "rgba": [
+    0.78,
+    0.7,
+    0.58,
+    1
+   ],
+   "texture": {
+    "file": "textures/oak_planks.png",
+    "size_m": [
+     1.52,
+     0.76
+    ],
+    "apply": "top"
+   }
+  },
+  {
    "label": "stair_step:home",
    "material": "pale oak tread slab",
    "rgba": [
@@ -108,7 +160,22 @@
     0.72,
     0.58,
     1
-   ]
+   ],
+   "texture": {
+    "file": "textures/oak_planks.png",
+    "size_m": [
+     1.52,
+     0.76
+    ],
+    "apply": "all",
+    "top": {
+     "file": "textures/oak_planks_y.png",
+     "size_m": [
+      0.76,
+      1.52
+     ]
+    }
+   }
   },
   {
    "label": "stair_body:home_riser",
@@ -118,7 +185,15 @@
     0.67,
     0.53,
     1
-   ]
+   ],
+   "texture": {
+    "file": "textures/oak_planks.png",
+    "size_m": [
+     1.52,
+     0.76
+    ],
+    "apply": "sides"
+   }
   },
   {
    "label": "stair_body:home",

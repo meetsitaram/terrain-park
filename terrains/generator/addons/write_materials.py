@@ -11,7 +11,9 @@ Matching: the first entry whose `label` equals the box label, or its part before
 Optional image texture per label (user, 2026-11-28: "i want the brick style texture for the walls"): an entry may carry
 `texture: {file, size_m}` - `file` relative to the set directory (made by make_textures.py), `size_m` the width and height in
 metres that one copy of the image covers on a face (image x along the face horizontally, image y up). A tile whose meta has
-`texture_scale` multiplies it into size_m (the robot-scale garage stair: blocks x 0.684). `rgba` stays the fallback colour:
+`texture_scale` multiplies it into size_m (the robot-scale garage stair: blocks x 0.684). Optional in `texture`: `apply` = "top" (the image on the box's top face, image x along the box's own x), "sides" (on its four
+vertical faces, image x along the face, y up) or "all" (both; `top: {file, size_m}` then gives the top its own image, e.g. the
+same wood turned 90 deg); without `apply`: "top" for a flat box, "sides" for any other. `rgba` stays the fallback colour:
 a consumer that reads only `rgba` keeps working. The key is written only into sets that hold the image file.
 <set>/render_example.py (extended_v5_train) shows how to apply it in MuJoCo."""
 import json
@@ -22,16 +24,18 @@ LABELS = [
     ("ground", "floor", None),
     # parking-garage stair (make_garage_stairs.py; colours read off the user's photos of 2026-11-28). Before the generic stair entries.
     ("stair_step:garage_nosing_strip", "worn ochre anti-slip nosing strip", [0.74, 0.60, 0.28, 1], dict(file="textures/nosing_strip.png", size_m=[0.10, 0.10])),
-    ("stair_step:garage", "poured concrete tread", [0.60, 0.60, 0.58, 1]),
-    ("stair_body:garage", "poured concrete", [0.56, 0.56, 0.54, 1]),
+    ("floor:garage_concrete", "worn poured concrete floor", [0.55, 0.55, 0.53, 1], dict(file="textures/worn_concrete.png", size_m=[2.0, 2.0], apply="top")),
+    ("stair_step:garage", "worn poured concrete tread", [0.60, 0.60, 0.58, 1], dict(file="textures/worn_concrete.png", size_m=[2.0, 2.0], apply="all")),
+    ("stair_body:garage", "worn poured concrete", [0.56, 0.56, 0.54, 1], dict(file="textures/worn_concrete.png", size_m=[2.0, 2.0], apply="all")),
     ("stair_side:garage_wall_base", "smooth concrete band under the block courses", [0.66, 0.66, 0.63, 1]),
     ("stair_side:garage_wall", "concrete block wall, split-face blocks 0.40 x 0.20 m in running bond", [0.61, 0.61, 0.60, 1], dict(file="textures/concrete_block.png", size_m=[0.80, 0.40])),
     ("stair_side:garage_panel", "guard collision surface (the picket field; drawn almost clear)", [0.60, 0.74, 0.63, 0.10]),
     ("stair_side:garage_handrail", "sage-green painted steel tube", [0.50, 0.64, 0.54, 1]),
     ("stair_side:garage", "sage-green painted steel", [0.60, 0.74, 0.63, 1]),
     # home stair (make_home_stairs.py; colours read off the user's photos of 2026-11-26). Before the generic stair entries.
-    ("stair_step:home", "pale oak tread slab", [0.80, 0.72, 0.58, 1]),
-    ("stair_body:home_riser", "pale oak riser and skirt", [0.75, 0.67, 0.53, 1]),
+    ("floor:home_oak", "pale oak plank floor", [0.78, 0.70, 0.58, 1], dict(file="textures/oak_planks.png", size_m=[1.52, 0.76], apply="top")),
+    ("stair_step:home", "pale oak tread slab", [0.80, 0.72, 0.58, 1], dict(file="textures/oak_planks.png", size_m=[1.52, 0.76], apply="all", top=dict(file="textures/oak_planks_y.png", size_m=[0.76, 1.52]))),
+    ("stair_body:home_riser", "pale oak riser and skirt", [0.75, 0.67, 0.53, 1], dict(file="textures/oak_planks.png", size_m=[1.52, 0.76], apply="sides")),
     ("stair_body:home", "white painted stair body", [0.90, 0.89, 0.86, 1]),
     ("stair_side:home_wall", "white painted interior wall", [0.92, 0.91, 0.88, 1]),
     ("stair_side:home_panel", "guard collision surface (the bar field; drawn almost clear)", [0.10, 0.10, 0.11, 0.06]),

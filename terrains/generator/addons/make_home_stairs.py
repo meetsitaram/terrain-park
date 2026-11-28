@@ -34,7 +34,9 @@ probably wooden posts"), 4x4 (8.9 cm) timber posts at the corners only (foot and
 0.10 m thick to 1.2 m above the top. Whether the real stair is a U or an L, and where its walls are, is not on the photos.
 
 Collision and raster (make_nosed_stairs.py's convention, with the solid boxes of this map):
-  in the raster, role 0, solid boxes: `stair_body:home` (white: the columns under the steps, the block under the second
+  in the raster, role 0: `floor:home_oak` (the oak plank floor of the room: a 2 cm skin over the whole tile, its top flush with
+    the ground at z = 0; the shared `ground` label is untouched - a renderer draws this box in place of its own floor);
+    solid boxes: `stair_body:home` (white: the columns under the steps, the block under the second
     flight, the landing and the platform, all one slab below the walking surface) and `stair_body:home_riser` (oak: the top
     riser-high block of every step). `stair_zone`: a marker per flight, not geometry.
   not in the raster:
@@ -64,9 +66,9 @@ r4 = MF.r4
 SEED0 = 1100000
 SIZES = GS.SIZES
 KINDS = (("wall", True), ("rails_only", False))
-L_STEP, L_BODY, L_RISER, L_ZONE = "stair_step:home", "stair_body:home", "stair_body:home_riser", "stair_zone"
+L_STEP, L_BODY, L_RISER, L_ZONE, L_FLOOR = "stair_step:home", "stair_body:home", "stair_body:home_riser", "stair_zone", "floor:home_oak"
 L_WALL, L_POST, L_RAIL, L_BAR, L_PANEL = ("stair_side:home_" + k for k in ("wall", "post", "handrail", "bar", "panel"))
-LABELS = ["ground", L_STEP, L_BODY, L_RISER, L_ZONE, L_WALL, L_POST, L_RAIL, L_BAR, L_PANEL]
+LABELS = ["ground", L_FLOOR, L_STEP, L_BODY, L_RISER, L_ZONE, L_WALL, L_POST, L_RAIL, L_BAR, L_PANEL]
 REAL = dict(rise=0.18, run=0.27, risers=7, width=1.10, gap=0.10, slab=0.05, nosing=0.03, side_overhang=0.03, handrail=0.95,
             handrail_radius=0.02, bars=(0.15, 0.31, 0.47, 0.63, 0.79), bar_radius=0.0125, post=0.089, post_above_rail=0.05,
             panel=0.03, guard_inset=0.05, wall_thick=0.10, wall_above_top=1.2)
@@ -82,6 +84,7 @@ def tile(level, v):
     ya, yb, Yh = -(W + gap) / 2, (W + gap) / 2, W + gap / 2
     za, zb = n * rise, 2 * n * rise
     B = GS.Build()
+    B.solid(-4.0, 4.0, -4.0, 4.0, 0.0, L_FLOOR, z0=-0.02 * s)                        # the oak floor: a skin flush with the ground (z = 0), so `ground` stays as it is
     board = lambda xa, xb, y0, y1, z: B.boxes.append(((xa + xb) / 2, (y0 + y1) / 2, z - tt / 2, (xb - xa) / 2, (y1 - y0) / 2, tt / 2, 0.0, 0.0, L_STEP, 1, False, 0.0, 1.0, 0))
     # ---- body (in the raster): per step a white column and an oak riser block; slabs on top (not in the raster)
     B.solid(x0 - run, xe, yb - W / 2 - gap, yb + W / 2, za, L_BODY)                 # under flight 2

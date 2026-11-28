@@ -4,6 +4,7 @@
  "n_tiles": 4,
  "labels": [
   "ground",
+  "floor:home_oak",
   "stair_step:home",
   "stair_body:home",
   "stair_body:home_riser",
@@ -41,7 +42,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 108,
+   "n_boxes": 109,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -326,6 +327,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "floor:home_oak": 1,
      "stair_body:home": 16,
      "stair_body:home_riser": 14,
      "stair_step:home": 14,
@@ -336,7 +338,7 @@
      "stair_side:home_panel": 16,
      "stair_side:home_wall": 1
     },
-    "distinct_box_sizes": 25,
+    "distinct_box_sizes": 26,
     "stairs": {
      "kind": "robot_scale_wall",
      "scale": "robot_scale",
@@ -398,7 +400,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 151,
+   "n_boxes": 152,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -683,6 +685,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "floor:home_oak": 1,
      "stair_body:home": 16,
      "stair_body:home_riser": 14,
      "stair_step:home": 14,
@@ -692,7 +695,7 @@
      "stair_side:home_post": 14,
      "stair_side:home_panel": 30
     },
-    "distinct_box_sizes": 24,
+    "distinct_box_sizes": 25,
     "stairs": {
      "kind": "robot_scale_rails_only",
      "scale": "robot_scale",
@@ -751,7 +754,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 108,
+   "n_boxes": 109,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -1036,6 +1039,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "floor:home_oak": 1,
      "stair_body:home": 16,
      "stair_body:home_riser": 14,
      "stair_step:home": 14,
@@ -1046,7 +1050,7 @@
      "stair_side:home_panel": 16,
      "stair_side:home_wall": 1
     },
-    "distinct_box_sizes": 25,
+    "distinct_box_sizes": 26,
     "stairs": {
      "kind": "real_size_wall",
      "scale": "real_size",
@@ -1108,7 +1112,7 @@
     -3.99,
     -3.99
    ],
-   "n_boxes": 151,
+   "n_boxes": 152,
    "n_meshes": 0,
    "floor_height_range_m": [
     0.0,
@@ -1393,6 +1397,7 @@
    "realised": {
     "primitive_counts": {
      "ground": 1,
+     "floor:home_oak": 1,
      "stair_body:home": 16,
      "stair_body:home_riser": 14,
      "stair_step:home": 14,
@@ -1402,7 +1407,7 @@
      "stair_side:home_post": 14,
      "stair_side:home_panel": 30
     },
-    "distinct_box_sizes": 24,
+    "distinct_box_sizes": 25,
     "stairs": {
      "kind": "real_size_rails_only",
      "scale": "real_size",

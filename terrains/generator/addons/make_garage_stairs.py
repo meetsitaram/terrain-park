@@ -34,6 +34,8 @@ What is measured and what is estimated (real size; see ../../extended_v5_train/R
 Collision and raster (the rules of this map: everything a foot can touch is a solid box; `height` agrees with the boxes that
 are in_raster):
   in the raster, role 0, solid boxes from the floor up:
+    floor:garage_concrete           the worn concrete floor: a 2 cm skin over the whole tile, top flush with the ground at
+                                    z = 0 (the shared `ground` label is untouched; a renderer draws it in place of its floor)
     stair_step:garage               one column per tread (8 a flight, the same 8 sizes in both flights)
     stair_body:garage               the block under the second flight, the landing, the top platform
     stair_step:garage_nosing_strip  the yellow strips: 2 cm thick boxes sunk into the nosing, their top 3 mm (x scale) above
@@ -76,9 +78,9 @@ SEED0 = 1000000
 ROBOT_SCALE = 0.684
 SIZES = (("robot_scale", ROBOT_SCALE), ("real_size", 1.0))
 KINDS = (("wall", True), ("rails_only", False))
-L_STEP, L_BODY, L_STRIP, L_ZONE = "stair_step:garage", "stair_body:garage", "stair_step:garage_nosing_strip", "stair_zone"
+L_STEP, L_BODY, L_STRIP, L_ZONE, L_FLOOR = "stair_step:garage", "stair_body:garage", "stair_step:garage_nosing_strip", "stair_zone", "floor:garage_concrete"
 L_WALL, L_WBASE, L_POST, L_RAIL, L_PICKET, L_PANEL, L_HAND = ("stair_side:garage_" + k for k in ("wall", "wall_base", "post", "rail", "picket", "panel", "handrail"))
-LABELS = ["ground", L_STEP, L_BODY, L_STRIP, L_ZONE, L_WALL, L_WBASE, L_POST, L_RAIL, L_PICKET, L_PANEL, L_HAND]
+LABELS = ["ground", L_FLOOR, L_STEP, L_BODY, L_STRIP, L_ZONE, L_WALL, L_WBASE, L_POST, L_RAIL, L_PICKET, L_PANEL, L_HAND]
 # real-size dimensions in metres (all multiplied by the tile's scale)
 REAL = dict(rise=0.18, run=0.31, risers=9, width=1.30, gap=0.10, guard=1.07, handrail=0.90, rail_section=0.04, second_rail_drop=0.15,
             bottom_rail=0.10, post=0.05, picket=0.016, picket_pitch=0.115, panel=0.02, guard_inset=0.03, handrail_radius=0.02,
@@ -137,6 +139,7 @@ def tile(level, v):
     ya, yb, Yh = -(W + gap) / 2, (W + gap) / 2, W + gap / 2            # flight centre lines; half width of the landing
     za, zb = n * rise, 2 * n * rise
     B = Build()
+    B.solid(-4.0, 4.0, -4.0, 4.0, 0.0, L_FLOOR, z0=-0.02 * s)                        # the garage floor: a skin flush with the ground (z = 0); `ground` stays as it is
     # ---- concrete (in the raster)
     for k in range(1, n):                                              # flight 1 going +x, flight 2 going -x on its base block
         B.solid(x0 + (k - 1) * run, x0 + k * run, ya - W / 2, ya + W / 2, k * rise, L_STEP)

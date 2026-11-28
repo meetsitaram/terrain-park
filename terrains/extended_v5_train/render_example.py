@@ -8,10 +8,12 @@
   - an entry with `texture` {file, size_m}: a 2d texture and a material with texuniform and texrepeat = 2 / (size_m x the
     tile's `texture_scale`) - 2, not 1: on a box MuJoCo (3.x, measured) repeats a texuniform image once per 2 / texrepeat
     metres. MuJoCo lays a 2d texture on a box in the box's own x-y plane, so only the two faces across its z
-    get the image and the other four are smeared. Therefore: a flat box (z its thinnest side, e.g. a nosing strip) takes the
-    material itself; any other upright box (a wall) is drawn in its plain colour and gets a 1 mm plate on each of its four
-    vertical faces, the plate's own x along the face, y up, z out of the wall - the image is upright and unstretched on all four
-    faces, courses horizontal. The top stays plain.
+    get the image and the other four are smeared. Therefore, by the entry's `apply` ("top" / "sides" / "all"; without it "top"
+    for a flat box - z its thinnest side, e.g. a nosing strip - and "sides" for any other):
+      top    the box takes the material itself (image x along the box's own x); with `top: {file, size_m}` that image instead;
+      sides  the box is drawn plain and gets a 1 mm plate on each of its four vertical faces, the plate's own x along the face,
+             y up, z out of the face - the image is upright and unstretched on all four (block courses and wood grain horizontal);
+      all    both (an oak tread: grain across the flight on top from the turned image, along the nosing and the side edges).
 Labels in `skip` are not drawn (`ground`: draw your own floor; `stair_zone`: a marker, not geometry)."""
 import json
 import math
@@ -37,11 +39,12 @@ def add_tile(spec, set_dir, ttype, index, skip=("ground", "stair_zone")):
     made = {}
     off = dict(contype=0, conaffinity=0)
 
-    def material(e):                                             # one texture + material per label and scale
-        key = "%s_%.3f" % (e["label"], ts)
+    def material(e, top=False):                                  # one texture + material per label, face kind and scale
+        t = e["texture"].get("top", e["texture"]) if top else e["texture"]
+        key = "%s_%s_%.3f" % (e["label"], "top" if top else "side", ts)
         if key not in made:
-            sx, sy = e["texture"]["size_m"][0] * ts, e["texture"]["size_m"][1] * ts
-            spec.add_texture(name="tex_" + key, type=mujoco.mjtTexture.mjTEXTURE_2D, file=str((set_dir / e["texture"]["file"]).resolve()))
+            sx, sy = t["size_m"][0] * ts, t["size_m"][1] * ts
+            spec.add_texture(name="tex_" + key, type=mujoco.mjtTexture.mjTEXTURE_2D, file=str((set_dir / t["file"]).resolve()))
             m = spec.add_material(name="mat_" + key, texuniform=True, texrepeat=[2.0 / sx, 2.0 / sy], specular=0.0, shininess=0.0)   # 2 /: see above
             m.textures[mujoco.mjtTextureRole.mjTEXROLE_RGB] = "tex_" + key
             made[key] = "mat_" + key
@@ -58,11 +61,12 @@ def add_tile(spec, set_dir, ttype, index, skip=("ground", "stair_zone")):
             spec.worldbody.add_geom(type=mujoco.mjtGeom.mjGEOM_CYLINDER, size=[h[1], h[0], 0], pos=c, quat=qc, rgba=rgba, **off)
             continue
         tex = e.get("texture")
-        if tex and h[2] <= min(h[0], h[1]):                      # flat: the image lies on its top
-            spec.worldbody.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=h, pos=c, quat=q, material=material(e), rgba=[1, 1, 1, 1], **off)
-            continue
-        spec.worldbody.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=h, pos=c, quat=q, rgba=rgba, **off)
-        if tex and bool(Z["box_upright"][k]):                    # plates on the four vertical faces
+        apply = (tex.get("apply") or ("top" if h[2] <= min(h[0], h[1]) else "sides")) if tex else ""
+        if apply in ("top", "all"):                              # the image lies on its top (the box's own x-y plane)
+            spec.worldbody.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=h, pos=c, quat=q, material=material(e, top=True), rgba=[1, 1, 1, 1], **off)
+        else:
+            spec.worldbody.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=h, pos=c, quat=q, rgba=rgba, **off)
+        if apply in ("sides", "all") and bool(Z["box_upright"][k]):   # plates on the four vertical faces
             R = np.zeros(9); mujoco.mju_quat2Mat(R, q); R = R.reshape(3, 3); up = np.array([0.0, 0.0, 1.0])
             for axis, sign in ((0, 1), (0, -1), (1, 1), (1, -1)):
                 n = sign * R[:, axis]; xl = np.cross(up, n)
