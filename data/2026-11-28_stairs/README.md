@@ -5,7 +5,7 @@
 > ankle lifts 5-11 cm where the left lifts 20-31 cm (relative to the pelvis, robot scale), and the right foot reaches less far
 > ahead on descents. The pelvis and headset path are good (a flight rises 1.57-1.60 m against 1.62 m measured). The takes stay here
 > exactly as recorded and retargeted (`raw/`, `x2/`, `x2_locked/`, `sets/`); every entry of `manifest.json` carries
-> `quality: low`. They are not in any training set. No stitched or regenerated-leg clips are kept in the repo. To be re-recorded
+> `quality: low`. They are not in any training set. Generated-leg clips made from them are in `data/train_sets/pico1128_stairs/`, with their caveats, and are not in training either. To be re-recorded
 > after checking the right ankle tracker; view a short test take as a skeleton before recording a session.
 
 One person walking up, down and turning on a concrete stair in a parking garage, recorded with the Pico headset (XRoboToolkit,
