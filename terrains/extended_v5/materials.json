@@ -1,10 +1,190 @@
 {
- "note": "Surface colours of this set's props by box / mesh label (written by terrains/generator/addons/write_materials.py). First match in list order: label equal, or equal to the part before ':', or a prefix of the label.",
+ "note": "Surface colours of this set's props by box / mesh label (written by terrains/generator/addons/write_materials.py). First match in list order: label equal, or equal to the part before ':', or a prefix of the label. Optional `texture`: an image in this directory and the size in metres one copy covers (times the tile's `texture_scale`, if it has one); rgba is the fallback.",
  "labels": [
   {
    "label": "ground",
    "material": "floor",
    "rgba": null
+  },
+  {
+   "label": "stair_step:garage_nosing_strip",
+   "material": "worn ochre anti-slip nosing strip",
+   "rgba": [
+    0.74,
+    0.6,
+    0.28,
+    1
+   ]
+  },
+  {
+   "label": "floor:garage_concrete",
+   "material": "worn poured concrete floor",
+   "rgba": [
+    0.55,
+    0.55,
+    0.53,
+    1
+   ]
+  },
+  {
+   "label": "stair_step:garage",
+   "material": "worn poured concrete tread",
+   "rgba": [
+    0.6,
+    0.6,
+    0.58,
+    1
+   ]
+  },
+  {
+   "label": "stair_body:garage",
+   "material": "worn poured concrete",
+   "rgba": [
+    0.56,
+    0.56,
+    0.54,
+    1
+   ]
+  },
+  {
+   "label": "stair_side:garage_wall_base",
+   "material": "smooth concrete band under the block courses",
+   "rgba": [
+    0.66,
+    0.66,
+    0.63,
+    1
+   ]
+  },
+  {
+   "label": "stair_side:garage_wall",
+   "material": "concrete block wall, split-face blocks 0.40 x 0.20 m in running bond",
+   "rgba": [
+    0.61,
+    0.61,
+    0.6,
+    1
+   ]
+  },
+  {
+   "label": "stair_side:garage_panel",
+   "material": "guard collision surface (the picket field; drawn almost clear)",
+   "rgba": [
+    0.6,
+    0.74,
+    0.63,
+    0.1
+   ]
+  },
+  {
+   "label": "stair_side:garage_handrail",
+   "material": "sage-green painted steel tube",
+   "rgba": [
+    0.5,
+    0.64,
+    0.54,
+    1
+   ]
+  },
+  {
+   "label": "stair_side:garage",
+   "material": "sage-green painted steel",
+   "rgba": [
+    0.6,
+    0.74,
+    0.63,
+    1
+   ]
+  },
+  {
+   "label": "floor:home_oak",
+   "material": "pale oak plank floor",
+   "rgba": [
+    0.78,
+    0.7,
+    0.58,
+    1
+   ]
+  },
+  {
+   "label": "stair_step:home",
+   "material": "pale oak tread slab",
+   "rgba": [
+    0.8,
+    0.72,
+    0.58,
+    1
+   ]
+  },
+  {
+   "label": "stair_body:home_riser",
+   "material": "pale oak riser and skirt",
+   "rgba": [
+    0.75,
+    0.67,
+    0.53,
+    1
+   ]
+  },
+  {
+   "label": "stair_body:home",
+   "material": "white painted stair body",
+   "rgba": [
+    0.9,
+    0.89,
+    0.86,
+    1
+   ]
+  },
+  {
+   "label": "stair_side:home_wall",
+   "material": "white painted interior wall",
+   "rgba": [
+    0.92,
+    0.91,
+    0.88,
+    1
+   ]
+  },
+  {
+   "label": "stair_side:home_panel",
+   "material": "guard collision surface (the bar field; drawn almost clear)",
+   "rgba": [
+    0.1,
+    0.1,
+    0.11,
+    0.06
+   ]
+  },
+  {
+   "label": "stair_side:home_bar",
+   "material": "black round steel bar",
+   "rgba": [
+    0.08,
+    0.08,
+    0.09,
+    1
+   ]
+  },
+  {
+   "label": "stair_side:home_handrail",
+   "material": "black round steel top rail",
+   "rgba": [
+    0.08,
+    0.08,
+    0.09,
+    1
+   ]
+  },
+  {
+   "label": "stair_side:home",
+   "material": "4x4 timber corner post, pale oak colour",
+   "rgba": [
+    0.78,
+    0.69,
+    0.54,
+    1
+   ]
   },
   {
    "label": "stair_step",
