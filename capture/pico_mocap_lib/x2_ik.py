@@ -19,6 +19,7 @@ from __future__ import annotations
 import copy
 import os
 import json
+import sys
 from pathlib import Path
 
 import mink
@@ -27,16 +28,18 @@ import numpy as np
 from scipy.spatial.transform import Rotation as sRot, Slerp
 
 HERE = Path(__file__).resolve().parent
-# The X2 model (MJCF + meshes, 86 MB) is not in this repo. X2_XML env: the MJCF to use; else agibot-x2-record-and-replay's
-# sim/x2_ultra.xml (X2_RECORDER env or a sibling folder of this repo, as tools/_x2.py), else the worktree ~/Projects/x2-pico-capture.
+# The X2 model (MJCF + meshes, 112 MB) is not in this repo. X2_XML env: the MJCF to use; else the copy capture/setup.sh puts in
+# the venv (<venv>/share/x2); else agibot-x2-record-and-replay's sim/x2_ultra.xml (X2_RECORDER env or a sibling folder of this
+# repo, as tools/_x2.py), else the worktree ~/Projects/x2-pico-capture.
 def _find_x2_xml() -> Path:
-    c = [os.environ.get("X2_XML"), os.path.join(os.environ.get("X2_RECORDER", ""), "sim", "x2_ultra.xml") if os.environ.get("X2_RECORDER") else None,
+    c = [os.environ.get("X2_XML"), Path(sys.prefix) / "share" / "x2" / "x2_ultra.xml",
+         os.path.join(os.environ.get("X2_RECORDER", ""), "sim", "x2_ultra.xml") if os.environ.get("X2_RECORDER") else None,
          HERE.parents[2] / "agibot-x2-record-and-replay" / "sim" / "x2_ultra.xml", HERE.parents[2] / "agitbot-x2-record-and-replay" / "sim" / "x2_ultra.xml",
          Path.home() / "Projects" / "x2-pico-capture" / "sim" / "x2_ultra.xml"]
     for x in c:
         if x and Path(x).exists():
             return Path(x)
-    raise FileNotFoundError("X2 model not found: set X2_XML to x2_ultra.xml (with its meshes folder beside it)")
+    raise FileNotFoundError("X2 model not found: run capture/setup.sh, or set X2_XML to x2_ultra.xml (with its meshes folder beside it)")
 X2_XML = _find_x2_xml()
 IK_CONFIG = HERE.parent / "config" / "xrobot_to_x2.json"
 
@@ -57,6 +60,7 @@ TOE_POS = [0.12, 0.0, -0.06]   # dummy toe body inside each ankle_roll link
 FOOT_TARGET_Z = 0.018          # toe body height above the sole when standing flat
 FOOT_ROLL_MAX = np.sin(np.radians(10))   # foot out of the knee plane the ankle roll can still give
 FOOT_JOINT_H = 0.03            # Pico Foot joint above the floor, foot flat
+FLOOR_BELOW_MIN = 0.02         # lower floors than this under the calibration feet are tracking noise, not a step down
 LEG_TO_PELVIS_H = 0.965        # standing pelvis height / (pelvis-hip + thigh + shin), Pico, 16 tapes
 FLAT_BAND = 0.08               # ankle this high above its flat height -> human foot pitch
 MOCAP_TIMESTEP = 0.004        # mink integrates by opt.timestep; 1 ms lags fast folds
@@ -305,6 +309,11 @@ class X2Retargeter:
         self.damping = damping
         self.height_scale: float | None = None
         self.ground_z: float | None = None
+        # Lowest Pico Foot joint height (human, Z-up) of the whole motion, when known ahead (a tape). Feet are kept
+        # above the floor, so a stair descent calibrated on the top step would stop its feet there and kneel; with
+        # this set, calibration puts the floor at the lowest level instead (floor_below: human m under the feet).
+        self.lowest_foot_z: float | None = None
+        self.floor_below = 0.0
         self._normals: dict = {}
         self._build(self.base_cfg)
 
@@ -368,6 +377,9 @@ class X2Retargeter:
         # standing: re-taken from the first solved (rest) frame; else from the
         # given floor (Pico Foot joint ~3 cm above it when flat)
         self.ground_z = None if floor_z is None else (floor_z + FOOT_JOINT_H) * self.height_scale - FOOT_TARGET_Z
+        drop = (0.0 if self.lowest_foot_z is None
+                else min(frame["Left_Foot"][0][2], frame["Right_Foot"][0][2]) - self.lowest_foot_z)
+        self.floor_below = drop if floor_z is None and drop > FLOOR_BELOW_MIN else 0.0
 
         data = mujoco.MjData(self.model)
         mujoco.mj_forward(self.model, data)
@@ -412,7 +424,8 @@ class X2Retargeter:
         # grounding pins the lowest foot to the floor and erases jumps, lifted
         # legs and hanging moves.
         if self.ground_z is None:
-            self.ground_z = min(v[0][2] for k, v in out.items() if "Foot" in k) - FOOT_TARGET_Z
+            self.ground_z = (min(v[0][2] for k, v in out.items() if "Foot" in k) - FOOT_TARGET_Z
+                             - self.floor_below * self.height_scale)
         for v in out.values():
             v[0] = v[0] - np.array([0.0, 0.0, self.ground_z])
         for side in ("Left", "Right"):

@@ -22,6 +22,7 @@ reproduces `data/train_sets/pico1128_fitted/` exactly (clip names, root trajecto
 | 9 | `build_flat_sets.py CROSS.pkl OUT_DIR TAG` | the crossings on flat ground, with mirrors | |
 | 7b | `render_stonefit.py STONEFIT_PREFIX OUT_DIR [N]` | review renders of gen_stonefit.py output (clips on their fitted stones) | |
 | 10 | `render_props_clips.py OUT_DIR SET.pkl:CLIP[:LABEL] ...` | review videos and a contact sheet of clips on their props | `MUJOCO_GL=egl`, needs imageio |
+| 0 | `render_takes.py OUT_DIR X2_TAKE.npz ...` | quick side-view MP4 of raw X2 takes, before any cutting: floor at the lowest foot, a block under each raised plant | `MUJOCO_GL` defaults to glfw (software GL works), needs ffmpeg |
 
 Props are meant to be solid boxes in the simulator, never height-field cells (a height-field edge is a one-cell slope and feet sink
 into it). Box sizes are quantised because simulators that keep one box slot per size would otherwise need a slot per clip.

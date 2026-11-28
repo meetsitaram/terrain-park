@@ -6,31 +6,44 @@ of `agibot-x2-record-and-replay` (`scripts/pico_mocap.py`, `src/x2_recorder/pico
 
 | File | What |
 |---|---|
-| `session.sh` | start a recording session into `data/<date>/raw` |
+| `session.sh` | start a recording session into `data/<date>/raw` (runs `setup.sh` on first use) |
+| `setup.sh` | builds `.venv_pico/` with the X2 model and the XRoboToolkit binding copied in |
 | `pico_mocap.py` | live viewer + recorder; `--tape RAW.npz --headless 999 --takes-dir DIR` retargets a recorded tape |
 | `pico_capture_check.py` | checks that the body stream arrives |
 | `pico_mocap_lib/` | `sources.py` (headset stream, tape reader, recorder), `x2_ik.py` (segment morph + mink IK), `x2_joints.py` |
 | `config/xrobot_to_x2.json` | the IK table |
+| `sounds/` | spoken record cues: [Piper](https://github.com/rhasspy/piper) voice `en_US-joe-medium` (male), `--length-scale 0.95`, "Recording." / "Restarted." / "Stopped.", leading silence trimmed and loudness-normalised with ffmpeg |
 | `pico-mocap-notes.md` | design notes from the original repo |
 
 ## Setup (once per PC)
 
-- Python 3.10 venv with `mink 1.3.0`, `qpsolvers 4.13.0` + `daqp 0.11.2`, `mujoco 3.17.0`, `scipy 1.15.3`, `numpy 2.2.6`
-  (`uv venv --python 3.10 .venv_pico && uv pip install mink 'qpsolvers[daqp]' mujoco scipy`). Scripts default to
-  `PY=~/Projects/x2-pico-capture/.venv_pico/bin/python`; set `PY` to yours.
-- XRoboToolkit: the PC service (`/opt/apps/roboticsservice/runService.sh`) and its Python binding `xrobotoolkit_sdk`
-  (XRoboToolkit-PC-Service-Pybind) installed into that venv. Only live recording needs it; retargeting a tape does not.
-- The X2 model (MJCF + 86 MB of meshes) is NOT in this repo. `x2_ik.py` looks for `x2_ultra.xml` in: `X2_XML`, then
-  `X2_RECORDER/sim/`, then a sibling checkout of `agibot-x2-record-and-replay`, then `~/Projects/x2-pico-capture/sim/`.
-  The tools in `tools/pico/` use `PA_ROBOT_DIR` (a robot_description folder with `mjcf/x2_ultra.xml` and `urdf/x2_ultra/meshes`).
+`session.sh` runs `capture/setup.sh` itself the first time; run it by hand to re-check or refresh. It builds `.venv_pico/`
+(Python 3.10: `mink 1.3.0`, `qpsolvers 4.13.0` + `daqp 0.11.2`, `mujoco 3.17.0`, `scipy 1.15.3`, `numpy 2.2.6`) and copies
+into it what this public repo can't ship:
+
+- The X2 model (AgiBot's `x2_ultra.xml` + 112 MB of meshes) -> `.venv_pico/share/x2/`, from `X2_MODEL_SRC` or the first of
+  `../luni/X2_URDF-v1.3.0`, `../X2_URDF-v1.3.0`, `../agibot-x2-record-and-replay/sim`. `x2_ik.py` uses `X2_XML` if set, else
+  this copy. The tools in `tools/pico/` use `PA_ROBOT_DIR` (a robot_description folder with `mjcf/x2_ultra.xml` and `urdf/x2_ultra/meshes`).
+- The XRoboToolkit binding `xrobotoolkit_sdk` (a built XRoboToolkit-PC-Service-Pybind) -> site-packages, from
+  `XRT_PYBIND_DIR` or `../GR00T-WholeBodyControl/external_dependencies/XRoboToolkit-PC-Service-Pybind_X86_and_ARM64`.
+  Only live recording needs it; retargeting a tape does not.
+
+The XRoboToolkit PC service (`/opt/apps/roboticsservice`) is a separate install; setup only checks for it.
 
 ## Record
 
-    bash capture/session.sh 2026-12-01
+    bash capture/session.sh 2026-12-01          # headset on the same Wi-Fi as the PC
+    bash capture/session.sh 2026-12-01 usb      # headset on a USB-C cable (no Wi-Fi needed; app address 127.0.0.1)
+    bash capture/session.sh 2026-12-01 usb noviewer   # no MuJoCo viewer or live retarget: least CPU and battery
+
+USB needs `adb` (`sudo apt install adb`) and the headset's USB debugging on (Settings -> Developer); accept "Allow USB
+debugging" in the headset the first time. The script keeps the port forwarded, so a replugged cable recovers.
 
 Headset: XRoboToolkit app -> the PC's address (printed by the script), port 63901; body tracking "Full body" with both ankle
 trackers. Start every take standing straight with the arms relaxed. Controllers: **A** recalibrate, **X** start (while
-recording: save and start the next take), **Y** stop and save. No discard: list bad takes and leave them out.
+recording: discard the take so far and start it again; nothing is written), **Y** stop and save. The PC plays a spoken cue
+for each: "recording", "restarted", "stopped" (`sounds/`, played with `pw-play`, `paplay` or
+`aplay`). In the viewer window, **9** starts, or stops and saves.
 
 ## Retarget
 

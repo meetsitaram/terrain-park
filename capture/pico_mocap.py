@@ -16,9 +16,10 @@ beside the robot, so capture and retarget problems can be told apart.
 Calibration: stand straight with your arms hanging for a moment. The first
 such frame sets your height ratio and the arm offsets. Press A to redo it.
 
-Recording (gwbc-supermimic's Pico sender logic; 9 in the viewer toggles too):
-    X   start (while recording: save this take, start the next)    Y   stop and save
-    (--rec-hold 0.8 restores its long-press)
+Recording (9 in the viewer starts / stops and saves too):
+    X   start (while recording: discard this take and start it again)    Y   stop and save
+    (--rec-hold 0.8 makes X and Y long-presses)
+Each action plays a spoken cue on this PC (capture/sounds/{started,restarted,stopped}.wav).
 Each record is the full raw session at device rate (24-joint body, headset,
 controllers, sticks, buttons, triggers), pico_tape layout + full_session flag:
     halloween/takes/raw/record_<stamp>.npz
@@ -41,7 +42,7 @@ import mujoco.viewer
 import numpy as np
 
 from pico_mocap_lib.x2_joints import DENSE_FPS, WHOLE_BODY_JOINT_NAMES
-from pico_mocap_lib.sources import LiveSource, RecordControl, TapeSource, save_tape
+from pico_mocap_lib.sources import LiveSource, RecordControl, TapeSource, play_cue, save_tape
 from pico_mocap_lib.x2_ik import X2_XML, X2Retargeter, body_to_frame, JOINT_NAMES, build_mocap_model, is_rest_pose, standing_problem
 
 KEY_9 = 57
@@ -57,6 +58,14 @@ def skeleton_points(body: np.ndarray, floor_z: float, offset: float) -> np.ndarr
     J[:, 2] -= floor_z
     J[:, 1] += offset
     return J
+
+
+def tape_lowest_foot_z(path: Path) -> float:
+    """Lowest Pico Foot joint height (Z-up) of a raw tape: 1st percentile of the per-sample lower foot (glitch-proof)."""
+    d = np.load(path)
+    bodies = d["body"][d["body_ok"].astype(bool)]
+    z = [min(f["Left_Foot"][0][2], f["Right_Foot"][0][2]) for f in map(body_to_frame, bodies)]
+    return float(np.percentile(z, 1))
 
 
 def draw_skeleton(scn, J: np.ndarray) -> None:
@@ -157,6 +166,8 @@ def main() -> None:
     playing = {"i": 0}
     source = TapeSource(tapes[0]) if tapes else LiveSource()
     rt = X2Retargeter()
+    if tapes:
+        rt.lowest_foot_z = tape_lowest_foot_z(tapes[0])
     assert [rt.model.joint(rt.model.dof_jntid[i]).name for i in range(6, rt.model.nv)] == WHOLE_BODY_JOINT_NAMES
     take = Take(args.takes_dir)
     state = {"last": None, "prev_buttons": np.zeros(6, np.uint8), "msg": "", "qpos": None,
@@ -171,11 +182,16 @@ def main() -> None:
         state["prev_buttons"] = row["buttons"]
         # Buttons on every sample (recording itself is X/Y long-press in RecordControl,
         # run from the viewer loop; the recorder samples at device rate in LiveSource).
+        live = isinstance(source, LiveSource)   # a tape replays its button presses too: no cues for those
         if edge[0]:  # A: recalibrate on the next rest pose
             rt.height_scale = None
             state["msg"] = "recalibrating: stand straight, arms hanging"
+            if live:
+                play_cue("recalibrating")
         if edge[1]:  # B: re-level the skeleton floor on the next body sample
             state["floor"] = None
+            if live:
+                play_cue("floor_reset")
         if not row["body_ok"]:
             state["msg"] = "no body tracking: check the trackers / Full body mode"
             return
@@ -206,12 +222,15 @@ def main() -> None:
                 return
             rt.calibrate(row["body"])
             state["msg"] = f"calibrated (height ratio {rt.height_scale:.2f})"
+            if isinstance(source, LiveSource):
+                play_cue("calibrated")
         state["qpos"] = rt.step(row["body"])
         if take.active:   # headless tape re-retarget only; live recording is the raw full session
             take.add(row, state["qpos"])
 
     if args.headless is not None:
         assert args.tape, "--headless needs --tape"
+        source.restart()
         take.start()
         t_end = time.perf_counter() + args.headless
         while time.perf_counter() < t_end and not source.finished:
@@ -228,47 +247,52 @@ def main() -> None:
     keys: list[int] = []
     rec = (RecordControl(source, args.takes_dir / "raw", hold_s=args.rec_hold)
            if isinstance(source, LiveSource) else None)
-    with mujoco.viewer.launch_passive(m, d, key_callback=keys.append) as viewer:
-        viewer.cam.lookat[:] = (0, 0, 0.8)
-        viewer.cam.distance, viewer.cam.azimuth, viewer.cam.elevation = 3.0, 160, -10
-        while viewer.is_running():
-            if tapes and source.finished:   # next tape in the loop; its first frame sets the floor
-                playing["i"] = (playing["i"] + 1) % len(tapes)
-                source = TapeSource(tapes[playing["i"]])
-                state.update(last=None, body=None, floor=None)
-                print(f"[replay] {tapes[playing['i']].name}", flush=True)
-            update()
-            row = source.latest()
-            if rec is not None and row is not None:
-                rec.tick(row["buttons"])
-            while keys:
-                if keys.pop(0) == KEY_9 and rec is not None:   # keyboard stand-in for X / Y
-                    if source.full_on:
-                        rec.save()
+    if isinstance(source, TapeSource):
+        source.restart()
+    try:
+        with mujoco.viewer.launch_passive(m, d, key_callback=keys.append) as viewer:
+            viewer.cam.lookat[:] = (0, 0, 0.8)
+            viewer.cam.distance, viewer.cam.azimuth, viewer.cam.elevation = 3.0, 160, -10
+            while viewer.is_running():
+                if tapes and source.finished:   # next tape in the loop; its first frame sets the floor
+                    playing["i"] = (playing["i"] + 1) % len(tapes)
+                    source = TapeSource(tapes[playing["i"]])
+                    rt.lowest_foot_z = tape_lowest_foot_z(tapes[playing["i"]])
+                    rt.height_scale = None   # recalibrate on the new tape's first rest pose, against its floor
+                    state.update(last=None, body=None, floor=None)
+                    print(f"[replay] {tapes[playing['i']].name}", flush=True)
+                update()
+                row = source.latest()
+                if rec is not None and row is not None:
+                    rec.tick(row["buttons"])
+                while keys:
+                    if keys.pop(0) == KEY_9 and rec is not None:   # keyboard stand-in: start / stop and save
+                        if source.full_on:
+                            rec.save()
+                        else:
+                            rec.start()
+                with viewer.lock():
+                    if state.get("body") is not None:
+                        draw_skeleton(viewer.user_scn, skeleton_points(
+                            state["body"], state["floor"], 0.0 if args.skeleton_only else SKELETON_OFFSET))
+                    if state["qpos"] is not None and not args.skeleton_only:
+                        d.qpos[:] = state["qpos"]
+                        mujoco.mj_forward(m, d)
+                    if rec is not None and source.full_on:
+                        rec_txt = f"● REC take {rec.count + 1}: {time.time() - rec.t0_wall:.0f} s, {source.full_frames()} samples"
                     else:
-                        rec.t0_wall = time.time()
-                        source.start_full()
-                        rec._say("[session] REC: RECORDING (key 9)")
-            with viewer.lock():
-                if state.get("body") is not None:
-                    draw_skeleton(viewer.user_scn, skeleton_points(
-                        state["body"], state["floor"], 0.0 if args.skeleton_only else SKELETON_OFFSET))
-                if state["qpos"] is not None and not args.skeleton_only:
-                    d.qpos[:] = state["qpos"]
-                    mujoco.mj_forward(m, d)
-                if rec is not None and source.full_on:
-                    rec_txt = f"● REC take {rec.count + 1}: {time.time() - rec.t0_wall:.0f} s, {source.full_frames()} samples"
-                else:
-                    rec_txt = "- (X to start)" if rec is not None else "-"
-                viewer.set_texts((mujoco.mjtFontScale.mjFONTSCALE_150, mujoco.mjtGridPos.mjGRID_TOPRIGHT,
-                                  "source\nrecord\ntakes\nfeet (L/R)\n",
-                                  f"{tapes[playing['i']].name if tapes else 'live'}\n{rec_txt}\n"
-                                  f"{rec.count if rec else 0} this session\n"
-                                  + ("{:+.2f} / {:+.2f} m".format(*state["feet"]) if state.get("feet") else "-")
-                                  + f"\n{state['msg']}"))
-            viewer.sync()
-            time.sleep(0.005)
-    if rec is not None and source.full_on:   # window closed mid-record: keep it
+                        rec_txt = "- (X to start)" if rec is not None else "-"
+                    viewer.set_texts((mujoco.mjtFontScale.mjFONTSCALE_150, mujoco.mjtGridPos.mjGRID_TOPRIGHT,
+                                      "source\nrecord\ntakes\nfeet (L/R)\n",
+                                      f"{tapes[playing['i']].name if tapes else 'live'}\n{rec_txt}\n"
+                                      f"{rec.count if rec else 0} this session\n"
+                                      + ("{:+.2f} / {:+.2f} m".format(*state["feet"]) if state.get("feet") else "-")
+                                      + f"\n{state['msg']}"))
+                viewer.sync()
+                time.sleep(0.005)
+    except KeyboardInterrupt:   # without this, the SDK threads keep the process alive after Ctrl-C
+        pass
+    if rec is not None and source.full_on:   # window closed or Ctrl-C mid-record: keep it
         rec.save()
         time.sleep(2.0)   # let the background write finish
     source.close()

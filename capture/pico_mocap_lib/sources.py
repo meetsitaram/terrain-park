@@ -7,10 +7,11 @@ Capture is ported from gwbc-supermimic (read-only source), not re-designed:
                            re-serve a frozen body while controllers stay live), and the
                            FULL-SESSION recorder that appends every device sample with
                            every control (``_full_append`` / ``start_full`` / ``stop_full``).
-  * ``RecordControl``   -- the X/Y long-press grammar + ``_ButtonDebounce`` phantom
+  * ``RecordControl``   -- the X/Y press grammar + ``_ButtonDebounce`` phantom
                            filter from gear_sonic/scripts/pico_intent_sender.py:
-                           X held 0.8 s starts, Y held 0.8 s stops, wrong-state and
-                           early-release presses are logged.
+                           X starts, X while recording discards the take and restarts it,
+                           Y stops and saves; wrong-state and early-release presses are
+                           logged, and each action plays a spoken cue on this PC (``play_cue``).
 
 Tapes use the pico_tape layout (gear_sonic/utils/teleop/pico_tape.py), plus
 ``full_session=True`` and metadata, so that repo's tools read them unchanged:
@@ -26,6 +27,8 @@ Tapes use the pico_tape layout (gear_sonic/utils/teleop/pico_tape.py), plus
 
 from __future__ import annotations
 
+import shutil
+import subprocess
 import threading
 import time
 from pathlib import Path
@@ -35,6 +38,16 @@ import numpy as np
 FIELDS = ("stamp_ns", "body", "body_ok", "headset", "lctrl", "rctrl", "axes", "buttons", "analog")
 BUTTONS = ("a", "b", "x", "y", "l_click", "r_click")
 REC_HOLD_S = 0.8   # pico_intent_sender: long-press so a tap can't start/stop a record
+SOUNDS_DIR = Path(__file__).resolve().parent.parent / "sounds"
+
+
+def play_cue(name: str) -> None:
+    """Play sounds/<name>.wav on this PC without blocking the viewer; silent if no player is installed."""
+    wav = SOUNDS_DIR / f"{name}.wav"
+    exe = next((p for p in map(shutil.which, ("pw-play", "paplay", "aplay")) if p), None)
+    if exe is None or not wav.exists():
+        return
+    subprocess.Popen([exe, str(wav)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
 class LiveSource:
@@ -181,7 +194,8 @@ class _ButtonDebounce:
 
 
 class RecordControl:
-    """X held hold_s starts a full-session record, Y held hold_s stops and writes it."""
+    """X starts a full-session record, X while recording discards it and starts over, Y stops and writes it
+    (each press held hold_s)."""
 
     def __init__(self, src: LiveSource, out_dir: Path, on_written=None, hold_s: float = REC_HOLD_S):
         self.src = src
@@ -210,7 +224,22 @@ class RecordControl:
         samples = self.src.stop_full(out, on_written=self.on_written, t0_wall_unix_s=self.t0_wall)
         self.count += 1
         self._say(f"[session] STOPPED take {self.count} - {samples} samples -> {out}")
+        play_cue("stopped")
         return out
+
+    def start(self) -> None:
+        self.t0_wall = time.time()
+        self.src.start_full()
+        self._say(f"[session] REC: RECORDING take {self.count + 1} - Y stops and saves, X discards and restarts")
+        play_cue("started")
+
+    def restart(self) -> None:
+        """Drop the take being recorded (nothing is written) and start it again."""
+        dropped = self.src.full_frames()
+        self.t0_wall = time.time()
+        self.src.start_full()
+        self._say(f"[session] RESTARTED take {self.count + 1} - discarded {dropped} samples")
+        play_cue("restarted")
 
     def tick(self, raw_buttons) -> None:
         """raw_buttons: [A, B, X, Y, ...] from the latest sample; call every viewer tick."""
@@ -224,11 +253,10 @@ class RecordControl:
         self.y_hold = 0.0 if (a or b) else (self.y_hold if (y and self.y_hold) else (now if y else 0.0))
         if self.x_hold and now - self.x_hold >= self.hold_s and not self.x_fired:
             self.x_fired = True
-            if self.src.full_on:   # X while recording: save this take and roll straight into the next
-                self.save()
-            self.t0_wall = time.time()
-            self.src.start_full()
-            self._say(f"[session] REC: RECORDING take {self.count + 1} - Y stops, X saves + starts the next")
+            if self.src.full_on:
+                self.restart()
+            else:
+                self.start()
         if self.y_hold and now - self.y_hold >= self.hold_s and not self.y_fired:
             self.y_fired = True
             if not self.src.full_on:
@@ -236,8 +264,9 @@ class RecordControl:
             else:
                 self.save()
         if not x:
-            if x_prev and not self.x_fired and not self.src.full_on and now - x_prev < self.hold_s:
-                self._say(f"[session] X released after {now - x_prev:.1f} s - hold X {self.hold_s:.1f} s to START")
+            if x_prev and not self.x_fired and now - x_prev < self.hold_s:
+                what = "RESTART" if self.src.full_on else "START"
+                self._say(f"[session] X released after {now - x_prev:.1f} s - hold X {self.hold_s:.1f} s to {what}")
             self.x_fired = False
         if not y:
             if y_prev and not self.y_fired and self.src.full_on and now - y_prev < self.hold_s:
@@ -254,6 +283,10 @@ class TapeSource:
         self._t = (self._d["stamp_ns"] - self._d["stamp_ns"][0]) * 1e-9
         self.duration = float(self._t[-1])
         self.loop = loop
+        self._t0 = time.perf_counter()
+
+    def restart(self) -> None:
+        """Play from the first sample now (setup between opening and the first read must not eat the tape's start)."""
         self._t0 = time.perf_counter()
 
     def at(self, t: float) -> dict:
