@@ -26,7 +26,7 @@ U-turn to the left, as photographed.
 
 The stair: a switchback of two flights of 9 risers (8 treads; the 9th riser lands on the landing). The first flight runs along
 a concrete-block wall; a landing; a walked U-turn; the second flight comes back beside the first, its outer side open, up to a
-top platform. Poured concrete, a yellow anti-slip strip on every nosing, sage-green steel guards on both sides of both flights
+top platform. Poured concrete, a worn ochre anti-slip strip on every nosing, sage-green steel guards on both sides of both flights
 and on the open edges of the landing and the platform (posts, a top rail, a second rail under it, a bottom rail, pickets
 between the bottom and the second rail), a round handrail on the walking side of every flight guard.
 
@@ -78,7 +78,7 @@ Not as the real stair: the flights are solid down to the floor (the real ones ar
 (the real ones lean back about 2 cm under the nosing); no ceiling or floor slab above, no bollard at the top; the top platform
 is a guarded 1.30 m square, not a garage floor; the wall is plain (see "Colours").
 
-Colours and textures. `materials.json` has the garage entries (sage-green painted steel, safety yellow, poured concrete, the
+Colours and textures. `materials.json` has the garage entries (sage-green painted steel, the strips' worn ochre - user: "reduce the yellow saturation and make it low toned like the ones in the pic" -, poured concrete, the
 block wall and its smooth band), listed before the generic `stair_*` entries so they win; the home-stair colours of the other
 types are unchanged. Two labels also carry an image (user: "i want the brick style texture for the walls"):
 
@@ -101,3 +101,64 @@ types are unchanged. Two labels also carry an image (user: "i want the brick sty
 Robot fit, to know before training on L0: the X2 standing with its arms down is 0.68 m across the hands; the robot-scale stair
 leaves 0.70 m between the handrails, and the handrails are at 0.62 m above the nosings. Arms that
 swing wide will touch them. The fitted clip props (`data/2026-11-28_stairs/sets`) have a 0.82 m flight and no rails.
+
+## home_stairs: the home stair with overhanging treads, as a switchback (user, 2026-11-28)
+
+"Do we also have the nose stairs similarly - i think that is also a u-shaped, with side rails ... we need similar sets - with
+rails, wall - x2 scale and real world scale."
+
+Made by `python generator/addons/make_home_stairs.py <dir>`, then `write_materials.py <dir>`. Training only. 4 tiles, 24 routes,
+the same structure as garage_stairs. Sources: the user's two photos of the stair (2026-11-26: the nosing and the open side; the
+first treads) and the numbers the eval set's generators already read off the Gaussian-splat scan of the stairwell and those
+photos (`real_stairs` kinds `stairwell` and `home_nosed`, `nosed_stairs`). Neither photos nor scan are in the repo.
+
+| tile_id (= `home_stairs_` + `variant_kind`) | level, variant | size | walls |
+|---|---|---|---|
+| `home_stairs_robot_scale_wall` | L0 v0 | x 0.684 | behind the second flight and across the landing's end; the first flight open to the room |
+| `home_stairs_robot_scale_rails_only` | L0 v1 | x 0.684 | none: bar guards on both sides of both flights and round the landing |
+| `home_stairs_real_size_wall` | L1 v0 | real | as L0 v0 |
+| `home_stairs_real_size_rails_only` | L1 v1 | real | none |
+
+The stair: 7 risers, a landing, a walked U-turn to the left, 7 risers back beside the first flight, a top platform. Every
+tread, the landing and the platform carry a pale-oak slab that overhangs the riser under it and both sides of the flight; oak
+risers and skirt, a white painted body below. Guards: oak newel posts (foot, middle, head of a flight), an oak rail on top and
+five black round bars parallel to it.
+
+| | L0 `robot_scale` | L1 `real_size` | from |
+|---|---|---|---|
+| Riser | 0.123 m | 0.18 m | `home_nosed` (0.165-0.20 m, photos) |
+| Run (riser face to riser face) | 0.185 m | 0.27 m | `home_nosed` (0.255-0.29 m) |
+| Tread slab / nosing / side overhang | 0.034 / 0.021 / 0.021 m | 0.05 / 0.03 / 0.03 m | `home_nosed` (0.045-0.055, 0.02-0.045 m) |
+| Open slot under a nosing (high x deep) | 0.089 x 0.021 m | 0.13 x 0.03 m | follows |
+| Risers a flight | 7 | 7 | `stairwell` (the scan, about 7) |
+| Flight width | 0.752 m | 1.10 m | `stairwell` (1.1 m between walls) |
+| Landing height / top | 0.862 / 1.724 m | 1.26 / 2.52 m | follows |
+| Landing, platform depth; between the flights | 0.752 m; 0.068 m | 1.10 m; 0.10 m | estimated (scan: landings 1.1-1.3 m) |
+| Rail / bars above the nosing line | 0.65 m / 0.10-0.54 m | 0.95 m / 0.15-0.79 m, five bars of 2.5 cm | estimated from the photos |
+| Clear between newel posts / bars | 0.62 / 0.67 m | 0.91 / 0.98 m | follows |
+| Walls | 0.068 m thick, to 0.82 m above the top | 0.10 m thick, to 1.2 m above the top | estimated |
+
+The numbers from the scan and the photos are good to a few centimetres (the earlier generators drew them from ranges; the
+middle is used here). The photos do not show whether the stair is a U or an L (the eval set's `home_nosed` is a quarter turn),
+how many bars there are in a whole guard, or where the walls stand: the U, the five bars and the wall layout are assumptions.
+
+Collision and appearance (make_nosed_stairs.py's convention with this map's solid boxes):
+- In the raster (role 0, solid boxes; `height` = their tops, one slab below the walking surface): `stair_body:home` (white:
+  columns under the steps, the block under the second flight, landing, platform) and `stair_body:home_riser` (oak: the top
+  riser-high block of each step).
+- Not in the raster: `stair_step:home` (role 1) = **the walking surface**: the slabs with their overhang (one size for all 12
+  treads; landing and platform slabs). `stair_side:home_wall`, `stair_side:home_post`, `stair_side:home_handrail` (role 2).
+  `stair_side:home_panel` = **the guard's collision surface** (3 cm upright panels over the bar field, drawn almost clear).
+  `stair_side:home_bar` (`box_shape` 1 cylinders) stand inside the panels: appearance only in effect (meta
+  `appearance_only_labels`). `stair_zone`: a marker per flight.
+- 23 distinct box sizes on the wall tiles (118 boxes), 24 on the rails-only tiles (156 boxes).
+- `height_top` has the slabs and everything else; `scan_top: true`. Colours in `materials.json` (pale oak, white paint, black
+  steel), before the generic `stair_*` entries; no image texture (the walls are plain paint; the oak grain is not carried).
+
+Routes as garage_stairs (6 a tile, on the centre lines, 0.36 / 0.54 m from the slab edges). Robot fit, to know before
+training on L0: the flight is 0.75 m wide and the X2 is 0.68 m across the hands with its arms down, so 0.62 m between the
+posts is tight; and the starts on the landing and the platform (routes 1, 3, 4, 5) are 0.32 m from the nearest guard, under
+the 0.40 m start-clearance rule of the eval set (it cannot be met on a 0.75 m flight). Real size: 0.47 m.
+
+Not as the real stair: flights solid to the floor; no ceiling; the skirt is a riser-high oak band, not a mitred trim; no
+handrail on the walls; the bumper pads on the slab corners are left out.

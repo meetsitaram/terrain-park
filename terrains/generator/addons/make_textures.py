@@ -5,7 +5,8 @@
   concrete_block.png   512 x 256 px = 0.80 x 0.40 m: grey split-face concrete masonry blocks, 0.40 x 0.20 m (16 x 8 in) with
                        1 cm light mortar joints, running bond (two blocks wide, two courses high, the second course shifted
                        half a block), each block a slightly different grey, speckled. Tiles in both directions.
-  nosing_strip.png     256 x 256 px = 0.10 x 0.10 m: safety-yellow anti-slip strip with a raised diamond pattern. Tiles.
+  nosing_strip.png     256 x 256 px = 0.10 x 0.10 m: worn ochre anti-slip strip (as photographed: dusty, not safety
+                       yellow) with a raised diamond pattern and grey wear. Tiles.
 materials.json points at them per label (`texture`: file and the size in metres one copy covers); see write_materials.py."""
 import pathlib
 import sys
@@ -31,12 +32,16 @@ def concrete_block(rng):
 
 
 def nosing_strip(rng):
+    """Worn, dusty ochre (user, 2026-11-28: "reduce the yellow saturation and make it low toned like the ones in the pic")."""
     N = 256
     y, x = np.mgrid[0:N, 0:N]
     a, b = (x + y) % 64, (x - y) % 64                            # two sets of diagonal ribs: diamonds, 4 across
     rib = np.minimum(np.minimum(a, 64 - a), np.minimum(b, 64 - b))
-    shade = np.where(rib < 5, 1.08 - 0.03 * rib, 0.93) + rng.normal(0, 0.03, (N, N))
-    return np.clip(np.array([0.93, 0.70, 0.13]) * shade[..., None], 0, 1)
+    shade = np.where(rib < 5, 1.06 - 0.025 * rib, 0.95) + rng.normal(0, 0.035, (N, N))
+    img = np.array([0.78, 0.62, 0.25]) * shade[..., None]
+    wear = np.clip(0.5 + 0.5 * np.sin(2 * np.pi * (x / N + 0.3 * np.sin(2 * np.pi * y / N))) * np.sin(2 * np.pi * y / N), 0, 1) ** 3 * 0.35   # tileable grey patches
+    wear = wear[..., None] + (rng.random((N, N, 1)) < 0.06) * 0.35                                                                  # and grit
+    return np.clip(img * (1 - wear) + np.array([0.55, 0.54, 0.50]) * wear, 0, 1)
 
 
 if __name__ == "__main__":

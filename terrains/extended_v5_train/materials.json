@@ -8,11 +8,11 @@
   },
   {
    "label": "stair_step:garage_nosing_strip",
-   "material": "safety-yellow anti-slip nosing strip",
+   "material": "worn ochre anti-slip nosing strip",
    "rgba": [
-    0.93,
-    0.7,
-    0.13,
+    0.74,
+    0.6,
+    0.28,
     1
    ],
    "texture": {
@@ -97,6 +97,76 @@
     0.6,
     0.74,
     0.63,
+    1
+   ]
+  },
+  {
+   "label": "stair_step:home",
+   "material": "pale oak tread slab",
+   "rgba": [
+    0.8,
+    0.72,
+    0.58,
+    1
+   ]
+  },
+  {
+   "label": "stair_body:home_riser",
+   "material": "pale oak riser and skirt",
+   "rgba": [
+    0.75,
+    0.67,
+    0.53,
+    1
+   ]
+  },
+  {
+   "label": "stair_body:home",
+   "material": "white painted stair body",
+   "rgba": [
+    0.9,
+    0.89,
+    0.86,
+    1
+   ]
+  },
+  {
+   "label": "stair_side:home_wall",
+   "material": "white painted interior wall",
+   "rgba": [
+    0.92,
+    0.91,
+    0.88,
+    1
+   ]
+  },
+  {
+   "label": "stair_side:home_panel",
+   "material": "guard collision surface (the bar field; drawn almost clear)",
+   "rgba": [
+    0.1,
+    0.1,
+    0.11,
+    0.06
+   ]
+  },
+  {
+   "label": "stair_side:home_bar",
+   "material": "black steel bar",
+   "rgba": [
+    0.08,
+    0.08,
+    0.09,
+    1
+   ]
+  },
+  {
+   "label": "stair_side:home",
+   "material": "pale oak newel post and handrail",
+   "rgba": [
+    0.78,
+    0.69,
+    0.54,
     1
    ]
   },

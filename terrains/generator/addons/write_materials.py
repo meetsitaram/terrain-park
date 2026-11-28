@@ -21,7 +21,7 @@ import sys
 LABELS = [
     ("ground", "floor", None),
     # parking-garage stair (make_garage_stairs.py; colours read off the user's photos of 2026-11-28). Before the generic stair entries.
-    ("stair_step:garage_nosing_strip", "safety-yellow anti-slip nosing strip", [0.93, 0.70, 0.13, 1], dict(file="textures/nosing_strip.png", size_m=[0.10, 0.10])),
+    ("stair_step:garage_nosing_strip", "worn ochre anti-slip nosing strip", [0.74, 0.60, 0.28, 1], dict(file="textures/nosing_strip.png", size_m=[0.10, 0.10])),
     ("stair_step:garage", "poured concrete tread", [0.60, 0.60, 0.58, 1]),
     ("stair_body:garage", "poured concrete", [0.56, 0.56, 0.54, 1]),
     ("stair_side:garage_wall_base", "smooth concrete band under the block courses", [0.66, 0.66, 0.63, 1]),
@@ -29,6 +29,14 @@ LABELS = [
     ("stair_side:garage_panel", "guard collision surface (the picket field; drawn almost clear)", [0.60, 0.74, 0.63, 0.10]),
     ("stair_side:garage_handrail", "sage-green painted steel tube", [0.50, 0.64, 0.54, 1]),
     ("stair_side:garage", "sage-green painted steel", [0.60, 0.74, 0.63, 1]),
+    # home stair (make_home_stairs.py; colours read off the user's photos of 2026-11-26). Before the generic stair entries.
+    ("stair_step:home", "pale oak tread slab", [0.80, 0.72, 0.58, 1]),
+    ("stair_body:home_riser", "pale oak riser and skirt", [0.75, 0.67, 0.53, 1]),
+    ("stair_body:home", "white painted stair body", [0.90, 0.89, 0.86, 1]),
+    ("stair_side:home_wall", "white painted interior wall", [0.92, 0.91, 0.88, 1]),
+    ("stair_side:home_panel", "guard collision surface (the bar field; drawn almost clear)", [0.10, 0.10, 0.11, 0.06]),
+    ("stair_side:home_bar", "black steel bar", [0.08, 0.08, 0.09, 1]),
+    ("stair_side:home", "pale oak newel post and handrail", [0.78, 0.69, 0.54, 1]),
     ("stair_step", "oak tread", [0.66, 0.53, 0.38, 1]),
     ("stair_body", "painted stair body", [0.80, 0.78, 0.73, 1]),
     ("stair_side:wall", "painted stair wall", [0.80, 0.78, 0.73, 1]),
