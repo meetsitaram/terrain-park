@@ -65,7 +65,7 @@ Collision and appearance. The format has no visual-only geometry: every box is c
     tread on the flights, one per span on the level) so an arm cannot pass between the pickets. `materials.json` gives it
     alpha 0.10: draw it clear or not at all.
   - `stair_side:garage_picket`: one size, standing inside the panels. **Appearance only in effect**: a consumer that collides
-    the panels can leave the pickets out (meta `appearance_only_labels`), which removes about 190 of the 305-311 boxes.
+    the panels can leave the pickets out (meta `appearance_only_labels`), which removes about 155 of the 305-311 boxes.
 - 24 distinct box sizes a tile (23 without the wall): 8 tread columns, 3 body blocks, 1 strip, 1 post, 1 picket, 2 rail
   lengths level + 1 sloping, 2 panels level + 1 flight, the handrail, its return and its stub, the wall.
 - `height_top` has the tops of everything; tiles carry `scan_top: true` (as real_stairs).
