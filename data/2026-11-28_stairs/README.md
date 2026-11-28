@@ -98,3 +98,25 @@ Planted = stance frames less 3 at each end; sink is the shortest way out of a bo
 - Not in the sets: the two-flight switchbacks (120139, 120209, 120538, 120651) need a two-flight stair with a landing turn;
   the up-and-down takes 120237, 120254, 120313, 120333 are not yet checked against a single flight.
 - Width is estimated; mirrored (left-right) sets are not made yet.
+
+## How the walk reads (measured 2026-11-28, tools from the stairs-1128-fit work)
+
+- The recording is a stair walk. Plants found from the X2 retarget itself (sole centre slower than 0.25 m/s) read one tread per
+  step, feet alternating, on whole risers (120024: median 0.08 riser off, worst 0.40); a stair fitted to them is 12.2 / 21.6 cm
+  (120024) and 12.3 / 22.7 cm (120045) against the tape's 12.3 / 21.2. Pelvis and headset rise 1.53-1.63 m per flight.
+- The retarget loses nothing: X2 ankle-height difference minus 0.684 x the human's is 2.6-3.4 cm rms. No time offset between
+  legs and pelvis (best lag 0.02-0.08 s on three of four takes).
+- The walker pulls up on the leading leg and the trailing foot hangs beside the standing foot, so the ankles are level for
+  22-44 % of a climb. A foot is not planted just because it is slow sideways (`lock_feet.py` pins such feet; its output
+  has knee speeds of 56-84 rad/s against 6-10 in the retarget).
+- The right leg is under-recorded on climbs: relative to the pelvis the right ankle moves 0.05-0.11 m in height and reaches
+  0.01-0.24 m ahead (0.03 m in 120024), the left 0.20-0.31 m and 0.19-0.30 m (X2 scale, 8 climbs). The right-led steps are
+  missing from the leg motion; the body is carried through them by the headset path.
+- So the legs do not carry the body: with the recorded joint angles and the best possible choice of one foot held still at a
+  time, the body travels 42-65 % of the recorded distance on the full-flight climbs (120005: 1.50 of 2.91 m, 120024: 0.97 of
+  2.30 m) and descends 72-79 % of the recorded height on the descents (120045, 120105, 120209). A practical support detector
+  (the slower foot) gives less. The rest is foot skating in the recording, and no re-rooting removes it without shrinking the
+  stairs.
+- Pinning the recorded plants on a fitted stair and re-solving the legs from the recorded angles (trial tool
+  `tools/pico/clean_stair_takes.py`, not a set) removes penetration (<= 1.1 cm) but moves the ankles 5-16 cm on average and
+  the leg joints 0.17-0.28 rad on average.

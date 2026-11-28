@@ -47,7 +47,7 @@ A drawn width too narrow for the walk is widened first; a wall that a hand or el
 
 CAPTURED (--captured LEGS.json, 2026-11-28): SRC holds captured stair walks cut by tools/pico/cut_stair_legs.py, which also
 gives every footstep and its level. Of the capture only the root's horizontal path, its orientation and the upper body are
-kept (on stairs Pico's feet are not usable: see the cutter). The flight is --flight RISE TREAD (the stair that was walked)
+kept: the LEGS ARE GENERATED, this is not the recorded gait (tools/fit/README.md has the corrected diagnosis). The flight is --flight RISE TREAD (the stair that was walked)
 or drawn (--rise / --tread, rounded to --grid), with the leg's own number of risers. Then:
   root     along the climb the capture's path, stretched by tread / its own run and moved so that at every touchdown it is
            ROOT_BACK of a tread behind the riser between the feet; its height from the step schedule (at a touchdown

@@ -9,7 +9,7 @@ that terrain. Tools in this repo, all of which take our own captures (or any cli
 | 4x4s / 2x2s under high steps, stone size variants, shallow pit, flat | `tools/pico/build_fitted_sets.py`, `build_flat_sets.py` | gen_stonefit output |
 | Random flights of stairs under a flat walk, feet re-solved onto the treads (climbs and descents) | `tools/fit/gen_stairfit.py` (+ `stairfit_lib.py`) | a clips pkl of flat walks |
 | Stairs under a captured stair walk | `tools/fit_stairs_x2.py` | Pico takes of a real stair |
-| The measured flight, or random flights, under a captured stair walk, feet re-solved onto the treads | `tools/pico/cut_stair_legs.py` + `tools/fit/gen_stairfit.py --captured` | X2 takes of a stair walk |
+| The measured flight, or random flights, under a captured stair walk's root and upper body, the LEGS GENERATED (not the recorded gait) | `tools/pico/cut_stair_legs.py` + `tools/fit/gen_stairfit.py --captured` | X2 takes of a stair walk |
 | Ramp under a captured ramp walk | `tools/fit_ramp_x2.py` | Pico takes of a real ramp |
 
 Clip format: a joblib dict `name -> {root_trans_offset (T,3), root_rot (T,4) xyzw, dof (T,31) in X2 MJCF order, fps}`; props:
@@ -49,16 +49,20 @@ swings before and after the stairs; descents on risers of 14 cm and more mostly 
 Open: tracking the accepted clips in the simulator (closed loop) before they go into a training set; quantised box sizes
 if the simulator needs one box slot per size (`--grid` rounds drawn risers / treads).
 
-## Stairs from captured stair walks (`gen_stairfit.py --captured`, 2026-11-28)
+## Generated legs under a captured stair walk's root (`gen_stairfit.py --captured`, 2026-11-28)
 
     python tools/pico/cut_stair_legs.py LEGS data/2026-11-28_stairs/x2/pico_from_1*.npz --rise 0.1232 --tag pico1128
     python tools/fit/gen_stairfit.py LEGS.pkl OUT --captured LEGS_legs.json --flight 0.1232 0.212 --widths 0.9 1.2 1.5 --walls none --k 1 --tag stairfit_real
     python tools/fit/gen_stairfit.py LEGS.pkl OUT --captured LEGS_legs.json --rise 0.10 0.19 --tread 0.24 0.32 --grid 0.01 0.02 --walls none --k 6 --tag stairgen
 
-Why a separate path: on the garage stairs (2026-11-28) the retargeted feet are not usable. Both feet stay at nearly the same
-height (the foot on the lower step rides up with the body), a standing foot creeps along the climb at 0.2-0.45 m/s, and one
-foot swings two risers too high. The headset is good, so the cutter times the steps from the root's height and the
-generator keeps the root's path and the upper body and makes the feet itself (the two files' headers have the rules).
+**Corrected 2026-11-28 (second pass).** The first version of this text said the retargeted feet are "not usable" on stairs
+(both feet level, a standing foot creeping, one foot swinging too high). That reading was wrong. The recording IS a stair
+walk: found from the recording itself, the plants read one tread per step with the feet alternating, on whole risers (median
+0.08 riser off, 120024), and a stair fitted to them is 12.2 / 21.6 cm (120024) and 12.3 / 22.7 cm (120045) against the
+tape's 12.3 / 21.2. The ankles are level for 22-44 % of a climb because the walker pulls up on the leading leg while the
+trailing foot hangs beside the standing one. The sets made by this path therefore have GENERATED LEGS (only the root's path,
+orientation, upper body and step timing are the recording's) and are not the recorded gait. What is really wrong in the
+recording is listed in `data/2026-11-28_stairs/README.md`, "How the walk reads".
 
 What had to be found (each was a joint-speed spike of 20-80 rad/s or a foot in a step until fixed): the capture's swing
 heights and foot pitch (replaced by designed swings and flat feet); the solver's swing optimiser, which lifts a foot 20 cm
@@ -69,7 +73,7 @@ ankles); two IK warm starts that flip (one in this mode); the trailing foot of a
 
 Measured with `tools/pico/stair_metrics.py` (plants found from the clip itself; unmirrored clips):
 
-| | lock_feet.py clean-up, same seconds | `--flight 0.1232 0.212` (measured stair) | drawn flights (risers 10-18 cm, treads 24-32 cm) |
+| | lock_feet.py clean-up, same seconds | generated legs, `--flight 0.1232 0.212` (measured stair) | generated legs, drawn flights (risers 10-18 cm, treads 24-32 cm) |
 |---|---|---|---|
 | Clips / seconds | 7 / 57 | 7 / 58 (of 13 legs) | 21 / 174 (of 78 fits) |
 | Plants / with overhang <= 3 cm, penetration <= 1 cm, slide <= 1 cm | 73 / 61 | 73 / 70 | 214 / 187 |

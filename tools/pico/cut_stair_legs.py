@@ -2,10 +2,10 @@
 
     python tools/pico/cut_stair_legs.py OUT_PREFIX data/<session>/x2/pico_from_<time>.npz [...] --rise 0.1232
 
-Why not from the feet: on stairs Pico's body tracking keeps the two feet at nearly the same height (the foot on the lower
-step rides up with the body) and lets a standing foot creep along the climb at 0.2-0.45 m/s, so neither a foot's height nor
-"the foot is slow" says where it stands, and its speed peaks alone miss or double some swings. What is reliable is the
-headset, so the root's height. So:
+NOTE (2026-11-28, corrected): this cutter assumes one foot is always planted and times the steps from the root's height.
+That is not how the walker moved (the trailing foot leaves its step at once and hangs beside the standing foot), and the
+recorded plants are in fact on the treads (data/2026-11-28_stairs/README.md, "How the walk reads"). Its footsteps feed the
+generated-legs sets only (tools/fit/gen_stairfit.py --captured); they are not the recorded plants.
   legs     spells where the root's height changes by more than half a riser per 1.5 s, in one direction; the number of
            risers n is the root's rise over the spell / --rise (a leg of fewer than MIN_RISERS is dropped)
   steps    the walker takes the stairs one tread per step, feet alternating: n + 1 steps onto levels 1, 2, .. n, n (a climb)
