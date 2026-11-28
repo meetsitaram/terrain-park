@@ -111,7 +111,8 @@ def tile(level, variant):
         s = (x0 - 1.2 * math.cos(a), -1.2 * math.sin(a) * 1.0)
         routes.append(route([s, (x0 + 0.5 * n * run, 0.0), (2.6, 0.0)], 2))
     if kind == "open_side":                    # diagonal across the treads, from one side to the other
-        routes.append(route([(max(-3.6, xa0), -0.6), (x0 + n * run * 0.5, -W * 0.25), (mid, W * 0.25), (xend, 0.6)], 2))
+        e = max(0.05, W / 2 - 0.25)            # never within 25 cm of an open side edge, and onto the flight from its foot (user, 2026-11-28)
+        routes.append(route([(max(-3.6, xa0), -e), (x0 + n * run * 0.5, -e / 2), (mid, e), (xend, e)], 2))
     # boxes: ground, body blocks (in raster), boards (not in raster)
     B = [(0.0, 0.0, -0.05, TILE / 2, TILE / 2, 0.05, 0, True, 0)]
     for (a, b, c, e, top) in body:
