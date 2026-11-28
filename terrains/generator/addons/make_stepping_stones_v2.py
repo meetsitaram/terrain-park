@@ -7,7 +7,8 @@ lanes and an 8 x 8 m "stones everywhere" field; UniPoint: size 0.60 -> 0.35, spa
 spacing 0.10-0.35, pit 0.3-0.5 m; Walking with Terrain Reconstruction: stone 0.5 -> 0.2 m, gap 0.175 -> 0.25 m.
 Here (type `stepping_stones`, replacing the first design: user, 2026-11-27, "Replace the old stepping stones with the new
 design -- do it"; same tile format; pit floor z = 0, everything in the floor raster; tile meta `pit_depth_m`):
-  open gap between stones (edge to edge) 0.10 m at level 0 -> 0.35 m at level 9 (+-0.02): from level 0 a foot (0.205 x 0.12 m)
+  level 0 (added 2026-11-27, user: "sure - go ahead"): an easy rung, 0.70 m stones with 0.05 m gaps (kinds' sizes x 1.4);
+  open gap between stones (edge to edge) 0.10 m at level 1 -> 0.35 m at level 9 (+-0.02): from level 0 a foot (0.205 x 0.12 m)
   fits into the gaps; stone top 0.50 -> 0.22 m; pit depth 0.6 -> 1.2 m (never under 0.6 m: the eval fails a walk whose foot
   touches the pit floor, and that rule must not teach "stones only" on ordinary ground with stones under a foot high: user,
   2026-11-27); start and end decks 1.6 m wide at the stones' height.
@@ -36,9 +37,36 @@ LABELS = ["ground", "platform", "stone"]
 XS, XE, PW = -2.6, 2.6, 1.6
 
 
+# Training ladder (user, 2026-11-28, on renders of falls at levels 3 / 6 / 9: "Those are no way level 1. They are difficult to
+# master at such early stages"; then: "For these like 20 levels of difficulty to succeed. They are the hardest and success here is
+# indicator of how well this architecture can work at the most difficult terrain levels"): with --ladder, TWENTY rungs (levels
+# 0-19). Rungs 0-5: flat regular grids of big stones, 0.70 -> 0.50 m, open gaps 0.05 -> 0.10 m, for every kind. From rung 6 each
+# layout ramps on its own scale (0 at its first rung, 1 at rung 19): pillar grid from 6 (tops vary), winding climb 6, planks 8,
+# scattered 10, footprints 12; a kind not started yet is a pillar grid at the rung's scale. Rung 19 = level 9 of the default set.
+# The pit stays 0.6 m or deeper. Written to a separate folder (extended_v5_train): the route eval keeps the default set.
+LADDER = "--ladder" in sys.argv
+FOOTPRINT_FIX = LADDER or "--footprint-fix" in sys.argv     # the eval set keeps its routes until the user decides (held-out course)
+RUNGS = 20 if LADDER else 10
+START = dict(pillar_grid=6, winding_climb=6, planks=8, scattered=10, footprints=12)
+
+
 def tile(level, v):
-    kind = KINDS[v]; d = level / 9; rng = np.random.default_rng(900000 + 100 * level + v); U = rng.uniform
-    H = lerp(0.6, 1.2, d); g0 = lerp(0.10, 0.35, d); s0 = lerp(0.50, 0.22, d)
+    kind = KINDS[v]; rng = np.random.default_rng(900000 + 100 * level + v); U = rng.uniform
+    if LADDER:
+        if level <= 5:
+            kind, d, E = "pillar_grid", 0.0, 1.0
+            s0, g0 = 0.70 - 0.04 * level, 0.05 + 0.01 * level
+        else:
+            if level < START[kind]:
+                kind = "pillar_grid"
+            d = (level - START[kind] + 1) / (19 - START[kind] + 1)
+            E = lerp(1.4, 1.0, d); g0 = lerp(0.10, 0.35, d); s0 = lerp(0.50, 0.22, d)
+        H = lerp(0.6, 1.2, d)
+    else:
+        # level 0 is an easy first rung (user, 2026-11-27: "sure - go ahead"): 0.70 m stones, 0.05 m gaps, the kinds' own sizes x 1.4;
+        # levels 1-9 span what levels 0-9 were (gap 0.10 -> 0.35 m, stone 0.50 -> 0.22 m). The pit stays 0.6 m or deeper.
+        d = 0.0 if level == 0 else (level - 1) / 8; E = 1.4 if level == 0 else 1.0
+        H = lerp(0.6, 1.2, d); g0 = 0.05 if level == 0 else lerp(0.10, 0.35, d); s0 = 0.70 if level == 0 else lerp(0.50, 0.22, d)
     gap = lambda: g0 + U(-0.02, 0.02)
     h = np.zeros((N, N), np.float32); boxes = [(0.0, 0.0, -0.05, 4.0, 4.0, 0.05, 0.0, 0.0, "ground", 0, True)]; stones = []
 
@@ -46,7 +74,7 @@ def tile(level, v):
         u = (GX - cx) * math.cos(yaw) + (GY - cy) * math.sin(yaw); w = -(GX - cx) * math.sin(yaw) + (GY - cy) * math.cos(yaw)
         ins = (np.abs(u) <= sx / 2) & (np.abs(w) <= sy / 2); h[ins] = np.maximum(h[ins], np.float32(top))
         boxes.append((cx, cy, top / 2, sx / 2, sy / 2, top / 2, yaw, 0.0, label, 0, True))
-        if label == "stone": stones.append((cx, cy, sx, sy, top))
+        if label == "stone": stones.append((cx, cy, sx, sy, top, yaw))
 
     path = []                                                    # the sure line of steps: stone centres in walking order
     if kind == "pillar_grid":
@@ -72,18 +100,21 @@ def tile(level, v):
             if len(stones) > len(path) * 2.2: break
         path = [(p[0], p[1]) for p in path]; alt = None
     elif kind == "planks":
-        p0 = lerp(0.30, 0.14, d); hv = lerp(0.0, 0.05, d); x = XS
+        p0 = lerp(0.30, 0.14, d) * E; hv = lerp(0.0, 0.05, d); x = XS
         while True:
             p = p0 * U(0.9, 1.15); x += gap() + p / 2
             if x + p / 2 > XE - g0 * 0.6: break
             put(x, 0.0, p, 1.2, H + U(-hv, hv)); path.append((x, 0.0)); x += p / 2
         alt = [(q[0], 0.35 * (1 if k % 4 < 2 else -1)) for k, q in enumerate(path)]
     elif kind == "footprints":
-        sx, sy = lerp(0.36, 0.24, d), lerp(0.30, 0.18, d); off = lerp(0.12, 0.20, d); hv = lerp(0.0, 0.05, d); x = XS; k = 0
+        sx, sy = lerp(0.36, 0.24, d) * E, lerp(0.30, 0.18, d) * E; off = lerp(0.12, 0.20, d); hv = lerp(0.0, 0.05, d); x = XS; k = 0
         while True:
             x += gap() * 0.75 + sx / 2
             if x + sx / 2 > XE - g0 * 0.5: break
-            put(x, (1 if k % 2 == 0 else -1) * (off + sy / 2 - 0.06), sx, sy, H + U(-hv, hv)); path.append((x, 0.0)); x += sx / 2 - sx * 0.35; k += 1
+            yp = (1 if k % 2 == 0 else -1) * (off + sy / 2 - 0.06)
+            # the waypoint is the pad's centre (2026-11-28: it was (x, 0), in the slot between the two pad rows at pit height - no
+            # walk could ever count it; the robot spun beside it and stepped into the slot: 0 / 12 at level 0)
+            put(x, yp, sx, sy, H + U(-hv, hv)); path.append((x, yp) if FOOTPRINT_FIX else (x, 0.0)); x += sx / 2 - sx * 0.35; k += 1
         alt = None
     else:
         x, y, hd, top = XS, 0.0, 0.0, H; turn = math.radians(lerp(12, 35, d)); dz = lerp(0.04, 0.15, d); run, sg = 0, 1
@@ -101,7 +132,14 @@ def tile(level, v):
         last_top = top; path = [(p[0], p[1]) for p in path]; alt = None
     end_top = stones[-1][4] if kind == "winding_climb" else H
     ye = path[-1][1] if kind in ("winding_climb", "scattered") else 0.0
-    put((XS - 3.9) / 2, 0.0, XS + 3.9, PW, H, label="platform"); put((XE + 3.9) / 2, ye, 3.9 - XE, PW, end_top, label="platform")
+    # the end platform starts one nominal gap after the last stone (2026-11-27: it started at XE whatever the stones reached, so every
+    # tile ended with a 0.2-0.65 m jump, at level 0 too: the robots never passed level 0)
+    # from the route's own first / last stone (2026-11-27: the furthest stone near the line was a side stone on scattered tiles)
+    ext = lambda q, sg: q[0] + sg * (q[2] / 2 * abs(math.cos(q[5])) + q[3] / 2 * abs(math.sin(q[5])))
+    on_path = lambda pt: min(stones, key=lambda q: math.hypot(q[0] - pt[0], q[1] - pt[1]))
+    x_end = min(ext(on_path(path[-1]), 1) + g0, XE) if stones and path else XE
+    x_st = max(ext(on_path(path[0]), -1) - g0, XS) if stones and path else XS   # the start platform: one nominal gap before the first stone
+    put((x_st - 3.9) / 2, 0.0, x_st + 3.9, PW, H, label="platform"); put((x_end + 3.9) / 2, ye, 3.9 - x_end, PW, end_top, label="platform")
     a, b = (-3.5, 0.0), (3.5, ye)
     routes = [[a] + path + [b], [b] + path[::-1] + [a]]
     if alt: routes += [[a] + alt + [b], [b] + alt[::-1] + [a]]
@@ -110,13 +148,30 @@ def tile(level, v):
     for p, q in zip(path[:-1], path[1:]): gaps.append(r4(math.dist(p, q)))
     real = dict(kind=kind, drop_m=r4(H), stones=len(stones), stone_top_m=[r4(min(q[2] for q in stones)), r4(min(q[3] for q in stones))],
                 open_gap_m=r4(g0), step_centre_to_centre_m=[r4(min(gaps)), r4(max(gaps))] if gaps else [], top_spread_m=r4(max(q[4] for q in stones) - min(q[4] for q in stones)))
-    meta = dict(variant_kind=kind, scan_top=True, pit_depth_m=r4(H), params=dict(level_scale=r4(d), gap_m=r4(g0), stone_m=r4(s0), drop_m=r4(H)),
+    meta = dict(variant_kind=KINDS[v], layout=kind, scan_top=True, pit_depth_m=r4(H), params=dict(level_scale=r4(d), gap_m=r4(g0), stone_m=r4(s0), drop_m=r4(H)),
                 realised=dict(primitive_counts=dict(stone=len(stones), platform=2), drop_m=r4(H), min_stone_top_m=real["stone_top_m"], stepping_stones=real))
+    # check (2026-11-27: platforms at fixed x left a 0.2-0.65 m jump at a tile's start or end, level 0 too, unseen for a day): along
+    # every route, the open gap from the platform to the first stone and from the last stone to the platform is the nominal gap
+    # (+ 6 cm: jitter, cells). Footprints are staggered left / right of the route line, so their line crosses the pit: not measured.
+    if kind != "footprints":
+        xs = GX[:, 0]
+        for r in routes:
+            pts = np.array(r, float)[:, :2]
+            seg = np.concatenate([a_ + (b_ - a_) * np.linspace(0, 1, max(2, int(np.linalg.norm(b_ - a_) / 0.01)))[:, None] for a_, b_ in zip(pts[:-1], pts[1:])])
+            ii = np.clip(np.searchsorted(xs, seg[:, 0]), 0, N - 1); jj = np.clip(np.searchsorted(xs, seg[:, 1]), 0, N - 1)
+            low = h[ii, jj] < 0.1
+            runs, c = [], 0
+            for lo in low:
+                if lo: c += 1
+                elif c: runs.append(c * 0.01); c = 0
+            if runs and max(runs[0], runs[-1]) > g0 + 0.06:
+                raise AssertionError("L%d %s: %.2f m open gap at a platform (nominal %.2f m)" % (level, kind, max(runs[0], runs[-1]), g0))
     return meta, h, h.copy(), boxes, [], routes
 
 
 if __name__ == "__main__":
-    M = MF.write(pathlib.Path(sys.argv[1]), "stepping_stones", tile, LABELS, nvar=len(KINDS), seed0=900000)
+    MF.LEVELS = RUNGS
+    M = MF.write(pathlib.Path([a for a in sys.argv[1:] if not a.startswith("--")][0]), "stepping_stones", tile, LABELS, nvar=len(KINDS), seed0=900000)
     for m in M:
-        if m["level"] in (0, 4, 9):
+        if m["level"] in (0, 5, 6, 9, 12, 19) and (m["level"] < 6 and m["variant"] == 0 or m["level"] >= 6):
             r = m["realised"]["stepping_stones"]; print("  L%d %-14s pit %.2f m, %2d stones, smallest top %.2f x %.2f m, open gap %.2f m, step %s m, tops differ by %.2f m" % (m["level"], r["kind"], r["drop_m"], r["stones"], *r["stone_top_m"], r["open_gap_m"], r["step_centre_to_centre_m"], r["top_spread_m"]))

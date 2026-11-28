@@ -45,7 +45,7 @@ N, RES, C0 = 400, 0.02, -3.99
 GX, GY = MF.GX, MF.GY
 KINDS = ("stairwell", "grand_flare", "curved_base", "rough_concrete", "bleachers", "trail_timber", "roof_seams",
          "code_good", "steep_bad", "open_riser_deck", "patio_wide", "spiral", "winder", "home_nosed")
-LABELS = ["ground", "stair_step", "stair_zone", "wall", "rail", "post", "bench"]   # stair_zone: an invisible marker of where a flight is (for the eval), not geometry
+LABELS = ["ground", "stair_step", "stair_zone", "wall", "rail", "post", "bench", "tread"]   # stair_zone: an invisible marker of where a flight is (for the eval), not geometry
 lerp = MF.lerp
 r4 = MF.r4
 
@@ -59,9 +59,17 @@ class Tile:
         c, s = math.cos(yaw), math.sin(yaw)
         return (GX - p[0]) * c + (GY - p[1]) * s, -(GX - p[0]) * s + (GY - p[1]) * c
 
+    def solid(self, p, yaw, u0, u1, w, z):
+        """The raster column u0..u1 x w (along yaw from p), floor to z, also as a box (in_raster True: the raster is unchanged), so
+        a simulator can make it solid (2026-11-28: in a 4 cm height field a riser edge is a one-cell slope and feet sink > 5 cm into
+        it; x2-perception docs/TROUBLESHOOTING_SIM.md). Only rectangles: bowed, wedge and sloping treads stay raster-only."""
+        if z > 0.005 and u1 > u0:
+            q = off(p, yaw, (u0 + u1) / 2, 0.0)
+            self.boxes.append((q[0], q[1], z / 2, (u1 - u0) / 2, w / 2, z / 2, yaw, 0.0, "tread", 0, True))
+
     def slab(self, p, yaw, u0, u1, w, z):
         u, v = self.uv(p, yaw); m = (u >= u0) & (u < u1) & (np.abs(v) <= w / 2)
-        self.h[m] = np.maximum(self.h[m], z)
+        self.h[m] = np.maximum(self.h[m], z); self.solid(p, yaw, u0, u1, w, z)
 
     def flight(self, p, yaw, n, rise, run, w, z0, flare=0.0, bulge=0.0, nb=0, tail=0.0):
         """n risers going up along yaw from p (the first riser's middle). The lowest nb steps are wider by up to `flare` and
@@ -73,6 +81,8 @@ class Tile:
             front = (k - 1) * run - bulge * f * np.clip(1 - (2 * v / wk) ** 2, 0, 1)
             m = (u >= front) & (u < n * run + tail) & (np.abs(v) <= wk / 2)
             self.h[m] = np.maximum(self.h[m], z0 + k * rise)
+            if not (bulge and f):                          # a straight front: a box
+                self.solid(p, yaw, (k - 1) * run, n * run + tail, wk, z0 + k * rise)
         c, s = math.cos(yaw), math.sin(yaw); L = n * run
         self.boxes.append((p[0] + c * L / 2, p[1] + s * L / 2, z0 + n * rise / 2, L / 2, w / 2, n * rise / 2, yaw, 0.0, "stair_zone", 0, True))
         return (p[0] + c * L, p[1] + s * L), z0 + n * rise
@@ -81,7 +91,7 @@ class Tile:
         """A flight whose risers and treads are given one by one (uneven stairs)."""
         u, v = self.uv(p, yaw); z, x = z0, 0.0; L = sum(runs)
         for r_, g_ in zip(rises, runs):
-            z += r_; m = (u >= x) & (u < L + tail) & (np.abs(v) <= w / 2); self.h[m] = np.maximum(self.h[m], z); x += g_
+            z += r_; m = (u >= x) & (u < L + tail) & (np.abs(v) <= w / 2); self.h[m] = np.maximum(self.h[m], z); self.solid(p, yaw, x, L + tail, w, z); x += g_
         c, s = math.cos(yaw), math.sin(yaw)
         self.boxes.append((p[0] + c * L / 2, p[1] + s * L / 2, (z0 + z) / 2, L / 2, w / 2, (z - z0) / 2, yaw, 0.0, "stair_zone", 0, True))
         return (p[0] + c * L, p[1] + s * L), z

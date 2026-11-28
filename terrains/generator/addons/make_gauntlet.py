@@ -20,7 +20,11 @@ import make_fields as MF
 
 lerp, r4, GX, GY = MF.lerp, MF.r4, MF.GX, MF.GY
 N = 400
-LABELS = ["ground", "stair_zone"]   # stair_zone: an invisible marker of where the course is (for the eval), not geometry
+LABELS = ["ground", "stair_zone", "crossed_4x4", "step", "pillar", "deck"]   # stair_zone: an invisible marker of where the course is (for the eval), not geometry
+# The 4x4s, stair steps, pillars and the short deck are also listed as boxes (in_raster True: the raster is unchanged), each from the
+# floor up to its top as the raster has it, so a simulator can make them solid (2026-11-28: in a 4 cm height field their edges are
+# one-cell slopes and feet sink > 5 cm into them; x2-perception docs/TROUBLESHOOTING_SIM.md). Ramp, wedge planes, logs and domes stay
+# raster-only (smooth shapes).
 
 
 def tile(level, v):
@@ -30,6 +34,8 @@ def tile(level, v):
              ramp_deg=[r4(lerp(10, 18, d)), r4(lerp(14, 28, d))], wedge_tilt_deg=[r4(lerp(5, 12, d)), r4(lerp(10, 24, d))], round_radius_m=[0.06, r4(lerp(0.10, 0.20, d))],
              beams=[int(round(lerp(3, 5, d))), int(round(lerp(4, 8, d)))])
     W = P["lane_m"]; h = np.zeros((N, N), np.float32); lane = np.abs(GY) <= W / 2
+    solid = []                                          # (cx, cy, cz, hx, hy, hz, yaw, pitch, label, role, in_raster)
+    col = lambda x0, x1, y0, y1, top, lab, yaw=0.0: solid.append(((x0 + x1) / 2, (y0 + y1) / 2, top / 2, (x1 - x0) / 2, (y1 - y0) / 2, top / 2, yaw, 0.0, lab, 0, True))
     x = -3.5
     # 1 crossed 4x4s
     nb = int(rng.integers(P["beams"][0], P["beams"][1] + 1)); B = 0.089
@@ -41,12 +47,14 @@ def tile(level, v):
             continue
         base = float(h[m].max()) if k >= 2 and rng.random() < 0.5 * d + 0.2 else 0.0      # some lie on the ones under them
         h[m] = np.maximum(h[m], min(base, 2 * B) + B)
+        top = min(base, 2 * B) + B; solid.append((cx, cy, top / 2, L / 2, B / 2, top / 2, yaw, 0.0, "crossed_4x4", 0, True))
     x += 1.0
     # 2 stairs up
     H, rise, run = U(*P["deck_m"]), U(*P["rise_m"]), U(*P["run_m"]); n = max(2, int(round(H / rise))); rise = H / n
     while n * run > 1.7: run -= 0.01
     for k in range(1, n + 1):
         m = lane & (GX >= x + (k - 1) * run) & (GX < x + n * run + 0.5); h[m] = np.maximum(h[m], k * rise)
+        col(x + (k - 1) * run, x + n * run + 0.5, -W / 2, W / 2, k * rise, "step")
     xs0 = x; x += n * run + 0.5
     # 3 pillars over the drop
     xp0 = x; tops = []; z = H
@@ -56,10 +64,11 @@ def tile(level, v):
             zt = float(np.clip(z + U(-1, 1) * P["pillar_step_m"], 0.3, H + 0.3))
             y0 = -W / 2 + j * (W / ny) + 0.015
             m = (GX >= x + g) & (GX < x + g + s_) & (GY >= y0) & (GY < y0 + W / ny - 0.03); h[m] = zt; tops.append(r4(zt))
+            col(x + g, x + g + s_, y0, y0 + W / ny - 0.03, zt, "pillar")
         x += g + s_
     x += U(*P["pillar_gap_m"])
     # 4 short deck, 5 ramp down
-    m = lane & (GX >= x) & (GX < x + 0.35); h[m] = H; x += 0.35
+    m = lane & (GX >= x) & (GX < x + 0.35); h[m] = H; col(x, x + 0.35, -W / 2, W / 2, H, "deck"); x += 0.35
     t = math.tan(math.radians(U(*P["ramp_deg"]))); zend = U(0.25, 0.4) * min(1.0, H / 0.6); Lr = (H - zend) / t
     Lr = min(Lr, 3.2 - x - 1.5) if 3.2 - x - 1.5 > 0.6 else max(0.6, 3.6 - x - 1.4); t = (H - zend) / Lr
     m = lane & (GX >= x) & (GX < x + Lr); h[m] = np.maximum(H - t * (GX[m] - x), 0); x += Lr
@@ -79,7 +88,7 @@ def tile(level, v):
             for cy in np.linspace(-W / 2 + r, W / 2 - r, 2 if W < 1.25 else 3) + U(-0.05, 0.05):
                 dd = (GX - (x + r)) ** 2 + (GY - cy) ** 2; m = dd <= r * r; h[m] = np.maximum(h[m], np.sqrt(np.maximum(r * r - dd[m], 0)))
         x += 2 * r + U(0.0, 0.08); k += 1
-    boxes = [(0.0, 0.0, -0.05, 4.0, 4.0, 0.05, 0.0, 0.0, "ground", 0, True), ((xs0 + xr0) / 2, 0.0, H / 2, (xr0 - xs0) / 2, W / 2, H / 2, 0.0, 0.0, "stair_zone", 0, True)]
+    boxes = [(0.0, 0.0, -0.05, 4.0, 4.0, 0.05, 0.0, 0.0, "ground", 0, True), ((xs0 + xr0) / 2, 0.0, H / 2, (xr0 - xs0) / 2, W / 2, H / 2, 0.0, 0.0, "stair_zone", 0, True)] + solid
     pts = [(-3.75, 0.0), (xs0 - 0.1, 0.0), (xp0 - 0.25, 0.0), (xp0 + 1.0, 0.0), (xr0 - 0.3, 0.0), (3.85, 0.0)]
     meta = dict(variant_kind=None, params=P, realised=dict(primitive_counts=dict(ground=1), deck_m=r4(H), stairs=dict(rise=r4(rise), run=r4(run), steps=n),
                 pillar_tops_m=[min(tops), max(tops)], pillars=len(tops), ramp_deg=r4(math.degrees(math.atan(t))), beams=nb))
