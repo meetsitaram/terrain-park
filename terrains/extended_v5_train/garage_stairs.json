@@ -1,0 +1,2810 @@
+{
+ "type": "garage_stairs",
+ "npz": "garage_stairs.npz",
+ "n_tiles": 8,
+ "labels": [
+  "ground",
+  "stair_step:garage",
+  "stair_body:garage",
+  "stair_step:garage_nosing_strip",
+  "stair_zone",
+  "stair_side:garage_wall",
+  "stair_side:garage_post",
+  "stair_side:garage_rail",
+  "stair_side:garage_picket",
+  "stair_side:garage_panel",
+  "stair_side:garage_handrail"
+ ],
+ "tiles": [
+  {
+   "tile_id": "garage_stairs_L0_v0",
+   "type": "garage_stairs",
+   "level": 0,
+   "difficulty": 0.6156,
+   "seed": 1000000,
+   "variant": 0,
+   "variant_kind": "base",
+   "size_m": [
+    8.0,
+    8.0
+   ],
+   "resolution_m": 0.02,
+   "shape": [
+    400,
+    400
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cell0_center": [
+    -3.99,
+    -3.99
+   ],
+   "n_boxes": 308,
+   "n_meshes": 0,
+   "floor_height_range_m": [
+    0.0,
+    2.2182
+   ],
+   "top_height_max_m": 2.9512,
+   "spawns": [
+    {
+     "x": -1.84816,
+     "y": -0.47880000000000006,
+     "yaw": 0.0,
+     "z": 0.0,
+     "clearance_m": 9.99,
+     "floor_range_r20_m": 0.0,
+     "source": "generator",
+     "note": "route 0 start",
+     "clearance_props_m": 1000.0
+    }
+   ],
+   "spawns_rejected": [],
+   "routes": [
+    {
+     "source_index": 0,
+     "start": [
+      -1.84816,
+      -0.47880000000000006,
+      0.0
+     ],
+     "waypoints": [
+      [
+       1.29276,
+       -0.47880000000000006
+      ],
+      [
+       1.29276,
+       0.47880000000000006
+      ],
+      [
+       -1.2927600000000001,
+       0.47880000000000006
+      ]
+     ],
+     "target": [
+      -1.2927600000000001,
+      0.47880000000000006
+     ],
+     "length_m": 6.684,
+     "z": [
+      0.0,
+      1.1080800294876099,
+      1.1080800294876099,
+      2.2161600589752197
+     ],
+     "clearance_m": [
+      9.99,
+      9.99,
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 1,
+     "start": [
+      -1.2927600000000001,
+      0.47880000000000006,
+      0.0
+     ],
+     "waypoints": [
+      [
+       1.29276,
+       0.47880000000000006
+      ],
+      [
+       1.29276,
+       -0.47880000000000006
+      ],
+      [
+       -1.84816,
+       -0.47880000000000006
+      ]
+     ],
+     "target": [
+      -1.84816,
+      -0.47880000000000006
+     ],
+     "length_m": 6.684,
+     "z": [
+      2.2161600589752197,
+      1.1080800294876099,
+      1.1080800294876099,
+      0.0
+     ],
+     "clearance_m": [
+      9.99,
+      9.99,
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 2,
+     "start": [
+      -1.84816,
+      -0.47880000000000006,
+      0.0
+     ],
+     "waypoints": [
+      [
+       1.29276,
+       -0.47880000000000006
+      ]
+     ],
+     "target": [
+      1.29276,
+      -0.47880000000000006
+     ],
+     "length_m": 3.141,
+     "z": [
+      0.0,
+      1.1080800294876099
+     ],
+     "clearance_m": [
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 3,
+     "start": [
+      1.29276,
+      -0.47880000000000006,
+      3.141592653589793
+     ],
+     "waypoints": [
+      [
+       -1.84816,
+       -0.47880000000000006
+      ]
+     ],
+     "target": [
+      -1.84816,
+      -0.47880000000000006
+     ],
+     "length_m": 3.141,
+     "z": [
+      1.1080800294876099,
+      0.0
+     ],
+     "clearance_m": [
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 4,
+     "start": [
+      1.29276,
+      0.47880000000000006,
+      3.141592653589793
+     ],
+     "waypoints": [
+      [
+       -1.2927600000000001,
+       0.47880000000000006
+      ]
+     ],
+     "target": [
+      -1.2927600000000001,
+      0.47880000000000006
+     ],
+     "length_m": 2.586,
+     "z": [
+      1.1080800294876099,
+      2.2161600589752197
+     ],
+     "clearance_m": [
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 5,
+     "start": [
+      -1.2927600000000001,
+      0.47880000000000006,
+      0.0
+     ],
+     "waypoints": [
+      [
+       1.29276,
+       0.47880000000000006
+      ]
+     ],
+     "target": [
+      1.29276,
+      0.47880000000000006
+     ],
+     "length_m": 2.586,
+     "z": [
+      2.2161600589752197,
+      1.1080800294876099
+     ],
+     "clearance_m": [
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    }
+   ],
+   "targets": [
+    [
+     -1.2927600000000001,
+     0.47880000000000006
+    ],
+    [
+     -1.84816,
+     -0.47880000000000006
+    ],
+    [
+     1.29276,
+     -0.47880000000000006
+    ],
+    [
+     -1.84816,
+     -0.47880000000000006
+    ],
+    [
+     -1.2927600000000001,
+     0.47880000000000006
+    ],
+    [
+     1.29276,
+     0.47880000000000006
+    ]
+   ],
+   "raw_targets_unchecked": [],
+   "npz": "garage_stairs.npz",
+   "index": 0,
+   "scale": "robot_scale",
+   "scale_factor": 0.684,
+   "scan_top": true,
+   "params": {
+    "rise": 0.1231,
+    "run": 0.212,
+    "risers": 9,
+    "width": 0.8892,
+    "gap": 0.0684,
+    "guard": 0.7319,
+    "handrail": 0.6156,
+    "rail_section": 0.0274,
+    "second_rail_drop": 0.1026,
+    "bottom_rail": 0.0684,
+    "post": 0.0342,
+    "picket": 0.0109,
+    "picket_pitch": 0.0787,
+    "panel": 0.0137,
+    "guard_inset": 0.0205,
+    "handrail_radius": 0.0137,
+    "handrail_offset": 0.0616,
+    "handrail_return": 0.1368,
+    "strip_depth": 0.0684,
+    "strip_setback": 0.0103,
+    "strip_margin": 0.0547,
+    "strip_proud": 0.0021,
+    "strip_thick": 0.0137,
+    "wall_thick": 0.1368,
+    "wall_above_landing": 1.368,
+    "post_every_treads": 4
+   },
+   "appearance_only_labels": [
+    "stair_side:garage_picket"
+   ],
+   "collision_surface_label": "stair_side:garage_panel",
+   "marker_labels": [
+    "stair_zone"
+   ],
+   "realised": {
+    "primitive_counts": {
+     "ground": 1,
+     "stair_step:garage": 16,
+     "stair_body:garage": 3,
+     "stair_zone": 2,
+     "stair_step:garage_nosing_strip": 18,
+     "stair_side:garage_rail": 30,
+     "stair_side:garage_post": 19,
+     "stair_side:garage_picket": 156,
+     "stair_side:garage_panel": 38,
+     "stair_side:garage_handrail": 24,
+     "stair_side:garage_wall": 1
+    },
+    "distinct_box_sizes": 24,
+    "stairs": {
+     "kind": "base",
+     "scale": "robot_scale",
+     "rise": 0.1231,
+     "run": 0.212,
+     "risers_per_flight": 9,
+     "width": 0.8892,
+     "landing": [
+      0.8892,
+      1.8468
+     ],
+     "platform": [
+      0.8892,
+      0.8892
+     ],
+     "landing_z": 1.1081,
+     "top": 2.2162,
+     "guard": 0.7319,
+     "handrail": 0.6156,
+     "turn": "left",
+     "wall": "right",
+     "wall_top": 2.4761,
+     "clear_between_handrails": 0.6977
+    }
+   }
+  },
+  {
+   "tile_id": "garage_stairs_L0_v1",
+   "type": "garage_stairs",
+   "level": 0,
+   "difficulty": 0.6156,
+   "seed": 1000001,
+   "variant": 1,
+   "variant_kind": "mirrored_open",
+   "size_m": [
+    8.0,
+    8.0
+   ],
+   "resolution_m": 0.02,
+   "shape": [
+    400,
+    400
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cell0_center": [
+    -3.99,
+    -3.99
+   ],
+   "n_boxes": 307,
+   "n_meshes": 0,
+   "floor_height_range_m": [
+    0.0,
+    2.2182
+   ],
+   "top_height_max_m": 2.9512,
+   "spawns": [
+    {
+     "x": -1.84816,
+     "y": 0.47880000000000006,
+     "yaw": 0.0,
+     "z": 0.0,
+     "clearance_m": 9.99,
+     "floor_range_r20_m": 0.0,
+     "source": "generator",
+     "note": "route 0 start",
+     "clearance_props_m": 1000.0
+    }
+   ],
+   "spawns_rejected": [],
+   "routes": [
+    {
+     "source_index": 0,
+     "start": [
+      -1.84816,
+      0.47880000000000006,
+      0.0
+     ],
+     "waypoints": [
+      [
+       1.29276,
+       0.47880000000000006
+      ],
+      [
+       1.29276,
+       -0.47880000000000006
+      ],
+      [
+       -1.2927600000000001,
+       -0.47880000000000006
+      ]
+     ],
+     "target": [
+      -1.2927600000000001,
+      -0.47880000000000006
+     ],
+     "length_m": 6.684,
+     "z": [
+      0.0,
+      1.1080800294876099,
+      1.1080800294876099,
+      2.2161600589752197
+     ],
+     "clearance_m": [
+      9.99,
+      9.99,
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 1,
+     "start": [
+      -1.2927600000000001,
+      -0.47880000000000006,
+      0.0
+     ],
+     "waypoints": [
+      [
+       1.29276,
+       -0.47880000000000006
+      ],
+      [
+       1.29276,
+       0.47880000000000006
+      ],
+      [
+       -1.84816,
+       0.47880000000000006
+      ]
+     ],
+     "target": [
+      -1.84816,
+      0.47880000000000006
+     ],
+     "length_m": 6.684,
+     "z": [
+      2.2161600589752197,
+      1.1080800294876099,
+      1.1080800294876099,
+      0.0
+     ],
+     "clearance_m": [
+      9.99,
+      9.99,
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 2,
+     "start": [
+      -1.84816,
+      0.47880000000000006,
+      0.0
+     ],
+     "waypoints": [
+      [
+       1.29276,
+       0.47880000000000006
+      ]
+     ],
+     "target": [
+      1.29276,
+      0.47880000000000006
+     ],
+     "length_m": 3.141,
+     "z": [
+      0.0,
+      1.1080800294876099
+     ],
+     "clearance_m": [
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 3,
+     "start": [
+      1.29276,
+      0.47880000000000006,
+      3.141592653589793
+     ],
+     "waypoints": [
+      [
+       -1.84816,
+       0.47880000000000006
+      ]
+     ],
+     "target": [
+      -1.84816,
+      0.47880000000000006
+     ],
+     "length_m": 3.141,
+     "z": [
+      1.1080800294876099,
+      0.0
+     ],
+     "clearance_m": [
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 4,
+     "start": [
+      1.29276,
+      -0.47880000000000006,
+      3.141592653589793
+     ],
+     "waypoints": [
+      [
+       -1.2927600000000001,
+       -0.47880000000000006
+      ]
+     ],
+     "target": [
+      -1.2927600000000001,
+      -0.47880000000000006
+     ],
+     "length_m": 2.586,
+     "z": [
+      1.1080800294876099,
+      2.2161600589752197
+     ],
+     "clearance_m": [
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 5,
+     "start": [
+      -1.2927600000000001,
+      -0.47880000000000006,
+      0.0
+     ],
+     "waypoints": [
+      [
+       1.29276,
+       -0.47880000000000006
+      ]
+     ],
+     "target": [
+      1.29276,
+      -0.47880000000000006
+     ],
+     "length_m": 2.586,
+     "z": [
+      2.2161600589752197,
+      1.1080800294876099
+     ],
+     "clearance_m": [
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    }
+   ],
+   "targets": [
+    [
+     -1.2927600000000001,
+     -0.47880000000000006
+    ],
+    [
+     -1.84816,
+     0.47880000000000006
+    ],
+    [
+     1.29276,
+     0.47880000000000006
+    ],
+    [
+     -1.84816,
+     0.47880000000000006
+    ],
+    [
+     -1.2927600000000001,
+     -0.47880000000000006
+    ],
+    [
+     1.29276,
+     -0.47880000000000006
+    ]
+   ],
+   "raw_targets_unchecked": [],
+   "npz": "garage_stairs.npz",
+   "index": 1,
+   "scale": "robot_scale",
+   "scale_factor": 0.684,
+   "scan_top": true,
+   "params": {
+    "rise": 0.1231,
+    "run": 0.212,
+    "risers": 9,
+    "width": 0.8892,
+    "gap": 0.0684,
+    "guard": 0.7319,
+    "handrail": 0.6156,
+    "rail_section": 0.0274,
+    "second_rail_drop": 0.1026,
+    "bottom_rail": 0.0684,
+    "post": 0.0342,
+    "picket": 0.0109,
+    "picket_pitch": 0.0787,
+    "panel": 0.0137,
+    "guard_inset": 0.0205,
+    "handrail_radius": 0.0137,
+    "handrail_offset": 0.0616,
+    "handrail_return": 0.1368,
+    "strip_depth": 0.0684,
+    "strip_setback": 0.0103,
+    "strip_margin": 0.0547,
+    "strip_proud": 0.0021,
+    "strip_thick": 0.0137,
+    "wall_thick": 0.1368,
+    "wall_above_landing": 1.368,
+    "post_every_treads": 4
+   },
+   "appearance_only_labels": [
+    "stair_side:garage_picket"
+   ],
+   "collision_surface_label": "stair_side:garage_panel",
+   "marker_labels": [
+    "stair_zone"
+   ],
+   "realised": {
+    "primitive_counts": {
+     "ground": 1,
+     "stair_step:garage": 16,
+     "stair_body:garage": 3,
+     "stair_zone": 2,
+     "stair_step:garage_nosing_strip": 18,
+     "stair_side:garage_rail": 30,
+     "stair_side:garage_post": 19,
+     "stair_side:garage_picket": 156,
+     "stair_side:garage_panel": 38,
+     "stair_side:garage_handrail": 24
+    },
+    "distinct_box_sizes": 23,
+    "stairs": {
+     "kind": "mirrored_open",
+     "scale": "robot_scale",
+     "rise": 0.1231,
+     "run": 0.212,
+     "risers_per_flight": 9,
+     "width": 0.8892,
+     "landing": [
+      0.8892,
+      1.8468
+     ],
+     "platform": [
+      0.8892,
+      0.8892
+     ],
+     "landing_z": 1.1081,
+     "top": 2.2162,
+     "guard": 0.7319,
+     "handrail": 0.6156,
+     "turn": "right",
+     "wall": null,
+     "wall_top": null,
+     "clear_between_handrails": 0.6977
+    }
+   }
+  },
+  {
+   "tile_id": "garage_stairs_L0_v2",
+   "type": "garage_stairs",
+   "level": 0,
+   "difficulty": 0.6156,
+   "seed": 1000002,
+   "variant": 2,
+   "variant_kind": "narrow",
+   "size_m": [
+    8.0,
+    8.0
+   ],
+   "resolution_m": 0.02,
+   "shape": [
+    400,
+    400
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cell0_center": [
+    -3.99,
+    -3.99
+   ],
+   "n_boxes": 305,
+   "n_meshes": 0,
+   "floor_height_range_m": [
+    0.0,
+    2.2182
+   ],
+   "top_height_max_m": 2.9512,
+   "spawns": [
+    {
+     "x": -1.84816,
+     "y": -0.43434000000000006,
+     "yaw": 0.0,
+     "z": 0.0,
+     "clearance_m": 9.99,
+     "floor_range_r20_m": 0.0,
+     "source": "generator",
+     "note": "route 0 start",
+     "clearance_props_m": 1000.0
+    }
+   ],
+   "spawns_rejected": [],
+   "routes": [
+    {
+     "source_index": 0,
+     "start": [
+      -1.84816,
+      -0.43434000000000006,
+      0.0
+     ],
+     "waypoints": [
+      [
+       1.29276,
+       -0.43434000000000006
+      ],
+      [
+       1.29276,
+       0.43434000000000006
+      ],
+      [
+       -1.2927600000000001,
+       0.43434000000000006
+      ]
+     ],
+     "target": [
+      -1.2927600000000001,
+      0.43434000000000006
+     ],
+     "length_m": 6.595,
+     "z": [
+      0.0,
+      1.1080800294876099,
+      1.1080800294876099,
+      2.2161600589752197
+     ],
+     "clearance_m": [
+      9.99,
+      9.99,
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 1,
+     "start": [
+      -1.2927600000000001,
+      0.43434000000000006,
+      0.0
+     ],
+     "waypoints": [
+      [
+       1.29276,
+       0.43434000000000006
+      ],
+      [
+       1.29276,
+       -0.43434000000000006
+      ],
+      [
+       -1.84816,
+       -0.43434000000000006
+      ]
+     ],
+     "target": [
+      -1.84816,
+      -0.43434000000000006
+     ],
+     "length_m": 6.595,
+     "z": [
+      2.2161600589752197,
+      1.1080800294876099,
+      1.1080800294876099,
+      0.0
+     ],
+     "clearance_m": [
+      9.99,
+      9.99,
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 2,
+     "start": [
+      -1.84816,
+      -0.43434000000000006,
+      0.0
+     ],
+     "waypoints": [
+      [
+       1.29276,
+       -0.43434000000000006
+      ]
+     ],
+     "target": [
+      1.29276,
+      -0.43434000000000006
+     ],
+     "length_m": 3.141,
+     "z": [
+      0.0,
+      1.1080800294876099
+     ],
+     "clearance_m": [
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 3,
+     "start": [
+      1.29276,
+      -0.43434000000000006,
+      3.141592653589793
+     ],
+     "waypoints": [
+      [
+       -1.84816,
+       -0.43434000000000006
+      ]
+     ],
+     "target": [
+      -1.84816,
+      -0.43434000000000006
+     ],
+     "length_m": 3.141,
+     "z": [
+      1.1080800294876099,
+      0.0
+     ],
+     "clearance_m": [
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 4,
+     "start": [
+      1.29276,
+      0.43434000000000006,
+      3.141592653589793
+     ],
+     "waypoints": [
+      [
+       -1.2927600000000001,
+       0.43434000000000006
+      ]
+     ],
+     "target": [
+      -1.2927600000000001,
+      0.43434000000000006
+     ],
+     "length_m": 2.586,
+     "z": [
+      1.1080800294876099,
+      2.2161600589752197
+     ],
+     "clearance_m": [
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 5,
+     "start": [
+      -1.2927600000000001,
+      0.43434000000000006,
+      0.0
+     ],
+     "waypoints": [
+      [
+       1.29276,
+       0.43434000000000006
+      ]
+     ],
+     "target": [
+      1.29276,
+      0.43434000000000006
+     ],
+     "length_m": 2.586,
+     "z": [
+      2.2161600589752197,
+      1.1080800294876099
+     ],
+     "clearance_m": [
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    }
+   ],
+   "targets": [
+    [
+     -1.2927600000000001,
+     0.43434000000000006
+    ],
+    [
+     -1.84816,
+     -0.43434000000000006
+    ],
+    [
+     1.29276,
+     -0.43434000000000006
+    ],
+    [
+     -1.84816,
+     -0.43434000000000006
+    ],
+    [
+     -1.2927600000000001,
+     0.43434000000000006
+    ],
+    [
+     1.29276,
+     0.43434000000000006
+    ]
+   ],
+   "raw_targets_unchecked": [],
+   "npz": "garage_stairs.npz",
+   "index": 2,
+   "scale": "robot_scale",
+   "scale_factor": 0.684,
+   "scan_top": true,
+   "params": {
+    "rise": 0.1231,
+    "run": 0.212,
+    "risers": 9,
+    "width": 0.8892,
+    "gap": 0.0684,
+    "guard": 0.7319,
+    "handrail": 0.6156,
+    "rail_section": 0.0274,
+    "second_rail_drop": 0.1026,
+    "bottom_rail": 0.0684,
+    "post": 0.0342,
+    "picket": 0.0109,
+    "picket_pitch": 0.0787,
+    "panel": 0.0137,
+    "guard_inset": 0.0205,
+    "handrail_radius": 0.0137,
+    "handrail_offset": 0.0616,
+    "handrail_return": 0.1368,
+    "strip_depth": 0.0684,
+    "strip_setback": 0.0103,
+    "strip_margin": 0.0547,
+    "strip_proud": 0.0021,
+    "strip_thick": 0.0137,
+    "wall_thick": 0.1368,
+    "wall_above_landing": 1.368,
+    "post_every_treads": 4
+   },
+   "appearance_only_labels": [
+    "stair_side:garage_picket"
+   ],
+   "collision_surface_label": "stair_side:garage_panel",
+   "marker_labels": [
+    "stair_zone"
+   ],
+   "realised": {
+    "primitive_counts": {
+     "ground": 1,
+     "stair_step:garage": 16,
+     "stair_body:garage": 3,
+     "stair_zone": 2,
+     "stair_step:garage_nosing_strip": 18,
+     "stair_side:garage_rail": 30,
+     "stair_side:garage_post": 19,
+     "stair_side:garage_picket": 153,
+     "stair_side:garage_panel": 38,
+     "stair_side:garage_handrail": 24,
+     "stair_side:garage_wall": 1
+    },
+    "distinct_box_sizes": 24,
+    "stairs": {
+     "kind": "narrow",
+     "scale": "robot_scale",
+     "rise": 0.1231,
+     "run": 0.212,
+     "risers_per_flight": 9,
+     "width": 0.8003,
+     "landing": [
+      0.8892,
+      1.669
+     ],
+     "platform": [
+      0.8892,
+      0.8003
+     ],
+     "landing_z": 1.1081,
+     "top": 2.2162,
+     "guard": 0.7319,
+     "handrail": 0.6156,
+     "turn": "left",
+     "wall": "right",
+     "wall_top": 2.4761,
+     "clear_between_handrails": 0.6088
+    }
+   }
+  },
+  {
+   "tile_id": "garage_stairs_L0_v3",
+   "type": "garage_stairs",
+   "level": 0,
+   "difficulty": 0.6156,
+   "seed": 1000003,
+   "variant": 3,
+   "variant_kind": "wide_mirrored",
+   "size_m": [
+    8.0,
+    8.0
+   ],
+   "resolution_m": 0.02,
+   "shape": [
+    400,
+    400
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cell0_center": [
+    -3.99,
+    -3.99
+   ],
+   "n_boxes": 311,
+   "n_meshes": 0,
+   "floor_height_range_m": [
+    0.0,
+    2.2182
+   ],
+   "top_height_max_m": 2.9512,
+   "spawns": [
+    {
+     "x": -1.84816,
+     "y": 0.5232600000000001,
+     "yaw": 0.0,
+     "z": 0.0,
+     "clearance_m": 9.99,
+     "floor_range_r20_m": 0.0,
+     "source": "generator",
+     "note": "route 0 start",
+     "clearance_props_m": 1000.0
+    }
+   ],
+   "spawns_rejected": [],
+   "routes": [
+    {
+     "source_index": 0,
+     "start": [
+      -1.84816,
+      0.5232600000000001,
+      0.0
+     ],
+     "waypoints": [
+      [
+       1.29276,
+       0.5232600000000001
+      ],
+      [
+       1.29276,
+       -0.5232600000000001
+      ],
+      [
+       -1.2927600000000001,
+       -0.5232600000000001
+      ]
+     ],
+     "target": [
+      -1.2927600000000001,
+      -0.5232600000000001
+     ],
+     "length_m": 6.773,
+     "z": [
+      0.0,
+      1.1080800294876099,
+      1.1080800294876099,
+      2.2161600589752197
+     ],
+     "clearance_m": [
+      9.99,
+      9.99,
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 1,
+     "start": [
+      -1.2927600000000001,
+      -0.5232600000000001,
+      0.0
+     ],
+     "waypoints": [
+      [
+       1.29276,
+       -0.5232600000000001
+      ],
+      [
+       1.29276,
+       0.5232600000000001
+      ],
+      [
+       -1.84816,
+       0.5232600000000001
+      ]
+     ],
+     "target": [
+      -1.84816,
+      0.5232600000000001
+     ],
+     "length_m": 6.773,
+     "z": [
+      2.2161600589752197,
+      1.1080800294876099,
+      1.1080800294876099,
+      0.0
+     ],
+     "clearance_m": [
+      9.99,
+      9.99,
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 2,
+     "start": [
+      -1.84816,
+      0.5232600000000001,
+      0.0
+     ],
+     "waypoints": [
+      [
+       1.29276,
+       0.5232600000000001
+      ]
+     ],
+     "target": [
+      1.29276,
+      0.5232600000000001
+     ],
+     "length_m": 3.141,
+     "z": [
+      0.0,
+      1.1080800294876099
+     ],
+     "clearance_m": [
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 3,
+     "start": [
+      1.29276,
+      0.5232600000000001,
+      3.141592653589793
+     ],
+     "waypoints": [
+      [
+       -1.84816,
+       0.5232600000000001
+      ]
+     ],
+     "target": [
+      -1.84816,
+      0.5232600000000001
+     ],
+     "length_m": 3.141,
+     "z": [
+      1.1080800294876099,
+      0.0
+     ],
+     "clearance_m": [
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 4,
+     "start": [
+      1.29276,
+      -0.5232600000000001,
+      3.141592653589793
+     ],
+     "waypoints": [
+      [
+       -1.2927600000000001,
+       -0.5232600000000001
+      ]
+     ],
+     "target": [
+      -1.2927600000000001,
+      -0.5232600000000001
+     ],
+     "length_m": 2.586,
+     "z": [
+      1.1080800294876099,
+      2.2161600589752197
+     ],
+     "clearance_m": [
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 5,
+     "start": [
+      -1.2927600000000001,
+      -0.5232600000000001,
+      0.0
+     ],
+     "waypoints": [
+      [
+       1.29276,
+       -0.5232600000000001
+      ]
+     ],
+     "target": [
+      1.29276,
+      -0.5232600000000001
+     ],
+     "length_m": 2.586,
+     "z": [
+      2.2161600589752197,
+      1.1080800294876099
+     ],
+     "clearance_m": [
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    }
+   ],
+   "targets": [
+    [
+     -1.2927600000000001,
+     -0.5232600000000001
+    ],
+    [
+     -1.84816,
+     0.5232600000000001
+    ],
+    [
+     1.29276,
+     0.5232600000000001
+    ],
+    [
+     -1.84816,
+     0.5232600000000001
+    ],
+    [
+     -1.2927600000000001,
+     -0.5232600000000001
+    ],
+    [
+     1.29276,
+     -0.5232600000000001
+    ]
+   ],
+   "raw_targets_unchecked": [],
+   "npz": "garage_stairs.npz",
+   "index": 3,
+   "scale": "robot_scale",
+   "scale_factor": 0.684,
+   "scan_top": true,
+   "params": {
+    "rise": 0.1231,
+    "run": 0.212,
+    "risers": 9,
+    "width": 0.8892,
+    "gap": 0.0684,
+    "guard": 0.7319,
+    "handrail": 0.6156,
+    "rail_section": 0.0274,
+    "second_rail_drop": 0.1026,
+    "bottom_rail": 0.0684,
+    "post": 0.0342,
+    "picket": 0.0109,
+    "picket_pitch": 0.0787,
+    "panel": 0.0137,
+    "guard_inset": 0.0205,
+    "handrail_radius": 0.0137,
+    "handrail_offset": 0.0616,
+    "handrail_return": 0.1368,
+    "strip_depth": 0.0684,
+    "strip_setback": 0.0103,
+    "strip_margin": 0.0547,
+    "strip_proud": 0.0021,
+    "strip_thick": 0.0137,
+    "wall_thick": 0.1368,
+    "wall_above_landing": 1.368,
+    "post_every_treads": 4
+   },
+   "appearance_only_labels": [
+    "stair_side:garage_picket"
+   ],
+   "collision_surface_label": "stair_side:garage_panel",
+   "marker_labels": [
+    "stair_zone"
+   ],
+   "realised": {
+    "primitive_counts": {
+     "ground": 1,
+     "stair_step:garage": 16,
+     "stair_body:garage": 3,
+     "stair_zone": 2,
+     "stair_step:garage_nosing_strip": 18,
+     "stair_side:garage_rail": 30,
+     "stair_side:garage_post": 19,
+     "stair_side:garage_picket": 159,
+     "stair_side:garage_panel": 38,
+     "stair_side:garage_handrail": 24,
+     "stair_side:garage_wall": 1
+    },
+    "distinct_box_sizes": 24,
+    "stairs": {
+     "kind": "wide_mirrored",
+     "scale": "robot_scale",
+     "rise": 0.1231,
+     "run": 0.212,
+     "risers_per_flight": 9,
+     "width": 0.9781,
+     "landing": [
+      0.8892,
+      2.0246
+     ],
+     "platform": [
+      0.8892,
+      0.9781
+     ],
+     "landing_z": 1.1081,
+     "top": 2.2162,
+     "guard": 0.7319,
+     "handrail": 0.6156,
+     "turn": "right",
+     "wall": "left",
+     "wall_top": 2.4761,
+     "clear_between_handrails": 0.7866
+    }
+   }
+  },
+  {
+   "tile_id": "garage_stairs_L1_v0",
+   "type": "garage_stairs",
+   "level": 1,
+   "difficulty": 0.9,
+   "seed": 1000100,
+   "variant": 0,
+   "variant_kind": "base",
+   "size_m": [
+    8.0,
+    8.0
+   ],
+   "resolution_m": 0.02,
+   "shape": [
+    400,
+    400
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cell0_center": [
+    -3.99,
+    -3.99
+   ],
+   "n_boxes": 308,
+   "n_meshes": 0,
+   "floor_height_range_m": [
+    0.0,
+    3.243
+   ],
+   "top_height_max_m": 4.3189,
+   "spawns": [
+    {
+     "x": -2.24,
+     "y": -0.7000000000000001,
+     "yaw": 0.0,
+     "z": 0.0,
+     "clearance_m": 9.99,
+     "floor_range_r20_m": 0.0,
+     "source": "generator",
+     "note": "route 0 start",
+     "clearance_props_m": 1000.0
+    }
+   ],
+   "spawns_rejected": [],
+   "routes": [
+    {
+     "source_index": 0,
+     "start": [
+      -2.24,
+      -0.7000000000000001,
+      0.0
+     ],
+     "waypoints": [
+      [
+       1.8900000000000001,
+       -0.7000000000000001
+      ],
+      [
+       1.8900000000000001,
+       0.7000000000000001
+      ],
+      [
+       -1.8900000000000001,
+       0.7000000000000001
+      ]
+     ],
+     "target": [
+      -1.8900000000000001,
+      0.7000000000000001
+     ],
+     "length_m": 9.31,
+     "z": [
+      0.0,
+      1.6200000047683716,
+      1.6200000047683716,
+      3.240000009536743
+     ],
+     "clearance_m": [
+      9.99,
+      9.99,
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 1,
+     "start": [
+      -1.8900000000000001,
+      0.7000000000000001,
+      0.0
+     ],
+     "waypoints": [
+      [
+       1.8900000000000001,
+       0.7000000000000001
+      ],
+      [
+       1.8900000000000001,
+       -0.7000000000000001
+      ],
+      [
+       -2.24,
+       -0.7000000000000001
+      ]
+     ],
+     "target": [
+      -2.24,
+      -0.7000000000000001
+     ],
+     "length_m": 9.31,
+     "z": [
+      3.240000009536743,
+      1.6200000047683716,
+      1.6200000047683716,
+      0.0
+     ],
+     "clearance_m": [
+      9.99,
+      9.99,
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 2,
+     "start": [
+      -2.24,
+      -0.7000000000000001,
+      0.0
+     ],
+     "waypoints": [
+      [
+       1.8900000000000001,
+       -0.7000000000000001
+      ]
+     ],
+     "target": [
+      1.8900000000000001,
+      -0.7000000000000001
+     ],
+     "length_m": 4.13,
+     "z": [
+      0.0,
+      1.6200000047683716
+     ],
+     "clearance_m": [
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 3,
+     "start": [
+      1.8900000000000001,
+      -0.7000000000000001,
+      3.141592653589793
+     ],
+     "waypoints": [
+      [
+       -2.24,
+       -0.7000000000000001
+      ]
+     ],
+     "target": [
+      -2.24,
+      -0.7000000000000001
+     ],
+     "length_m": 4.13,
+     "z": [
+      1.6200000047683716,
+      0.0
+     ],
+     "clearance_m": [
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 4,
+     "start": [
+      1.8900000000000001,
+      0.7000000000000001,
+      3.141592653589793
+     ],
+     "waypoints": [
+      [
+       -1.8900000000000001,
+       0.7000000000000001
+      ]
+     ],
+     "target": [
+      -1.8900000000000001,
+      0.7000000000000001
+     ],
+     "length_m": 3.78,
+     "z": [
+      1.6200000047683716,
+      3.240000009536743
+     ],
+     "clearance_m": [
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 5,
+     "start": [
+      -1.8900000000000001,
+      0.7000000000000001,
+      0.0
+     ],
+     "waypoints": [
+      [
+       1.8900000000000001,
+       0.7000000000000001
+      ]
+     ],
+     "target": [
+      1.8900000000000001,
+      0.7000000000000001
+     ],
+     "length_m": 3.78,
+     "z": [
+      3.240000009536743,
+      1.6200000047683716
+     ],
+     "clearance_m": [
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    }
+   ],
+   "targets": [
+    [
+     -1.8900000000000001,
+     0.7000000000000001
+    ],
+    [
+     -2.24,
+     -0.7000000000000001
+    ],
+    [
+     1.8900000000000001,
+     -0.7000000000000001
+    ],
+    [
+     -2.24,
+     -0.7000000000000001
+    ],
+    [
+     -1.8900000000000001,
+     0.7000000000000001
+    ],
+    [
+     1.8900000000000001,
+     0.7000000000000001
+    ]
+   ],
+   "raw_targets_unchecked": [],
+   "npz": "garage_stairs.npz",
+   "index": 4,
+   "scale": "real_size",
+   "scale_factor": 1.0,
+   "scan_top": true,
+   "params": {
+    "rise": 0.18,
+    "run": 0.31,
+    "risers": 9,
+    "width": 1.3,
+    "gap": 0.1,
+    "guard": 1.07,
+    "handrail": 0.9,
+    "rail_section": 0.04,
+    "second_rail_drop": 0.15,
+    "bottom_rail": 0.1,
+    "post": 0.05,
+    "picket": 0.016,
+    "picket_pitch": 0.115,
+    "panel": 0.02,
+    "guard_inset": 0.03,
+    "handrail_radius": 0.02,
+    "handrail_offset": 0.09,
+    "handrail_return": 0.2,
+    "strip_depth": 0.1,
+    "strip_setback": 0.015,
+    "strip_margin": 0.08,
+    "strip_proud": 0.003,
+    "strip_thick": 0.02,
+    "wall_thick": 0.2,
+    "wall_above_landing": 2.0,
+    "post_every_treads": 4
+   },
+   "appearance_only_labels": [
+    "stair_side:garage_picket"
+   ],
+   "collision_surface_label": "stair_side:garage_panel",
+   "marker_labels": [
+    "stair_zone"
+   ],
+   "realised": {
+    "primitive_counts": {
+     "ground": 1,
+     "stair_step:garage": 16,
+     "stair_body:garage": 3,
+     "stair_zone": 2,
+     "stair_step:garage_nosing_strip": 18,
+     "stair_side:garage_rail": 30,
+     "stair_side:garage_post": 19,
+     "stair_side:garage_picket": 156,
+     "stair_side:garage_panel": 38,
+     "stair_side:garage_handrail": 24,
+     "stair_side:garage_wall": 1
+    },
+    "distinct_box_sizes": 24,
+    "stairs": {
+     "kind": "base",
+     "scale": "real_size",
+     "rise": 0.18,
+     "run": 0.31,
+     "risers_per_flight": 9,
+     "width": 1.3,
+     "landing": [
+      1.3,
+      2.7
+     ],
+     "platform": [
+      1.3,
+      1.3
+     ],
+     "landing_z": 1.62,
+     "top": 3.24,
+     "guard": 1.07,
+     "handrail": 0.9,
+     "turn": "left",
+     "wall": "right",
+     "wall_top": 3.62,
+     "clear_between_handrails": 1.02
+    }
+   }
+  },
+  {
+   "tile_id": "garage_stairs_L1_v1",
+   "type": "garage_stairs",
+   "level": 1,
+   "difficulty": 0.9,
+   "seed": 1000101,
+   "variant": 1,
+   "variant_kind": "mirrored_open",
+   "size_m": [
+    8.0,
+    8.0
+   ],
+   "resolution_m": 0.02,
+   "shape": [
+    400,
+    400
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cell0_center": [
+    -3.99,
+    -3.99
+   ],
+   "n_boxes": 307,
+   "n_meshes": 0,
+   "floor_height_range_m": [
+    0.0,
+    3.243
+   ],
+   "top_height_max_m": 4.3189,
+   "spawns": [
+    {
+     "x": -2.24,
+     "y": 0.7000000000000001,
+     "yaw": 0.0,
+     "z": 0.0,
+     "clearance_m": 9.99,
+     "floor_range_r20_m": 0.0,
+     "source": "generator",
+     "note": "route 0 start",
+     "clearance_props_m": 1000.0
+    }
+   ],
+   "spawns_rejected": [],
+   "routes": [
+    {
+     "source_index": 0,
+     "start": [
+      -2.24,
+      0.7000000000000001,
+      0.0
+     ],
+     "waypoints": [
+      [
+       1.8900000000000001,
+       0.7000000000000001
+      ],
+      [
+       1.8900000000000001,
+       -0.7000000000000001
+      ],
+      [
+       -1.8900000000000001,
+       -0.7000000000000001
+      ]
+     ],
+     "target": [
+      -1.8900000000000001,
+      -0.7000000000000001
+     ],
+     "length_m": 9.31,
+     "z": [
+      0.0,
+      1.6200000047683716,
+      1.6200000047683716,
+      3.240000009536743
+     ],
+     "clearance_m": [
+      9.99,
+      9.99,
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 1,
+     "start": [
+      -1.8900000000000001,
+      -0.7000000000000001,
+      0.0
+     ],
+     "waypoints": [
+      [
+       1.8900000000000001,
+       -0.7000000000000001
+      ],
+      [
+       1.8900000000000001,
+       0.7000000000000001
+      ],
+      [
+       -2.24,
+       0.7000000000000001
+      ]
+     ],
+     "target": [
+      -2.24,
+      0.7000000000000001
+     ],
+     "length_m": 9.31,
+     "z": [
+      3.240000009536743,
+      1.6200000047683716,
+      1.6200000047683716,
+      0.0
+     ],
+     "clearance_m": [
+      9.99,
+      9.99,
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 2,
+     "start": [
+      -2.24,
+      0.7000000000000001,
+      0.0
+     ],
+     "waypoints": [
+      [
+       1.8900000000000001,
+       0.7000000000000001
+      ]
+     ],
+     "target": [
+      1.8900000000000001,
+      0.7000000000000001
+     ],
+     "length_m": 4.13,
+     "z": [
+      0.0,
+      1.6200000047683716
+     ],
+     "clearance_m": [
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 3,
+     "start": [
+      1.8900000000000001,
+      0.7000000000000001,
+      3.141592653589793
+     ],
+     "waypoints": [
+      [
+       -2.24,
+       0.7000000000000001
+      ]
+     ],
+     "target": [
+      -2.24,
+      0.7000000000000001
+     ],
+     "length_m": 4.13,
+     "z": [
+      1.6200000047683716,
+      0.0
+     ],
+     "clearance_m": [
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 4,
+     "start": [
+      1.8900000000000001,
+      -0.7000000000000001,
+      3.141592653589793
+     ],
+     "waypoints": [
+      [
+       -1.8900000000000001,
+       -0.7000000000000001
+      ]
+     ],
+     "target": [
+      -1.8900000000000001,
+      -0.7000000000000001
+     ],
+     "length_m": 3.78,
+     "z": [
+      1.6200000047683716,
+      3.240000009536743
+     ],
+     "clearance_m": [
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 5,
+     "start": [
+      -1.8900000000000001,
+      -0.7000000000000001,
+      0.0
+     ],
+     "waypoints": [
+      [
+       1.8900000000000001,
+       -0.7000000000000001
+      ]
+     ],
+     "target": [
+      1.8900000000000001,
+      -0.7000000000000001
+     ],
+     "length_m": 3.78,
+     "z": [
+      3.240000009536743,
+      1.6200000047683716
+     ],
+     "clearance_m": [
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    }
+   ],
+   "targets": [
+    [
+     -1.8900000000000001,
+     -0.7000000000000001
+    ],
+    [
+     -2.24,
+     0.7000000000000001
+    ],
+    [
+     1.8900000000000001,
+     0.7000000000000001
+    ],
+    [
+     -2.24,
+     0.7000000000000001
+    ],
+    [
+     -1.8900000000000001,
+     -0.7000000000000001
+    ],
+    [
+     1.8900000000000001,
+     -0.7000000000000001
+    ]
+   ],
+   "raw_targets_unchecked": [],
+   "npz": "garage_stairs.npz",
+   "index": 5,
+   "scale": "real_size",
+   "scale_factor": 1.0,
+   "scan_top": true,
+   "params": {
+    "rise": 0.18,
+    "run": 0.31,
+    "risers": 9,
+    "width": 1.3,
+    "gap": 0.1,
+    "guard": 1.07,
+    "handrail": 0.9,
+    "rail_section": 0.04,
+    "second_rail_drop": 0.15,
+    "bottom_rail": 0.1,
+    "post": 0.05,
+    "picket": 0.016,
+    "picket_pitch": 0.115,
+    "panel": 0.02,
+    "guard_inset": 0.03,
+    "handrail_radius": 0.02,
+    "handrail_offset": 0.09,
+    "handrail_return": 0.2,
+    "strip_depth": 0.1,
+    "strip_setback": 0.015,
+    "strip_margin": 0.08,
+    "strip_proud": 0.003,
+    "strip_thick": 0.02,
+    "wall_thick": 0.2,
+    "wall_above_landing": 2.0,
+    "post_every_treads": 4
+   },
+   "appearance_only_labels": [
+    "stair_side:garage_picket"
+   ],
+   "collision_surface_label": "stair_side:garage_panel",
+   "marker_labels": [
+    "stair_zone"
+   ],
+   "realised": {
+    "primitive_counts": {
+     "ground": 1,
+     "stair_step:garage": 16,
+     "stair_body:garage": 3,
+     "stair_zone": 2,
+     "stair_step:garage_nosing_strip": 18,
+     "stair_side:garage_rail": 30,
+     "stair_side:garage_post": 19,
+     "stair_side:garage_picket": 156,
+     "stair_side:garage_panel": 38,
+     "stair_side:garage_handrail": 24
+    },
+    "distinct_box_sizes": 23,
+    "stairs": {
+     "kind": "mirrored_open",
+     "scale": "real_size",
+     "rise": 0.18,
+     "run": 0.31,
+     "risers_per_flight": 9,
+     "width": 1.3,
+     "landing": [
+      1.3,
+      2.7
+     ],
+     "platform": [
+      1.3,
+      1.3
+     ],
+     "landing_z": 1.62,
+     "top": 3.24,
+     "guard": 1.07,
+     "handrail": 0.9,
+     "turn": "right",
+     "wall": null,
+     "wall_top": null,
+     "clear_between_handrails": 1.02
+    }
+   }
+  },
+  {
+   "tile_id": "garage_stairs_L1_v2",
+   "type": "garage_stairs",
+   "level": 1,
+   "difficulty": 0.9,
+   "seed": 1000102,
+   "variant": 2,
+   "variant_kind": "narrow",
+   "size_m": [
+    8.0,
+    8.0
+   ],
+   "resolution_m": 0.02,
+   "shape": [
+    400,
+    400
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cell0_center": [
+    -3.99,
+    -3.99
+   ],
+   "n_boxes": 305,
+   "n_meshes": 0,
+   "floor_height_range_m": [
+    0.0,
+    3.243
+   ],
+   "top_height_max_m": 4.3189,
+   "spawns": [
+    {
+     "x": -2.24,
+     "y": -0.6350000000000001,
+     "yaw": 0.0,
+     "z": 0.0,
+     "clearance_m": 9.99,
+     "floor_range_r20_m": 0.0,
+     "source": "generator",
+     "note": "route 0 start",
+     "clearance_props_m": 1000.0
+    }
+   ],
+   "spawns_rejected": [],
+   "routes": [
+    {
+     "source_index": 0,
+     "start": [
+      -2.24,
+      -0.6350000000000001,
+      0.0
+     ],
+     "waypoints": [
+      [
+       1.8900000000000001,
+       -0.6350000000000001
+      ],
+      [
+       1.8900000000000001,
+       0.6350000000000001
+      ],
+      [
+       -1.8900000000000001,
+       0.6350000000000001
+      ]
+     ],
+     "target": [
+      -1.8900000000000001,
+      0.6350000000000001
+     ],
+     "length_m": 9.18,
+     "z": [
+      0.0,
+      1.6200000047683716,
+      1.6200000047683716,
+      3.240000009536743
+     ],
+     "clearance_m": [
+      9.99,
+      9.99,
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 1,
+     "start": [
+      -1.8900000000000001,
+      0.6350000000000001,
+      0.0
+     ],
+     "waypoints": [
+      [
+       1.8900000000000001,
+       0.6350000000000001
+      ],
+      [
+       1.8900000000000001,
+       -0.6350000000000001
+      ],
+      [
+       -2.24,
+       -0.6350000000000001
+      ]
+     ],
+     "target": [
+      -2.24,
+      -0.6350000000000001
+     ],
+     "length_m": 9.18,
+     "z": [
+      3.240000009536743,
+      1.6200000047683716,
+      1.6200000047683716,
+      0.0
+     ],
+     "clearance_m": [
+      9.99,
+      9.99,
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 2,
+     "start": [
+      -2.24,
+      -0.6350000000000001,
+      0.0
+     ],
+     "waypoints": [
+      [
+       1.8900000000000001,
+       -0.6350000000000001
+      ]
+     ],
+     "target": [
+      1.8900000000000001,
+      -0.6350000000000001
+     ],
+     "length_m": 4.13,
+     "z": [
+      0.0,
+      1.6200000047683716
+     ],
+     "clearance_m": [
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 3,
+     "start": [
+      1.8900000000000001,
+      -0.6350000000000001,
+      3.141592653589793
+     ],
+     "waypoints": [
+      [
+       -2.24,
+       -0.6350000000000001
+      ]
+     ],
+     "target": [
+      -2.24,
+      -0.6350000000000001
+     ],
+     "length_m": 4.13,
+     "z": [
+      1.6200000047683716,
+      0.0
+     ],
+     "clearance_m": [
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 4,
+     "start": [
+      1.8900000000000001,
+      0.6350000000000001,
+      3.141592653589793
+     ],
+     "waypoints": [
+      [
+       -1.8900000000000001,
+       0.6350000000000001
+      ]
+     ],
+     "target": [
+      -1.8900000000000001,
+      0.6350000000000001
+     ],
+     "length_m": 3.78,
+     "z": [
+      1.6200000047683716,
+      3.240000009536743
+     ],
+     "clearance_m": [
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 5,
+     "start": [
+      -1.8900000000000001,
+      0.6350000000000001,
+      0.0
+     ],
+     "waypoints": [
+      [
+       1.8900000000000001,
+       0.6350000000000001
+      ]
+     ],
+     "target": [
+      1.8900000000000001,
+      0.6350000000000001
+     ],
+     "length_m": 3.78,
+     "z": [
+      3.240000009536743,
+      1.6200000047683716
+     ],
+     "clearance_m": [
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    }
+   ],
+   "targets": [
+    [
+     -1.8900000000000001,
+     0.6350000000000001
+    ],
+    [
+     -2.24,
+     -0.6350000000000001
+    ],
+    [
+     1.8900000000000001,
+     -0.6350000000000001
+    ],
+    [
+     -2.24,
+     -0.6350000000000001
+    ],
+    [
+     -1.8900000000000001,
+     0.6350000000000001
+    ],
+    [
+     1.8900000000000001,
+     0.6350000000000001
+    ]
+   ],
+   "raw_targets_unchecked": [],
+   "npz": "garage_stairs.npz",
+   "index": 6,
+   "scale": "real_size",
+   "scale_factor": 1.0,
+   "scan_top": true,
+   "params": {
+    "rise": 0.18,
+    "run": 0.31,
+    "risers": 9,
+    "width": 1.3,
+    "gap": 0.1,
+    "guard": 1.07,
+    "handrail": 0.9,
+    "rail_section": 0.04,
+    "second_rail_drop": 0.15,
+    "bottom_rail": 0.1,
+    "post": 0.05,
+    "picket": 0.016,
+    "picket_pitch": 0.115,
+    "panel": 0.02,
+    "guard_inset": 0.03,
+    "handrail_radius": 0.02,
+    "handrail_offset": 0.09,
+    "handrail_return": 0.2,
+    "strip_depth": 0.1,
+    "strip_setback": 0.015,
+    "strip_margin": 0.08,
+    "strip_proud": 0.003,
+    "strip_thick": 0.02,
+    "wall_thick": 0.2,
+    "wall_above_landing": 2.0,
+    "post_every_treads": 4
+   },
+   "appearance_only_labels": [
+    "stair_side:garage_picket"
+   ],
+   "collision_surface_label": "stair_side:garage_panel",
+   "marker_labels": [
+    "stair_zone"
+   ],
+   "realised": {
+    "primitive_counts": {
+     "ground": 1,
+     "stair_step:garage": 16,
+     "stair_body:garage": 3,
+     "stair_zone": 2,
+     "stair_step:garage_nosing_strip": 18,
+     "stair_side:garage_rail": 30,
+     "stair_side:garage_post": 19,
+     "stair_side:garage_picket": 153,
+     "stair_side:garage_panel": 38,
+     "stair_side:garage_handrail": 24,
+     "stair_side:garage_wall": 1
+    },
+    "distinct_box_sizes": 24,
+    "stairs": {
+     "kind": "narrow",
+     "scale": "real_size",
+     "rise": 0.18,
+     "run": 0.31,
+     "risers_per_flight": 9,
+     "width": 1.17,
+     "landing": [
+      1.3,
+      2.44
+     ],
+     "platform": [
+      1.3,
+      1.17
+     ],
+     "landing_z": 1.62,
+     "top": 3.24,
+     "guard": 1.07,
+     "handrail": 0.9,
+     "turn": "left",
+     "wall": "right",
+     "wall_top": 3.62,
+     "clear_between_handrails": 0.89
+    }
+   }
+  },
+  {
+   "tile_id": "garage_stairs_L1_v3",
+   "type": "garage_stairs",
+   "level": 1,
+   "difficulty": 0.9,
+   "seed": 1000103,
+   "variant": 3,
+   "variant_kind": "wide_mirrored",
+   "size_m": [
+    8.0,
+    8.0
+   ],
+   "resolution_m": 0.02,
+   "shape": [
+    400,
+    400
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cell0_center": [
+    -3.99,
+    -3.99
+   ],
+   "n_boxes": 311,
+   "n_meshes": 0,
+   "floor_height_range_m": [
+    0.0,
+    3.243
+   ],
+   "top_height_max_m": 4.3189,
+   "spawns": [
+    {
+     "x": -2.24,
+     "y": 0.7650000000000001,
+     "yaw": 0.0,
+     "z": 0.0,
+     "clearance_m": 9.99,
+     "floor_range_r20_m": 0.0,
+     "source": "generator",
+     "note": "route 0 start",
+     "clearance_props_m": 1000.0
+    }
+   ],
+   "spawns_rejected": [],
+   "routes": [
+    {
+     "source_index": 0,
+     "start": [
+      -2.24,
+      0.7650000000000001,
+      0.0
+     ],
+     "waypoints": [
+      [
+       1.8900000000000001,
+       0.7650000000000001
+      ],
+      [
+       1.8900000000000001,
+       -0.7650000000000001
+      ],
+      [
+       -1.8900000000000001,
+       -0.7650000000000001
+      ]
+     ],
+     "target": [
+      -1.8900000000000001,
+      -0.7650000000000001
+     ],
+     "length_m": 9.44,
+     "z": [
+      0.0,
+      1.6200000047683716,
+      1.6200000047683716,
+      3.240000009536743
+     ],
+     "clearance_m": [
+      9.99,
+      9.99,
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 1,
+     "start": [
+      -1.8900000000000001,
+      -0.7650000000000001,
+      0.0
+     ],
+     "waypoints": [
+      [
+       1.8900000000000001,
+       -0.7650000000000001
+      ],
+      [
+       1.8900000000000001,
+       0.7650000000000001
+      ],
+      [
+       -2.24,
+       0.7650000000000001
+      ]
+     ],
+     "target": [
+      -2.24,
+      0.7650000000000001
+     ],
+     "length_m": 9.44,
+     "z": [
+      3.240000009536743,
+      1.6200000047683716,
+      1.6200000047683716,
+      0.0
+     ],
+     "clearance_m": [
+      9.99,
+      9.99,
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 2,
+     "start": [
+      -2.24,
+      0.7650000000000001,
+      0.0
+     ],
+     "waypoints": [
+      [
+       1.8900000000000001,
+       0.7650000000000001
+      ]
+     ],
+     "target": [
+      1.8900000000000001,
+      0.7650000000000001
+     ],
+     "length_m": 4.13,
+     "z": [
+      0.0,
+      1.6200000047683716
+     ],
+     "clearance_m": [
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 3,
+     "start": [
+      1.8900000000000001,
+      0.7650000000000001,
+      3.141592653589793
+     ],
+     "waypoints": [
+      [
+       -2.24,
+       0.7650000000000001
+      ]
+     ],
+     "target": [
+      -2.24,
+      0.7650000000000001
+     ],
+     "length_m": 4.13,
+     "z": [
+      1.6200000047683716,
+      0.0
+     ],
+     "clearance_m": [
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 4,
+     "start": [
+      1.8900000000000001,
+      -0.7650000000000001,
+      3.141592653589793
+     ],
+     "waypoints": [
+      [
+       -1.8900000000000001,
+       -0.7650000000000001
+      ]
+     ],
+     "target": [
+      -1.8900000000000001,
+      -0.7650000000000001
+     ],
+     "length_m": 3.78,
+     "z": [
+      1.6200000047683716,
+      3.240000009536743
+     ],
+     "clearance_m": [
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    },
+    {
+     "source_index": 5,
+     "start": [
+      -1.8900000000000001,
+      -0.7650000000000001,
+      0.0
+     ],
+     "waypoints": [
+      [
+       1.8900000000000001,
+       -0.7650000000000001
+      ]
+     ],
+     "target": [
+      1.8900000000000001,
+      -0.7650000000000001
+     ],
+     "length_m": 3.78,
+     "z": [
+      3.240000009536743,
+      1.6200000047683716
+     ],
+     "clearance_m": [
+      9.99,
+      9.99
+     ],
+     "min_clearance_along_route_m": 9.99
+    }
+   ],
+   "targets": [
+    [
+     -1.8900000000000001,
+     -0.7650000000000001
+    ],
+    [
+     -2.24,
+     0.7650000000000001
+    ],
+    [
+     1.8900000000000001,
+     0.7650000000000001
+    ],
+    [
+     -2.24,
+     0.7650000000000001
+    ],
+    [
+     -1.8900000000000001,
+     -0.7650000000000001
+    ],
+    [
+     1.8900000000000001,
+     -0.7650000000000001
+    ]
+   ],
+   "raw_targets_unchecked": [],
+   "npz": "garage_stairs.npz",
+   "index": 7,
+   "scale": "real_size",
+   "scale_factor": 1.0,
+   "scan_top": true,
+   "params": {
+    "rise": 0.18,
+    "run": 0.31,
+    "risers": 9,
+    "width": 1.3,
+    "gap": 0.1,
+    "guard": 1.07,
+    "handrail": 0.9,
+    "rail_section": 0.04,
+    "second_rail_drop": 0.15,
+    "bottom_rail": 0.1,
+    "post": 0.05,
+    "picket": 0.016,
+    "picket_pitch": 0.115,
+    "panel": 0.02,
+    "guard_inset": 0.03,
+    "handrail_radius": 0.02,
+    "handrail_offset": 0.09,
+    "handrail_return": 0.2,
+    "strip_depth": 0.1,
+    "strip_setback": 0.015,
+    "strip_margin": 0.08,
+    "strip_proud": 0.003,
+    "strip_thick": 0.02,
+    "wall_thick": 0.2,
+    "wall_above_landing": 2.0,
+    "post_every_treads": 4
+   },
+   "appearance_only_labels": [
+    "stair_side:garage_picket"
+   ],
+   "collision_surface_label": "stair_side:garage_panel",
+   "marker_labels": [
+    "stair_zone"
+   ],
+   "realised": {
+    "primitive_counts": {
+     "ground": 1,
+     "stair_step:garage": 16,
+     "stair_body:garage": 3,
+     "stair_zone": 2,
+     "stair_step:garage_nosing_strip": 18,
+     "stair_side:garage_rail": 30,
+     "stair_side:garage_post": 19,
+     "stair_side:garage_picket": 159,
+     "stair_side:garage_panel": 38,
+     "stair_side:garage_handrail": 24,
+     "stair_side:garage_wall": 1
+    },
+    "distinct_box_sizes": 24,
+    "stairs": {
+     "kind": "wide_mirrored",
+     "scale": "real_size",
+     "rise": 0.18,
+     "run": 0.31,
+     "risers_per_flight": 9,
+     "width": 1.43,
+     "landing": [
+      1.3,
+      2.96
+     ],
+     "platform": [
+      1.3,
+      1.43
+     ],
+     "landing_z": 1.62,
+     "top": 3.24,
+     "guard": 1.07,
+     "handrail": 0.9,
+     "turn": "right",
+     "wall": "left",
+     "wall_top": 3.62,
+     "clear_between_handrails": 1.15
+    }
+   }
+  }
+ ]
+}

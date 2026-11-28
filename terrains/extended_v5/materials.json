@@ -7,6 +7,76 @@
    "rgba": null
   },
   {
+   "label": "stair_step:garage_nosing_strip",
+   "material": "safety-yellow anti-slip nosing strip",
+   "rgba": [
+    0.93,
+    0.7,
+    0.13,
+    1
+   ]
+  },
+  {
+   "label": "stair_step:garage",
+   "material": "poured concrete tread",
+   "rgba": [
+    0.6,
+    0.6,
+    0.58,
+    1
+   ]
+  },
+  {
+   "label": "stair_body:garage",
+   "material": "poured concrete",
+   "rgba": [
+    0.56,
+    0.56,
+    0.54,
+    1
+   ]
+  },
+  {
+   "label": "stair_side:garage_wall",
+   "material": "concrete block wall",
+   "rgba": [
+    0.52,
+    0.52,
+    0.5,
+    1
+   ]
+  },
+  {
+   "label": "stair_side:garage_panel",
+   "material": "guard collision surface (the picket field; drawn almost clear)",
+   "rgba": [
+    0.6,
+    0.74,
+    0.63,
+    0.1
+   ]
+  },
+  {
+   "label": "stair_side:garage_handrail",
+   "material": "sage-green painted steel tube",
+   "rgba": [
+    0.5,
+    0.64,
+    0.54,
+    1
+   ]
+  },
+  {
+   "label": "stair_side:garage",
+   "material": "sage-green painted steel",
+   "rgba": [
+    0.6,
+    0.74,
+    0.63,
+    1
+   ]
+  },
+  {
    "label": "stair_step",
    "material": "oak tread",
    "rgba": [

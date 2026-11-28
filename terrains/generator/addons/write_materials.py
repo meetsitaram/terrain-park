@@ -13,6 +13,14 @@ import sys
 
 LABELS = [
     ("ground", "floor", None),
+    # parking-garage stair (make_garage_stairs.py; colours read off the user's photos of 2026-11-28). Before the generic stair entries.
+    ("stair_step:garage_nosing_strip", "safety-yellow anti-slip nosing strip", [0.93, 0.70, 0.13, 1]),
+    ("stair_step:garage", "poured concrete tread", [0.60, 0.60, 0.58, 1]),
+    ("stair_body:garage", "poured concrete", [0.56, 0.56, 0.54, 1]),
+    ("stair_side:garage_wall", "concrete block wall", [0.52, 0.52, 0.50, 1]),
+    ("stair_side:garage_panel", "guard collision surface (the picket field; drawn almost clear)", [0.60, 0.74, 0.63, 0.10]),
+    ("stair_side:garage_handrail", "sage-green painted steel tube", [0.50, 0.64, 0.54, 1]),
+    ("stair_side:garage", "sage-green painted steel", [0.60, 0.74, 0.63, 1]),
     ("stair_step", "oak tread", [0.66, 0.53, 0.38, 1]),
     ("stair_body", "painted stair body", [0.80, 0.78, 0.73, 1]),
     ("stair_side:wall", "painted stair wall", [0.80, 0.78, 0.73, 1]),
