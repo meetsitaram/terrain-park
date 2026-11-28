@@ -20,6 +20,7 @@ reproduces `data/train_sets/pico1128_fitted/` exactly (clip names, root trajecto
 | 7 | `gen_stonefit.py IN.pkl OUT_PREFIX` | a stone under every stance, decks at the ends; rejects clips with a foot over a gap, a scuff, odd arms | `STONEFIT_ALL`, `STONEFIT_MIN_S`, `_MIN_STANCES`, `_MIN_STONES`, `_DECK_TOL` |
 | 8 | `build_fitted_sets.py OUT_DIR` (`TAG`, `SF_DIR`, `TURNS_PKL`, `H_FIX`) | the sets: stones quantised to one pit depth and three top sizes, a wide-stone variant, 4x4s / 2x2s under high-step turns (never touched), 0-2 far 4x4s for flat turns, left / right mirrors | `H_FIX=0.2 STONES_ONLY=1` = the shallow-pit set |
 | 9 | `build_flat_sets.py CROSS.pkl OUT_DIR TAG` | the crossings on flat ground, with mirrors | |
+| 7b | `render_stonefit.py STONEFIT_PREFIX OUT_DIR [N]` | review renders of gen_stonefit.py output (clips on their fitted stones) | |
 | 10 | `render_props_clips.py OUT_DIR SET.pkl:CLIP[:LABEL] ...` | review videos and a contact sheet of clips on their props | `MUJOCO_GL=egl`, needs imageio |
 
 Props are meant to be solid boxes in the simulator, never height-field cells (a height-field edge is a one-cell slope and feet sink
