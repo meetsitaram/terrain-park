@@ -21,10 +21,12 @@ reproduces `data/train_sets/pico1128_fitted/` exactly (clip names, root trajecto
 | 8 | `build_fitted_sets.py OUT_DIR` (`TAG`, `SF_DIR`, `TURNS_PKL`, `H_FIX`) | the sets: stones quantised to one pit depth and three top sizes, a wide-stone variant, 4x4s / 2x2s under high-step turns (never touched), 0-2 far 4x4s for flat turns, left / right mirrors | `H_FIX=0.2 STONES_ONLY=1` = the shallow-pit set |
 | 9 | `build_flat_sets.py CROSS.pkl OUT_DIR TAG` | the crossings on flat ground, with mirrors | |
 | 7b | `render_stonefit.py STONEFIT_PREFIX OUT_DIR [N]` | review renders of gen_stonefit.py output (clips on their fitted stones) | |
-| 10 | `render_props_clips.py OUT_DIR SET.pkl:CLIP[:LABEL] ...` | review videos and a contact sheet of clips on their props | `MUJOCO_GL=egl`, needs imageio |
+| 10 | `render_props_clips.py OUT_DIR SET.pkl:CLIP[:LABEL] ...` | review videos and a contact sheet of clips on their props (walls drawn see-through) | `MUJOCO_GL=egl`, needs imageio; `SHEET_N` frames per clip, `RENDER_NOTE` caption |
 | 0 | `render_takes.py OUT_DIR X2_TAKE.npz ...` | quick side-view MP4 of raw X2 takes, before any cutting: floor at the lowest foot, a block under each raised plant | `MUJOCO_GL` defaults to glfw (software GL works), needs ffmpeg |
 
 Props are meant to be solid boxes in the simulator, never height-field cells (a height-field edge is a one-cell slope and feet sink
 into it). Box sizes are quantised because simulators that keep one box slot per size would otherwise need a slot per clip.
+
+Stairs under these walks: `tools/fit/gen_stairfit.py` (see `tools/fit/README.md`).
 
 What is not here: turning the sets into a training config (x2-perception `models/acp/code/tools/import_extended_v5.py`).
