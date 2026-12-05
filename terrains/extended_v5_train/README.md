@@ -185,3 +185,12 @@ the 0.40 m start-clearance rule of the eval set (it cannot be met on a 0.75 m fl
 
 Not as the real stair: flights solid to the floor; no ceiling; the skirt is a riser-high oak band, not a mitred trim; no
 handrail on the walls; the bumper pads on the slab corners are left out.
+
+## nosed_stairs: training variant with side supports (2026-12-05)
+
+User, 2026-12-04: "fix all these failed ones by adding side rails in some of them, and walls on some others and few ones without
+anything. so the robot doesn't learn weird behaviors at edges that dont exist in real world without supports". Same 30 tiles and
+geometry as extended_v5 nosed_stairs (levels 0-9 x over_and_down / up_to_deck / open_side), with the open sides of each flight /
+deck given guards with a handrail on 12 tiles, solid side walls on 12, and 6 left open (4 / 4 / 2 per kind). Routes kept; legs that
+broke the new side clearance were shifted inward (99 of 184 on supported tiles). Training only: the route eval keeps extended_v5.
+Built by x2-perception eval/tools/v3_build (2026-12-05); used by the ACP main run's v3 / v3b / v3c training data.

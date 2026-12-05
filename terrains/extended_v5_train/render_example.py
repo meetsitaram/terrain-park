@@ -83,7 +83,7 @@ if __name__ == "__main__":
     out = sys.argv[3] if len(sys.argv) > 3 else "tile.png"
     spec = mujoco.MjSpec()
     spec.add_texture(name="sky", type=mujoco.mjtTexture.mjTEXTURE_SKYBOX, builtin=mujoco.mjtBuiltin.mjBUILTIN_GRADIENT, rgb1=[0.3, 0.5, 0.7], rgb2=[0, 0, 0], width=512, height=3072)
-    spec.worldbody.add_geom(type=mujoco.mjtGeom.mjGEOM_PLANE, size=[6, 6, 0.1], rgba=[0.5, 0.5, 0.49, 1])
+    spec.worldbody.add_geom(type=mujoco.mjtGeom.mjGEOM_PLANE, size=[6, 6, 0.1], pos=[0, 0, -0.03], rgba=[0.5, 0.5, 0.49, 1])   # under the tile: its own floor skin tops out at z = 0 (a plane there z-fights with it)
     spec.worldbody.add_light(pos=[0, 0, 12], dir=[0.5, 0.35, -1], type=mujoco.mjtLightType.mjLIGHT_DIRECTIONAL, diffuse=[0.5, 0.5, 0.5], castshadow=False)
     spec.visual.headlight.ambient = [0.45, 0.45, 0.45]
     spec.visual.global_.offwidth, spec.visual.global_.offheight = 1280, 960
