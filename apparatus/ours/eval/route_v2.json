@@ -1,0 +1,613 @@
+{
+ "name": "ours_mobility_v2",
+ "apparatus": "ours",
+ "units": "m",
+ "frame": "apparatus frame of the CAD (x along the lane from the start end, y across, z up, deck top z = 0)",
+ "source": "route_v2 (user, 2026-12-01: middle of the passages with most clearance to walls and tall posts, in-place turns at the buttons towards the clean side; waypoint 6 away from the leaning brace at the post). Built by eval/tools/build_route_v2.py from route.json; rules in docs/EVAL.md 'Route v2 of our apparatus'.",
+ "raster": "cad_20mm_walk.npz",
+ "raster_full": "cad_20mm.npz",
+ "walls": "cad_walls.json",
+ "floor": 0.0,
+ "spawn": [
+  0.762,
+  0.762,
+  0.0
+ ],
+ "sections": [
+  "door",
+  "4x4s",
+  "ramps",
+  "wall",
+  "stairs",
+  "landing"
+ ],
+ "beams": [
+  {
+   "name": "front 4x4",
+   "a": [
+    2.985,
+    0.257
+   ],
+   "b": [
+    3.098,
+    1.041
+   ]
+  },
+  {
+   "name": "back 4x4",
+   "a": [
+    3.097,
+    1.416
+   ],
+   "b": [
+    2.984,
+    2.183
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "cls": "wedge",
+   "rect": [
+    3.44,
+    0.0,
+    6.32,
+    2.35
+   ]
+  },
+  {
+   "cls": "stair",
+   "rect": [
+    8.55,
+    -0.05,
+    9.8,
+    1.15
+   ]
+  }
+ ],
+ "door": {
+  "name": "door",
+  "plane_x": 2.45,
+  "span_y": [
+   0.3,
+   2.0
+  ],
+  "hinge": [
+   2.374,
+   1.651
+  ],
+  "open_deg": 90.0,
+  "leaf": [
+   [
+    2.374,
+    1.651
+   ],
+   [
+    1.452,
+    1.63
+   ]
+  ],
+  "leaf_in_walls": true
+ },
+ "vary": {
+  "xy_m": 0.15,
+  "heading_deg": 15.0,
+  "min_clear_m": 0.3,
+  "salt": 7919,
+  "rule": "APP_VARY=1: pass-through waypoints (kind pass, not fixed) shifted perpendicular to the path, seeded by the trial seed"
+ },
+ "waypoints": [
+  {
+   "name": "to the door",
+   "x": 2.1336,
+   "y": 1.1938,
+   "heading_deg": -0.8,
+   "hold_s": 0.0,
+   "section": "door",
+   "kind": "pass",
+   "moved": false,
+   "fixed": false
+  },
+  {
+   "name": "through the door",
+   "x": 2.8,
+   "y": 1.185,
+   "heading_deg": -91.1,
+   "hold_s": 0.0,
+   "section": "door",
+   "kind": "pass",
+   "moved": true,
+   "fixed": false
+  },
+  {
+   "name": "west of the front 4x4",
+   "x": 2.79,
+   "y": 0.67,
+   "heading_deg": -8.9,
+   "hold_s": 0.0,
+   "section": "door",
+   "kind": "pass",
+   "moved": true,
+   "fixed": true
+  },
+  {
+   "name": "over the front 4x4",
+   "x": 3.3,
+   "y": 0.59,
+   "heading_deg": -89.6,
+   "hold_s": 0.0,
+   "section": "4x4s",
+   "kind": "pass",
+   "moved": true,
+   "fixed": true
+  },
+  {
+   "name": "button 1",
+   "x": 3.302,
+   "y": 0.3302,
+   "heading_deg": -90.0,
+   "hold_s": 1.0,
+   "section": "4x4s",
+   "kind": "station",
+   "fixed": true
+  },
+  {
+   "name": "button 1, turn right 1/3",
+   "x": 3.302,
+   "y": 0.3302,
+   "heading_deg": -149.9,
+   "hold_s": 0.3,
+   "heading_tol_deg": 20.0,
+   "section": "4x4s",
+   "kind": "turn",
+   "fixed": true,
+   "turn": {
+    "side": "right (clockwise)",
+    "total_deg": -179.6,
+    "free_m": {
+     "left (counter-clockwise)": [
+      0.29,
+      0.69
+     ],
+     "right (clockwise)": [
+      0.29,
+      0.74
+     ]
+    }
+   }
+  },
+  {
+   "name": "button 1, turn right 2/3",
+   "x": 3.302,
+   "y": 0.3302,
+   "heading_deg": 150.3,
+   "hold_s": 0.3,
+   "heading_tol_deg": 20.0,
+   "section": "4x4s",
+   "kind": "turn",
+   "fixed": true,
+   "turn": {
+    "side": "right (clockwise)",
+    "total_deg": -179.6,
+    "free_m": {
+     "left (counter-clockwise)": [
+      0.29,
+      0.69
+     ],
+     "right (clockwise)": [
+      0.29,
+      0.74
+     ]
+    }
+   }
+  },
+  {
+   "name": "button 1, turn right 3/3",
+   "x": 3.302,
+   "y": 0.3302,
+   "heading_deg": 90.4,
+   "hold_s": 0.3,
+   "heading_tol_deg": 20.0,
+   "section": "4x4s",
+   "kind": "turn",
+   "fixed": true,
+   "turn": {
+    "side": "right (clockwise)",
+    "total_deg": -179.6,
+    "free_m": {
+     "left (counter-clockwise)": [
+      0.29,
+      0.69
+     ],
+     "right (clockwise)": [
+      0.29,
+      0.74
+     ]
+    }
+   }
+  },
+  {
+   "name": "square to the front 4x4",
+   "x": 3.3,
+   "y": 0.59,
+   "heading_deg": 171.1,
+   "hold_s": 0.0,
+   "section": "4x4s",
+   "kind": "pass",
+   "moved": true,
+   "fixed": true
+  },
+  {
+   "name": "back over the front 4x4",
+   "x": 2.79,
+   "y": 0.67,
+   "heading_deg": 87.3,
+   "hold_s": 0.0,
+   "section": "4x4s",
+   "kind": "pass",
+   "moved": true,
+   "fixed": true
+  },
+  {
+   "name": "door side",
+   "x": 2.83,
+   "y": 1.52,
+   "heading_deg": 35.7,
+   "hold_s": 0.0,
+   "section": "4x4s",
+   "kind": "pass",
+   "moved": true,
+   "fixed": true
+  },
+  {
+   "name": "over the back 4x4",
+   "x": 3.29,
+   "y": 1.85,
+   "heading_deg": 94.9,
+   "hold_s": 0.0,
+   "section": "4x4s",
+   "kind": "pass",
+   "moved": true,
+   "fixed": true
+  },
+  {
+   "name": "button 2",
+   "x": 3.2766,
+   "y": 2.0066,
+   "heading_deg": 90.0,
+   "hold_s": 1.0,
+   "section": "4x4s",
+   "kind": "station",
+   "fixed": true
+  },
+  {
+   "name": "button 2, turn right 1/2",
+   "x": 3.2766,
+   "y": 2.0066,
+   "heading_deg": 48.6,
+   "hold_s": 0.3,
+   "heading_tol_deg": 20.0,
+   "section": "4x4s",
+   "kind": "turn",
+   "fixed": true,
+   "turn": {
+    "side": "right (clockwise)",
+    "total_deg": -82.8,
+    "free_m": {
+     "left (counter-clockwise)": [
+      0.39,
+      0.7
+     ],
+     "right (clockwise)": [
+      0.39,
+      0.68
+     ]
+    }
+   }
+  },
+  {
+   "name": "button 2, turn right 2/2",
+   "x": 3.2766,
+   "y": 2.0066,
+   "heading_deg": 7.2,
+   "hold_s": 0.3,
+   "heading_tol_deg": 20.0,
+   "section": "4x4s",
+   "kind": "turn",
+   "fixed": true,
+   "turn": {
+    "side": "right (clockwise)",
+    "total_deg": -82.8,
+    "free_m": {
+     "left (counter-clockwise)": [
+      0.39,
+      0.7
+     ],
+     "right (clockwise)": [
+      0.39,
+      0.68
+     ]
+    }
+   }
+  },
+  {
+   "name": "ramps, back side",
+   "x": 3.86,
+   "y": 2.08,
+   "heading_deg": -19.9,
+   "hold_s": 0.0,
+   "section": "ramps",
+   "kind": "pass",
+   "moved": true,
+   "fixed": false
+  },
+  {
+   "name": "over the back hill",
+   "x": 4.77,
+   "y": 1.75,
+   "heading_deg": 38.5,
+   "hold_s": 0.0,
+   "section": "ramps",
+   "kind": "pass",
+   "moved": true,
+   "fixed": false
+  },
+  {
+   "name": "approach to button 3",
+   "x": 5.088,
+   "y": 2.003,
+   "heading_deg": 10.0,
+   "hold_s": 0.0,
+   "section": "ramps",
+   "kind": "pass",
+   "moved": false,
+   "fixed": false
+  },
+  {
+   "name": "button 3",
+   "x": 5.58,
+   "y": 2.09,
+   "heading_deg": 10.0,
+   "hold_s": 1.0,
+   "section": "ramps",
+   "kind": "station",
+   "fixed": true,
+   "button_xyz": [
+    5.795,
+    2.45,
+    1.0
+   ],
+   "reach": {
+    "shoulder_to_button_m": 0.299,
+    "allowed_m": 0.3,
+    "arm_m": 0.589,
+    "button_bearing_deg": 49.2,
+    "board_m": 0.352,
+    "slot_m": 0.35,
+    "clearance_m": 0.354
+   }
+  },
+  {
+   "name": "button 3, turn right 1/3",
+   "x": 5.58,
+   "y": 2.09,
+   "heading_deg": -36.4,
+   "hold_s": 0.3,
+   "heading_tol_deg": 20.0,
+   "section": "ramps",
+   "kind": "turn",
+   "fixed": true,
+   "turn": {
+    "side": "right (clockwise)",
+    "total_deg": -139.2,
+    "free_m": {
+     "left (counter-clockwise)": [
+      0.35,
+      0.69
+     ],
+     "right (clockwise)": [
+      0.43,
+      0.86
+     ]
+    }
+   }
+  },
+  {
+   "name": "button 3, turn right 2/3",
+   "x": 5.58,
+   "y": 2.09,
+   "heading_deg": -82.8,
+   "hold_s": 0.3,
+   "heading_tol_deg": 20.0,
+   "section": "ramps",
+   "kind": "turn",
+   "fixed": true,
+   "turn": {
+    "side": "right (clockwise)",
+    "total_deg": -139.2,
+    "free_m": {
+     "left (counter-clockwise)": [
+      0.35,
+      0.69
+     ],
+     "right (clockwise)": [
+      0.43,
+      0.86
+     ]
+    }
+   }
+  },
+  {
+   "name": "button 3, turn right 3/3",
+   "x": 5.58,
+   "y": 2.09,
+   "heading_deg": -129.2,
+   "hold_s": 0.3,
+   "heading_tol_deg": 20.0,
+   "section": "ramps",
+   "kind": "turn",
+   "fixed": true,
+   "turn": {
+    "side": "right (clockwise)",
+    "total_deg": -139.2,
+    "free_m": {
+     "left (counter-clockwise)": [
+      0.35,
+      0.69
+     ],
+     "right (clockwise)": [
+      0.43,
+      0.86
+     ]
+    }
+   }
+  },
+  {
+   "name": "ramps, diagonal",
+   "x": 4.868,
+   "y": 1.218,
+   "heading_deg": -131.1,
+   "hold_s": 0.0,
+   "section": "ramps",
+   "kind": "pass",
+   "moved": true,
+   "fixed": false
+  },
+  {
+   "name": "button 4",
+   "x": 4.1148,
+   "y": 0.3556,
+   "heading_deg": -90.0,
+   "hold_s": 1.0,
+   "section": "ramps",
+   "kind": "station",
+   "fixed": true
+  },
+  {
+   "name": "button 4, turn left 1/2",
+   "x": 4.1148,
+   "y": 0.3556,
+   "heading_deg": -32.4,
+   "hold_s": 0.3,
+   "heading_tol_deg": 20.0,
+   "section": "ramps",
+   "kind": "turn",
+   "fixed": true,
+   "turn": {
+    "side": "left (counter-clockwise)",
+    "total_deg": 115.2,
+    "free_m": {
+     "left (counter-clockwise)": [
+      0.35,
+      0.78
+     ],
+     "right (clockwise)": [
+      0.35,
+      0.83
+     ]
+    }
+   }
+  },
+  {
+   "name": "button 4, turn left 2/2",
+   "x": 4.1148,
+   "y": 0.3556,
+   "heading_deg": 25.2,
+   "hold_s": 0.3,
+   "heading_tol_deg": 20.0,
+   "section": "ramps",
+   "kind": "turn",
+   "fixed": true,
+   "turn": {
+    "side": "left (counter-clockwise)",
+    "total_deg": 115.2,
+    "free_m": {
+     "left (counter-clockwise)": [
+      0.35,
+      0.78
+     ],
+     "right (clockwise)": [
+      0.35,
+      0.83
+     ]
+    }
+   }
+  },
+  {
+   "name": "ramps, front side",
+   "x": 5.186,
+   "y": 0.86,
+   "heading_deg": 11.9,
+   "hold_s": 0.0,
+   "section": "ramps",
+   "kind": "pass",
+   "moved": true,
+   "fixed": false
+  },
+  {
+   "name": "around the wall",
+   "x": 6.991,
+   "y": 1.242,
+   "heading_deg": 3.7,
+   "hold_s": 0.0,
+   "section": "wall",
+   "kind": "pass",
+   "moved": true,
+   "fixed": false
+  },
+  {
+   "name": "past the wall",
+   "x": 7.915,
+   "y": 1.302,
+   "heading_deg": -64.6,
+   "hold_s": 0.0,
+   "section": "wall",
+   "kind": "pass",
+   "moved": true,
+   "fixed": false
+  },
+  {
+   "name": "foot of the stairs",
+   "x": 8.2804,
+   "y": 0.5334,
+   "heading_deg": 0.0,
+   "hold_s": 0.0,
+   "section": "stairs",
+   "kind": "pass",
+   "moved": false,
+   "fixed": false
+  },
+  {
+   "name": "up the stairs",
+   "x": 9.652,
+   "y": 0.5334,
+   "heading_deg": 28.4,
+   "hold_s": 0.0,
+   "section": "stairs",
+   "kind": "pass",
+   "moved": false,
+   "fixed": false
+  },
+  {
+   "name": "landing, turn left",
+   "x": 10.2616,
+   "y": 0.8636,
+   "heading_deg": 83.0,
+   "hold_s": 0.0,
+   "section": "landing",
+   "kind": "pass",
+   "moved": false,
+   "fixed": false
+  },
+  {
+   "name": "button 5",
+   "x": 10.414,
+   "y": 2.1082,
+   "heading_deg": 90.0,
+   "hold_s": 1.0,
+   "section": "landing",
+   "kind": "station",
+   "fixed": true
+  }
+ ]
+}
